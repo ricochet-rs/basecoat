@@ -86,7 +86,7 @@ bc_slider <- function(
   bc_field(
     orientation = "default",
     disabled = disabled,
-    input,
-    body
+    body,
+    input
   )
 }

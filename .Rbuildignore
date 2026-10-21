@@ -31,3 +31,4 @@ _files$
 ^\.vale\.ini$
 ^\.pre-commit-config\.yaml$
 ^CRAN-SUBMISSION$
+^\.claude$

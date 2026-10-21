@@ -18,6 +18,11 @@
 bc_theme_switcher <- function(..., id = NULL) {
   check_string(id, allow_null = TRUE, allow_empty = FALSE)
 
+  # A centred tooltip at the right edge hangs off the page, widening it even while hidden.
+  dots <- list2(...)
+  align <- dots[["data-align"]] %||% "end"
+  dots[["data-align"]] <- NULL
+
   button <- tags$button(
     type = "button",
     id = id,
@@ -25,11 +30,12 @@ bc_theme_switcher <- function(..., id = NULL) {
     `aria-label` = "Toggle dark mode",
     `data-tooltip` = "Toggle dark mode",
     `data-side` = "bottom",
+    `data-align` = align,
     onclick = "window.basecoat.theme.toggle()",
     class = "btn size-8",
     `data-variant` = "outline",
     `data-size` = "icon",
-    ...,
+    !!!dots,
     span(class = "hidden dark:block", bc_icon("sun")),
     span(class = "block dark:hidden", bc_icon("moon"))
   )

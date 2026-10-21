@@ -6,7 +6,7 @@ repos:
         entry: vale
         language: system
         files: \.(md|qmd|Rmd|R)$
-        exclude: ^(node_modules|_site|\.vale|dev|inst|man)/|^(AGENTS|CLAUDE|README|cran-comments)\.md$|^R/import-standalone-
+        exclude: ^(\.claude|node_modules|_site|\.vale|dev|inst|man)/|^(AGENTS|CLAUDE|README|cran-comments)\.md$|^R/import-standalone-
       - id: vale-description
         name: vale (DESCRIPTION)
         entry: sh -c 'vale --ext=.md --filter=".Name matches \"Ricochet\"" < DESCRIPTION'
