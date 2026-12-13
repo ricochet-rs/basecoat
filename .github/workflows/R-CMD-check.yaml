@@ -39,7 +39,7 @@ jobs:
           r-version: ${{ matrix.config.r }}
           http-user-agent: ${{ matrix.config.http-user-agent }}
 
-      - uses: JosiahParry/setup-rv/setup-r-dependencies@6ced7061c9ab682fffd2a36848ebfc97fef7a5bd
+      - uses: JosiahParry/setup-rv/setup-r-dependencies@main
         with:
           extra-packages: any::rcmdcheck
           needs: check
