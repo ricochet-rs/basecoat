@@ -18,8 +18,8 @@ bc_deps(
 or \code{"base"} for no visual style. \code{NULL} uses \code{"vega"}.}
 
 \item{js}{Bool or character vector. Scripts to load. Defaults to \code{FALSE},
-since components attach their own scripts. \code{TRUE} loads all of them, or
-name the ones to load.}
+since components attach their own scripts. \code{TRUE} loads all of them
+except \code{"date-picker"}, or name the ones to load.}
 
 \item{theme}{String or \code{NULL}. Path to a CSS file of your own, loaded after
 the style pack so its tokens win. See \code{\link[=bc_theme]{bc_theme()}}.}
@@ -33,7 +33,7 @@ copy of the bundled files you serve yourself.}
 to \code{TRUE}.}
 
 \item{version}{String. The \code{basecoat-css} release to serve. Only
-1.0.2 is bundled, so any other release needs \code{source = "cdn"}.}
+1.4.6 is bundled, so any other release needs \code{source = "cdn"}.}
 }
 \value{
 An \code{\link[htmltools:htmlDependency]{htmltools::htmlDependency()}}, or a list of two when \code{theme} is

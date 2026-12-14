@@ -27,6 +27,7 @@ Authors:
 Other contributors:
 \itemize{
   \item Ronan Berder (Author of the bundled basecoat-css library) [contributor, copyright holder]
+  \item Gregory Petrosyan (Author of the bundled flatpickr library) [contributor, copyright holder]
 }
 
 }

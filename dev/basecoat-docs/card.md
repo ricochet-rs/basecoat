@@ -1,6 +1,6 @@
 # Card
 
-```mdx
+```html
 <div class="card">
   <header>
     <h2>Login to your account</h2>
@@ -9,7 +9,7 @@
       <button type="button" class="btn" data-variant="link">Sign Up</button>
     </div>
   </header>
-  <section>
+  <div>
     <form class="grid gap-6">
       <div class="grid gap-2">
         <label class="label" for="demo-card-email">Email</label>
@@ -23,7 +23,7 @@
         <input class="input" type="password" id="demo-card-password" required />
       </div>
     </form>
-  </section>
+  </div>
   <footer class="flex-col gap-2">
     <button type="button" class="btn w-full">Login</button>
     <button type="button" class="btn w-full" data-variant="outline">Login with Google</button>
@@ -33,29 +33,29 @@
 
 ## Usage
 
-<Steps>
-  <Step title="Include CSS">
+  1. **Include CSS**
 
-Import Tailwind and one full Basecoat style bundle.
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import only the base CSS, Card component CSS, and one style pack.
+   Or import the base CSS, the component CSS files used in the examples, and one style pack.
 
 ```css
 @import "tailwindcss";
-@import "basecoat-css/base.css";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/label.css";
+@import "basecoat-css/components/button.css";
+@import "basecoat-css/components/input.css";
 @import "basecoat-css/components/card.css";
 @import "basecoat-css/styles/vega.css";
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
-
-  </Step>
-  <Step title="Add your card HTML">
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Add your card HTML**
 
 ```html
 <div class="card">
@@ -64,17 +64,14 @@ Using CDN or bundler imports? See the [Installation page](/installation).
     <p>Card Description</p>
     <div class="card-action">Card Action</div>
   </header>
-  <section> <p>Card Content</p></section>
+  <div> <p>Card Content</p></div>
   <footer>
     <p>Card Footer</p>
   </footer>
 </div>
 ```
 
-  </Step>
-</Steps>
-
-## HTML structure
+### HTML structure
 
 <dl>
   <dt><code>&lt;div class="card"&gt;</code></dt>
@@ -90,10 +87,10 @@ Using CDN or bundler imports? See the [Installation page](/installation).
           <dt><code>&lt;p&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
           <dd>The card description.</dd>
           <dt><code>&lt;div class="card-action"&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
-          <dd>Action or metadata placed in the top-right of the header. Use <code>&lt;menu class="card-action"&gt;</code> when the content is a list of commands.</dd>
+          <dd>Action or metadata placed in the top inline-end of the header. Use <code>&lt;menu class="card-action"&gt;</code> when the content is a list of commands.</dd>
         </dl>
       </dd>
-      <dt><code>&lt;section&gt;</code></dt>
+      <dt><code>&lt;div&gt;</code></dt>
       <dd>The main card content.</dd>
       <dt><code>&lt;footer&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
       <dd>Footer actions or secondary content at the bottom of the card.</dd>
@@ -107,7 +104,7 @@ Using CDN or bundler imports? See the [Installation page](/installation).
 
 Use `data-size="sm"` to set the size of the card to small. The small size variant uses smaller spacing.
 
-```mdx
+```html
 <div class="card" data-size="sm">
   <header>
     <h2>Small Card</h2>
@@ -116,7 +113,7 @@ Use `data-size="sm"` to set the size of the card to small. The small size varian
       <button type="button" class="btn" data-size="sm" data-variant="outline">Action</button>
     </div>
   </header>
-  <section> <p>The card component supports a size attribute that can be set to <code>sm</code> for a more compact appearance.</p></section>
+  <div> <p>The card component supports a size attribute that can be set to <code>sm</code> for a more compact appearance.</p></div>
 </div>
 ```
 
@@ -124,7 +121,7 @@ Use `data-size="sm"` to set the size of the card to small. The small size varian
 
 Add an image before the card header to create a card with an image.
 
-```mdx
+```html
 <div class="card">
   <img
     alt="Event cover"
@@ -144,11 +141,11 @@ Add an image before the card header to create a card with an image.
 </div>
 ```
 
-## RTL
+### RTL
 
 Add `dir="rtl"` to the card or an ancestor.
 
-```mdx
+```html
 <div class="card" dir="rtl">
   <header>
     <h2>تسجيل الدخول إلى حسابك</h2>
@@ -157,7 +154,7 @@ Add `dir="rtl"` to the card or an ancestor.
       <button type="button" class="btn" data-variant="link">إنشاء حساب</button>
     </div>
   </header>
-  <section>
+  <div>
     <form class="grid gap-6">
       <div class="grid gap-2">
         <label class="label" for="demo-card-rtl-email">البريد الإلكتروني</label>
@@ -171,7 +168,7 @@ Add `dir="rtl"` to the card or an ancestor.
         <input class="input" type="password" id="demo-card-rtl-password" required />
       </div>
     </form>
-  </section>
+  </div>
   <footer class="flex-col gap-2">
     <button type="button" class="btn w-full">تسجيل الدخول</button>
     <button type="button" class="btn w-full" data-variant="outline">تسجيل الدخول باستخدام Google</button>

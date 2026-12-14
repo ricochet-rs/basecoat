@@ -88,12 +88,14 @@ Runnable examples live in `inst/examples/`, so they ship with the package and
 are sourced from it:
 
 ```r
-source(system.file("examples", "kitchen-sink.R", package = "basecoat"))
+source(system.file("examples", "sidebar-app.R", package = "basecoat"))
 ```
 
 Each one is standalone: it calls `library(basecoat)`, builds its own page, and
 runs itself on the last line. Never `devtools::load_all()` in one.
 
-When adding a new component or function, add it to the appropriate `demo_group`
-in `inst/examples/kitchen-sink.R`. A pattern that takes a whole page, such as an
-app shell, gets its own file beside it.
+When adding a new component, list it in `_pkgdown.yml` and add a section with an
+example to `vignettes/articles/Components.qmd`, next to the components in its
+reference group. `tests/testthat/test-components-article.R` fails when one is
+missing. A pattern that takes a whole page, such as an app shell, gets its own
+file in `inst/examples/`.

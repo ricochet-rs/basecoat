@@ -1,58 +1,53 @@
 # Alert
 
-```mdx
+```html
 <div class="grid items-start gap-4">
   <div class="alert"><svg class="lucide lucide-circle-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
     <h2>Payment successful</h2>
-    <section>Your payment of $29.99 has been processed. A receipt has been sent to your email address.</section>
+    <p>Your payment of $29.99 has been processed. A receipt has been sent to your email address.</p>
   </div>
   <div class="alert"><svg class="lucide lucide-info" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
     <h2>New feature available</h2>
-    <section>We've added dark mode support. You can enable it in your account settings.</section>
+    <p>We've added dark mode support. You can enable it in your account settings.</p>
   </div>
 </div>
 ```
 
 ## Usage
 
-<Steps>
-  <Step title="Include CSS">
+  1. **Include CSS**
 
-Import Tailwind and one full Basecoat style bundle.
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import only the base CSS, Alert component CSS, and one style pack.
+   Or import the base CSS, the component CSS files used in the examples, and one style pack.
 
 ```css
 @import "tailwindcss";
-@import "basecoat-css/base.css";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/button.css";
 @import "basecoat-css/components/alert.css";
 @import "basecoat-css/styles/vega.css";
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Add your alert HTML**
 
-  </Step>
-  <Step title="Add your alert HTML">
-
-Use `alert` for default styling. Add `data-variant="destructive"` for error states. Add a direct child `<footer>` for an inline-end action region.
+   Use `alert` for default styling. Add `data-variant="destructive"` for error states. Add a direct child `<footer>` for an inline-end action region.
 
 ```html
 <div class="alert"><svg class="lucide lucide-info" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
   <h2>Heads up!</h2>
-  <section>You can add components and dependencies to your app.</section>
+  <p>You can add components and dependencies to your app.</p>
   <footer>
     <button type="button" class="btn" data-variant="outline">Enable</button>
   </footer>
 </div>
 ```
-
-  </Step>
-</Steps>
 
 ### HTML structure
 
@@ -65,8 +60,8 @@ Use `alert` for default styling. Add `data-variant="destructive"` for error stat
       <dd>The icon.</dd>
       <dt><code>&lt;h2&gt;</code></dt>
       <dd>The title.</dd>
-      <dt><code>&lt;section&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
-      <dd>The description.</dd>
+      <dt><code>&lt;p&gt; or &lt;div&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+      <dd>The description. Inline links in the title and description are underlined.</dd>
       <dt><code>&lt;footer&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
       <dd>The action region, aligned to the inline end of the alert. Put the action element inside it, such as a button or link.</dd>
     </dl>
@@ -79,10 +74,10 @@ Use `alert` for default styling. Add `data-variant="destructive"` for error stat
 
 A basic alert with an icon, title and description.
 
-```mdx
+```html
 <div class="alert"><svg class="lucide lucide-circle-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
   <h2>Account updated successfully</h2>
-  <section>Your profile information has been saved. Changes will be reflected immediately.</section>
+  <p>Your profile information has been saved. Changes will be reflected immediately.</p>
 </div>
 ```
 
@@ -90,10 +85,10 @@ A basic alert with an icon, title and description.
 
 Use `data-variant="destructive"` to create a destructive alert.
 
-```mdx
+```html
 <div class="alert" data-variant="destructive"><svg class="lucide lucide-circle-alert" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="8" y2="12" /><line x1="12" x2="12.01" y1="16" y2="16" /></svg>
   <h2>Payment failed</h2>
-  <section>Your payment could not be processed. Please check your payment method and try again.</section>
+  <p>Your payment could not be processed. Please check your payment method and try again.</p>
 </div>
 ```
 
@@ -101,10 +96,10 @@ Use `data-variant="destructive"` to create a destructive alert.
 
 Use `<footer>` to add a button or other action element to the alert.
 
-```mdx
+```html
 <div class="alert">
   <h2>Dark mode is now available</h2>
-  <section>Enable it under your profile settings to get started.</section>
+  <p>Enable it under your profile settings to get started.</p>
   <footer>
     <button type="button" class="btn" data-size="xs">Enable</button>
   </footer>
@@ -115,10 +110,10 @@ Use `<footer>` to add a button or other action element to the alert.
 
 You can customize the alert colors by adding custom classes such as `bg-amber-50 dark:bg-amber-950` to the alert.
 
-```mdx
+```html
 <div class="alert border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-50"><svg class="lucide lucide-triangle-alert" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>
   <h2>Your subscription will expire in 3 days.</h2>
-  <section>Renew now to avoid service interruption or upgrade to a paid plan to continue using the service.</section>
+  <p>Renew now to avoid service interruption or upgrade to a paid plan to continue using the service.</p>
 </div>
 ```
 
@@ -126,15 +121,15 @@ You can customize the alert colors by adding custom classes such as `bg-amber-50
 
 Add `dir="rtl"` to the alert or an ancestor.
 
-```mdx
+```html
 <div class="grid items-start gap-4" dir="rtl">
   <div class="alert"><svg class="lucide lucide-circle-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
     <h2>تم الدفع بنجاح</h2>
-    <section>تمت معالجة دفعتك البالغة 29.99 دولارًا. تم إرسال إيصال إلى عنوان بريدك الإلكتروني.</section>
+    <p>تمت معالجة دفعتك البالغة 29.99 دولارًا. تم إرسال إيصال إلى عنوان بريدك الإلكتروني.</p>
   </div>
   <div class="alert"><svg class="lucide lucide-info" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
     <h2>ميزة جديدة متاحة</h2>
-    <section>لقد أضفنا دعم الوضع الداكن. يمكنك تفعيله في إعدادات حسابك.</section>
+    <p>لقد أضفنا دعم الوضع الداكن. يمكنك تفعيله في إعدادات حسابك.</p>
   </div>
 </div>
 ```

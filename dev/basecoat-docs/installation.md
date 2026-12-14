@@ -4,43 +4,35 @@ Basecoat can be used from a CDN or installed with npm. Use the CDN for simple st
 
 ## CDN
 
-<Steps>
-  <Step title="Add the stylesheet">
+  1. **Add the stylesheet**
 
-Use the default bundled stylesheet. It is an alias for the Vega style bundle.
+   Use the default bundled stylesheet. It is an alias for the Vega style bundle.
 
-```html
+   ```html
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/basecoat.cdn.min.css" />
+   ```
 
-```
+   You can also use one of the named style bundles: `vega`, `nova`, `maia`, `lyra`, `mira`, `luma`, `sera`, or `rhea`.
 
-`} />
+   ```html
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/basecoat-maia.cdn.min.css" />
+   ```
+  2. **Add JavaScript when needed**
 
-You can also use one of the named style bundles: `vega`, `nova`, `maia`, `lyra`, `mira`, `luma`, `sera`, or `rhea`.
+   Most components are CSS-only. Interactive components need JavaScript. Use the all-in-one bundle when file size is not a concern.
 
-```html
+   ```html
+   <script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/all.min.js" defer></script>
+   ```
 
-```
+   Or load the Basecoat runtime once, then only the component scripts you use.
 
-`} />
-
-  </Step>
-  <Step title="Add JavaScript when needed">
-
-Most components are CSS-only. Interactive components need JavaScript. Use the all-in-one bundle when file size is not a concern.
-
-<Code lang="html" code={`<script src="https://cdn.jsdelivr.net/npm/basecoat-css@${basecoatVersion}/dist/js/all.min.js" defer></script>`} />
-
-Or load the Basecoat runtime once, then only the component scripts you use.
-
-<Code
-  lang="html"
-  code={`<script src="https://cdn.jsdelivr.net/npm/basecoat-css@${basecoatVersion}/dist/js/basecoat.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@${basecoatVersion}/dist/js/dropdown-menu.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@${basecoatVersion}/dist/js/select.min.js" defer></script>`}
-/>
-
-  </Step>
-  <Step title="Use the markup">
+   ```html
+   <script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/basecoat.min.js" defer></script>
+   <script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/dropdown-menu.min.js" defer></script>
+   <script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/select.min.js" defer></script>
+   ```
+  3. **Use the markup**
 
 ```html
 <button class="btn">Button</button>
@@ -53,9 +45,6 @@ Or load the Basecoat runtime once, then only the component scripts you use.
 </div>
 ```
 
-  </Step>
-</Steps>
-
 > **Icons are not bundled**
 > Basecoat examples use inline Lucide SVGs, but Basecoat does not ship an icon package. Copy SVGs into your markup or install your preferred icon library. See [Customization > Icons](/customization#icons).
 
@@ -67,84 +56,116 @@ Or load the Basecoat runtime once, then only the component scripts you use.
 | `dist/basecoat-{style}.cdn.min.css` | Standalone CDN stylesheet for `vega`, `nova`, `maia`, `lyra`, `mira`, `luma`, `sera`, or `rhea`. |
 | `dist/basecoat-base.cdn.min.css` | Base tokens, utilities, and component structure without a style pack. |
 | `dist/basecoat-compat.cdn.min.css` | Optional pre-1.0 compatibility aliases. Load after Basecoat. |
-| `dist/js/all.min.js` | All auto-initialized JavaScript components except Chart. |
+| `dist/typeset.cdn.min.css` | Optional Typeset stylesheet for semantic HTML and rendered Markdown. Load after Basecoat. |
+| `dist/basecoat.bundle.css` | Uncompiled single-file source for use with your own Tailwind build. Alias for the Vega style. |
+| `dist/basecoat-{style}.bundle.css` | Uncompiled single-file source for use with your own Tailwind build, for `vega`, `nova`, `maia`, `lyra`, `mira`, `luma`, `sera`, or `rhea`. |
+| `dist/basecoat-base.bundle.css` | Uncompiled single-file base tokens, utilities, and component structure without a style pack. |
+| `dist/js/all.min.js` | Basecoat runtime and components with no external JavaScript dependencies. |
 | `dist/js/basecoat.min.js` | Runtime only. Load once before individual component scripts. |
 | `dist/js/{component}.min.js` | Individual JavaScript component file. |
 
+### Tailwind utilities with the CDN
+
+The CDN stylesheets only include the utilities Basecoat uses, so classes like `bg-primary` or `text-muted-foreground` are not available. If you add the [Tailwind Play CDN](https://tailwindcss.com/docs/installation/play-cdn) for utilities, map Basecoat's theme tokens to Tailwind colors and restore the border color after Tailwind's preflight. Load this after the Basecoat stylesheet.
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-border: var(--border);
+  }
+  @layer base {
+    *, ::before, ::after { border-color: var(--border); }
+  }
+</style>
+```
+
+Add any other tokens you use the same way, for example `--color-destructive: var(--destructive);`. The Play CDN is meant for prototypes. For production, use the [Tailwind CLI with a bundle file](#npm) instead.
+
 ## NPM
 
-<Steps>
-  <Step title="Install Tailwind CSS">
+  1. **Install Tailwind CSS**
 
-Basecoat is authored for Tailwind CSS. Install Tailwind first if your project does not already use it.
+   Use Tailwind CSS 4.3 or later to compile Basecoat’s source stylesheets. The prebuilt CDN stylesheets work without a Tailwind build.
 
-[Follow the Tailwind CSS installation guide](https://tailwindcss.com/docs/installation).
+   [Follow the Tailwind CSS installation guide](https://tailwindcss.com/docs/installation).
+  2. **Install Basecoat**
 
-  </Step>
-  <Step title="Install Basecoat">
+   **npm**
 
-<CodeGroup>
-```bash title="npm"
+```bash
 npm install basecoat-css
 ```
 
-```bash title="pnpm"
+   **pnpm**
+
+```bash
 pnpm add basecoat-css
 ```
 
-```bash title="bun"
+   **bun**
+
+```bash
 bun add basecoat-css
 ```
 
-```bash title="yarn"
+   **yarn**
+
+```bash
 yarn add basecoat-css
 ```
-</CodeGroup>
 
-If you are not using a bundler, copy or serve the files you need from `node_modules/basecoat-css/dist`.
+   If you are not using a bundler, copy or serve compiled `.cdn.min.css` files and the JavaScript files you need from `node_modules/basecoat-css/dist`.
+  3. **Add CSS**
 
-  </Step>
-  <Step title="Add CSS">
-
-Include one Basecoat stylesheet after your Tailwind CSS. The default stylesheet is an alias for the Vega style bundle.
+   For a browser-ready stylesheet, copy a compiled CDN bundle from the package and include it in your page. The default bundle uses the Vega style.
 
 ```html
-<link rel="stylesheet" href="/assets/basecoat.css" />
+<link rel="stylesheet" href="/assets/basecoat.cdn.min.css" />
 ```
 
-You can also use one of the named style bundles: `vega`, `nova`, `maia`, `lyra`, `mira`, `luma`, `sera`, or `rhea`.
+   You can also use one of the named style bundles: `vega`, `nova`, `maia`, `lyra`, `mira`, `luma`, `sera`, or `rhea`.
 
 ```html
-<link rel="stylesheet" href="/assets/basecoat-maia.css" />
+<link rel="stylesheet" href="/assets/basecoat-maia.cdn.min.css" />
 ```
 
-If your build tool supports CSS package imports, import Tailwind and then one Basecoat bundle.
+   If your build tool supports CSS package imports, import Tailwind and then one Basecoat bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css";
 ```
 
-Or import a named style bundle.
+   Or import a named style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/maia";
 ```
 
-> **Stylesheet order matters**
-> Load Basecoat after any stylesheet that includes Tailwind base/preflight. Loading another full Tailwind build after Basecoat can reset borders, inputs, and other component defaults.
+   > **Using the Tailwind CLI without npm?**
+   > Download a single-file bundle, for example <a href="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/basecoat-maia.bundle.css">basecoat-maia.bundle.css</a>. Save it next to your CSS and import it after Tailwind: `@import "tailwindcss"; @import "./basecoat-maia.bundle.css";`. Use `basecoat.bundle.css` for the default Vega style.
 
-  </Step>
-  <Step title="Add JavaScript when needed">
+   > **Stylesheet order matters**
+   > Load Basecoat after any stylesheet that includes Tailwind base/preflight. Loading another full Tailwind build after Basecoat can reset borders, inputs, and other component defaults.
+  4. **Add JavaScript when needed**
 
-Most components are CSS-only. Interactive components need JavaScript. Include the all-in-one script when file size is not a concern.
+   Most components are CSS-only. Interactive components need JavaScript. Include the all-in-one script when file size is not a concern.
 
 ```html
 <script src="/assets/js/all.min.js" defer></script>
 ```
 
-Or include the Basecoat runtime once, then only the component scripts you use.
+   Or include the Basecoat runtime once, then only the component scripts you use.
 
 ```html
 <script src="/assets/js/basecoat.min.js" defer></script>
@@ -152,13 +173,13 @@ Or include the Basecoat runtime once, then only the component scripts you use.
 <script src="/assets/js/select.min.js" defer></script>
 ```
 
-If your build tool supports JavaScript package imports, use the all-in-one import:
+   If your build tool supports JavaScript package imports, use the all-in-one import:
 
 ```js
 import "basecoat-css/all";
 ```
 
-Or import the runtime once, then individual components.
+   Or import the runtime once, then individual components.
 
 ```js
 import "basecoat-css/basecoat";
@@ -166,26 +187,9 @@ import "basecoat-css/dropdown-menu";
 import "basecoat-css/select";
 ```
 
-  </Step>
-</Steps>
-
 ### Templates
 
-Basecoat ships optional Nunjucks and Jinja templates with `basecoat-css`.
-
-If you previously used `basecoat-cli`, install `basecoat-css` instead and copy the template files from the package.
-
-<CodeGroup>
-```bash title="Nunjucks"
-cp -R node_modules/basecoat-css/templates/nunjucks ./templates/basecoat
-```
-
-```bash title="Jinja"
-cp -R node_modules/basecoat-css/templates/jinja ./templates/basecoat
-```
-</CodeGroup>
-
-See [Templates](/templates) for the available macros and arguments.
+See [Templates](/templates) for installation, macros, and arguments.
 
 ### CSS imports
 
@@ -194,11 +198,13 @@ See [Templates](/templates) for the available macros and arguments.
 | `basecoat-css` | Default full stylesheet. Alias for `basecoat-css/vega`. |
 | `basecoat-css/{style}` | Full stylesheet for `vega`, `nova`, `maia`, `lyra`, `mira`, `luma`, `sera`, or `rhea`. |
 | `basecoat-css/base` | Base tokens, utilities, and component structure without a style pack. Use this before a custom style. |
+| `basecoat-css/base/base.css` | Base tokens and base-layer rules without component structure. Use with individual component imports and a style pack. |
 | `basecoat-css/components` | All component structure without a style pack. |
 | `basecoat-css/components/button` | Individual component CSS. Replace `button` with any component file. |
 | `basecoat-css/styles/maia` | Individual style-pack CSS. Use with `basecoat-css/base` or `basecoat-css/components`. |
-| `basecoat-css/all.css` | Full default stylesheet plus all style-pack CSS. Use only when you need every style pack available at runtime. |
+| `basecoat-css/all.css` | Alias for `basecoat-css`, the default Vega stylesheet. It does not include the other style packs. |
 | `basecoat-css/compat` | Optional pre-1.0 compatibility aliases. Load after Basecoat. |
+| `basecoat-css/typeset.css` | Optional Typeset stylesheet. Import after a Basecoat style bundle. |
 
 ### Template files
 
@@ -211,15 +217,24 @@ See [Templates](/templates) for the available macros and arguments.
 
 | Import | Description |
 | --- | --- |
-| `basecoat-css/all` | All auto-initialized JavaScript components except Chart. |
+| `basecoat-css/all` | Basecoat runtime and components with no external JavaScript dependencies. |
 | `basecoat-css/basecoat` | Runtime only. Import once before individual component scripts. |
+| `basecoat-css/accordion` | Accordion controller. |
+| `basecoat-css/carousel` | Optional Carousel previous/next controls. |
 | `basecoat-css/chart` | Chart helper. Load Chart.js separately. |
+| `basecoat-css/code-block` | Optional Code Block copy buttons. |
 | `basecoat-css/combobox` | Combobox controller. |
 | `basecoat-css/command` | Command controller. |
-| `basecoat-css/drawer` | Drawer controller. |
+| `basecoat-css/context-menu` | Context Menu controller. |
+| `basecoat-css/date-picker` | Calendar and Date Picker helper. Load Flatpickr separately. Date Picker also uses Popover. |
+| `basecoat-css/drawer` | Drawer and Sheet controller. |
 | `basecoat-css/dropdown-menu` | Dropdown Menu controller. |
+| `basecoat-css/input-otp` | Input OTP visual slots and editing. |
+| `basecoat-css/menubar` | Menubar controller. |
+| `basecoat-css/navigation-menu` | Navigation Menu controller. |
 | `basecoat-css/popover` | Popover controller. |
 | `basecoat-css/range` | Slider/range controller. |
+| `basecoat-css/resizable` | Resizable controller. |
 | `basecoat-css/select` | Select controller. |
 | `basecoat-css/sidebar` | Sidebar controller. |
 | `basecoat-css/tabs` | Tabs controller. |
@@ -230,18 +245,27 @@ See [Templates](/templates) for the available macros and arguments.
 These components need JavaScript for behavior:
 
 - [Accordion](/components/accordion)
+- [Carousel](/components/carousel) (optional buttons; native scrolling works without JavaScript)
+- [Code Block](/components/code-block) (copy buttons)
 - [Combobox](/components/combobox)
 - [Command](/components/command)
+- [Context Menu](/components/context-menu)
 - [Drawer](/components/drawer)
 - [Dropdown Menu](/components/dropdown-menu)
+- [Input OTP](/components/input-otp) (visual slots)
+- [Menubar](/components/menubar)
+- [Navigation Menu](/components/navigation-menu)
 - [Popover](/components/popover)
+- [Resizable](/components/resizable)
 - [Select](/components/select)
+- [Sheet](/components/sheet) (uses the Drawer script)
 - [Sidebar](/components/sidebar)
 - [Slider](/components/slider)
 - [Tabs](/components/tabs)
+- [Theme Switcher](/components/theme-switcher)
 - [Toast](/components/toast)
 
-Chart uses a separate helper and is not included in `basecoat-css/all`.
+[Chart](/components/chart) uses Chart.js and the opt-in `chart.js` helper. [Calendar](/components/calendar) and [Date Picker](/components/date-picker) use Flatpickr and the opt-in `date-picker.js` helper. Every Basecoat style bundle includes their CSS.
 
 Each component page shows the minimal scripts or imports required for that component.
 
@@ -252,6 +276,42 @@ Basecoat initializes registered components on page load and when new DOM is inse
 Use `window.basecoat.initAll()` after manually inserting HTML that contains Basecoat components. It only initializes components that are not already initialized.
 
 Use `window.basecoat.initAll({ force: true })` when a framework or navigation library restores previously initialized DOM from a cache, such as an HTMX history restore. Force mode destroys existing component instances before reinitializing them, so it also resets transient state such as open menus, focus state, and active interactions.
+
+#### Deferring mutations
+
+Use `window.basecoat.deferMutations()` when a library updates the DOM in steps, such as a swap followed by a settle phase, and components should initialize once the DOM is final.
+
+```js
+const release = window.basecoat.deferMutations();
+try {
+  await updateDOMAndSettle();
+} finally {
+  release();
+}
+```
+
+- While a lease is held, Basecoat keeps observing the DOM but waits to initialize or clean up components. Each call returns its own release function. Repeated calls to the same release function are safe.
+- When the last lease is released, Basecoat destroys components that are still detached and initializes added components that are still in the document.
+- Page-load initialization, `init()`, `initAll()` and `refresh()` are not deferred.
+
+Unlike `stop()`, deferral keeps the removals Basecoat needs for cleanup. If the observer is stopped when the last lease is released, Basecoat cleans up detached components and discards queued additions. Call `start()` and `initAll()` to initialize them later. Restarting the observer before release also processes queued additions at release.
+
+## Using Basecoat with AI
+
+Give your agent the [Markdown index](/llms.txt) to look up individual components, or the [full reference](/llms-full.txt) for tools that accept a single file. Replace `[feature]` in this prompt with what you want to build.
+
+```text
+Build [feature] using Basecoat in this project's existing stack.
+Check the installed basecoat-css version, style pack, and JavaScript setup.
+Read https://basecoatui.com/llms.txt and fetch the Markdown pages for the components you need.
+Start from their HTML examples and preserve the documented structure and ARIA attributes.
+```
+
+To reuse these instructions in a supported coding agent, install the [Basecoat skill](https://github.com/hunvreus/basecoat/tree/main/skills/basecoat) from your project directory.
+
+```sh
+npx skills add hunvreus/basecoat --skill basecoat
+```
 
 ## Compatibility
 

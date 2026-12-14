@@ -3,7 +3,7 @@
 > **No dedicated component**
 > There is no dedicated pagination component in Basecoat.
 
-```mdx
+```html
 <nav role="navigation" aria-label="pagination" class="mx-auto flex w-full justify-center">
   <ul class="flex flex-row items-center gap-1">
     <li>
@@ -13,7 +13,7 @@
       </a>
     </li>
     <li><a href="#" class="btn" data-variant="ghost" data-size="icon">1</a></li>
-    <li><a href="#" class="btn" data-variant="outline" data-size="icon">2</a></li>
+    <li><a href="#" aria-current="page" class="btn" data-variant="outline" data-size="icon">2</a></li>
     <li><a href="#" class="btn" data-variant="ghost" data-size="icon">3</a></li>
     <li><div class="size-9 flex items-center justify-center"><svg class="size-4 shrink-0 lucide lucide-ellipsis" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></svg></div></li>
     <li>
@@ -28,33 +28,30 @@
 
 ## Usage
 
-<Steps>
-  <Step title="Include CSS">
+  1. **Include CSS**
 
-Import Tailwind and one full Basecoat style bundle.
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import only the base CSS, Pagination component CSS, and one style pack.
+   Or import only the base CSS, Button component CSS, and one style pack.
 
 ```css
 @import "tailwindcss";
-@import "basecoat-css/base.css";
+@import "basecoat-css/base/base.css";
 @import "basecoat-css/components/button.css";
 @import "basecoat-css/styles/vega.css";
 ```
 
-Pagination uses Button component CSS for its links and controls.
+   Pagination uses Button component CSS for its links and controls.
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Add your pagination HTML**
 
-  </Step>
-  <Step title="Add your pagination HTML">
-
-A pagination is fairly simple to implement with Tailwind using the Basecoat button classes:
+   A pagination is fairly simple to implement with Tailwind using the Basecoat button classes:
 
 ```html
 <nav role="navigation" aria-label="pagination" class="mx-auto flex w-full justify-center">
@@ -66,7 +63,7 @@ A pagination is fairly simple to implement with Tailwind using the Basecoat butt
       </a>
     </li>
     <li><a href="#" class="btn" data-variant="ghost" data-size="icon">1</a></li>
-    <li><a href="#" class="btn" data-variant="outline" data-size="icon">2</a></li>
+    <li><a href="#" aria-current="page" class="btn" data-variant="outline" data-size="icon">2</a></li>
     <li><a href="#" class="btn" data-variant="ghost" data-size="icon">3</a></li>
     <li><div class="size-9 flex items-center justify-center"><svg class="size-4 shrink-0 lucide lucide-ellipsis" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></svg></div></li>
     <li>
@@ -79,16 +76,13 @@ A pagination is fairly simple to implement with Tailwind using the Basecoat butt
 </nav>
 ```
 
-  </Step>
-</Steps>
-
 ## Examples
 
 ### RTL
 
 Pagination uses document direction and logical spacing. Set `dir="rtl"` on the pagination root or a parent.
 
-```mdx
+```html
 <nav dir="rtl" role="navigation" aria-label="ترقيم الصفحات" class="mx-auto flex w-full justify-center">
   <ul class="flex flex-row items-center gap-1">
     <li>
@@ -98,7 +92,7 @@ Pagination uses document direction and logical spacing. Set `dir="rtl"` on the p
       </a>
     </li>
     <li><a href="#" class="btn" data-variant="ghost" data-size="icon">١</a></li>
-    <li><a href="#" class="btn" data-variant="outline" data-size="icon">٢</a></li>
+    <li><a href="#" aria-current="page" class="btn" data-variant="outline" data-size="icon">٢</a></li>
     <li><a href="#" class="btn" data-variant="ghost" data-size="icon">٣</a></li>
     <li><div class="size-9 flex items-center justify-center"><svg class="size-4 shrink-0 lucide lucide-ellipsis" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></svg></div></li>
     <li>

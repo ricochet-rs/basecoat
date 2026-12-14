@@ -6,7 +6,7 @@
 # version vendored in inst/basecoat. The markup a component function emits is
 # only promised to match this release. Bumping it means bumping package.json
 # and running the `vendor` recipe in the justfile.
-bc_version <- "1.0.2"
+bc_version <- "1.4.6"
 
 #' Style Packs
 #'
@@ -37,12 +37,20 @@ bc_style_choices <- c("base", bc_styles)
 # asking for none of these is a page with no script at all.
 bc_scripts <- c(
   "accordion",
+  "carousel",
+  "code-block",
   "combobox",
   "command",
+  "context-menu",
+  "date-picker",
   "drawer",
   "dropdown-menu",
+  "input-otp",
+  "menubar",
+  "navigation-menu",
   "popover",
   "range",
+  "resizable",
   "select",
   "sidebar",
   "tabs",
@@ -57,8 +65,8 @@ bc_scripts <- c(
 #' @param style String or `NULL`. A style pack, one of `r toString(bc_styles)`,
 #'   or `"base"` for no visual style. `NULL` uses `"vega"`.
 #' @param js Bool or character vector. Scripts to load. Defaults to `FALSE`,
-#'   since components attach their own scripts. `TRUE` loads all of them, or
-#'   name the ones to load.
+#'   since components attach their own scripts. `TRUE` loads all of them
+#'   except `"date-picker"`, or name the ones to load.
 #' @param theme String or `NULL`. Path to a CSS file of your own, loaded after
 #'   the style pack so its tokens win. See [bc_theme()].
 #' @param source String. `"local"` (default) serves the bundled files. `"cdn"`
@@ -156,7 +164,28 @@ bc_deps <- function(
     paste0("basecoat-", style, ".min.css")
   }
 
-  scripts <- lapply(bc_script_files(js), function(file) {
+  files <- bc_script_files(js)
+
+  # jsDelivr serves Flatpickr from its own package, not from basecoat-css, so
+  # on the CDN it is a dependency of its own that comes first.
+  flatpickr <- NULL
+  if (!mount && source == "cdn" && "flatpickr.min.js" %in% files) {
+    files <- setdiff(files, "flatpickr.min.js")
+    flatpickr <- htmltools::htmlDependency(
+      name = "flatpickr",
+      version = bc_flatpickr_version,
+      src = c(
+        href = paste0(
+          "https://cdn.jsdelivr.net/npm/flatpickr@",
+          bc_flatpickr_version,
+          "/dist"
+        )
+      ),
+      script = list(src = "flatpickr.min.js", defer = NA)
+    )
+  }
+
+  scripts <- lapply(files, function(file) {
     list(src = paste0("js/", file), defer = NA)
   })
 
@@ -173,12 +202,20 @@ bc_deps <- function(
     all_files = FALSE
   )
 
+  if (!is.null(flatpickr)) {
+    dep <- list(flatpickr, dep)
+  }
+
   if (is.null(theme)) {
     return(dep)
   }
 
-  # The theme comes second, which is what lets its tokens win.
-  list(dep, bc_theme(theme))
+  if (inherits(dep, "html_dependency")) {
+    dep <- list(dep)
+  }
+
+  # The theme comes last, which is what lets its tokens win.
+  c(dep, list(bc_theme(theme)))
 }
 
 #' Custom Theme Stylesheet
@@ -222,7 +259,7 @@ bc_theme <- function(path) {
     version = "1.0.0",
     src = c(file = dirname(path)),
     stylesheet = file,
-    # The file's own directory is the caller's, so copy nothing that sits beside
+    # The file's own directory is the caller's, so copy no other file from
     # it into the rendered page.
     all_files = FALSE
   ))
@@ -241,8 +278,18 @@ bc_script_files <- function(js, call = caller_env()) {
 
   js <- arg_match(js, bc_scripts, multiple = TRUE, error_call = call)
 
-  c("basecoat.min.js", paste0(js, ".min.js"), bc_own_scripts)
+  # The date picker opens in a popover and drives Flatpickr, so both have to
+  # load before it.
+  date_picker <- if ("date-picker" %in% js) {
+    js <- union(setdiff(js, "date-picker"), "popover")
+    c("flatpickr.min.js", "date-picker.min.js")
+  }
+
+  c("basecoat.min.js", paste0(js, ".min.js"), date_picker, bc_own_scripts)
 }
+
+# The bundled Flatpickr release, copied from npm by the `vendor` recipe.
+bc_flatpickr_version <- "4.6.13"
 
 # This package's own, from `srcjs/`, and always last: they correct vendored
 # behaviour by listening after it rather than by forking it.
@@ -268,8 +315,13 @@ bc_script_dep <- function(name = NULL, popover = FALSE) {
 
   deps <- list(script_dep("runtime", "basecoat.min.js"))
 
-  if (!is.null(name)) {
-    deps <- c(deps, list(script_dep(name)))
+  # Several names load in the order given. The calendar and date picker
+  # scripts look for Flatpickr, so it loads right before them.
+  for (one in name) {
+    if (one == "date-picker") {
+      deps <- c(deps, list(script_dep("flatpickr", "flatpickr.min.js")))
+    }
+    deps <- c(deps, list(script_dep(one)))
   }
 
   if (popover) {
@@ -307,8 +359,8 @@ bc_init <- function(force = FALSE) {
 #'
 #' Load Basecoat in a Shiny app.
 #' This calls [bc_deps()] and additionally lets your Shiny app read and update
-#' [bc_radio_group()], [bc_slider()], [bc_select()], [bc_combobox()], and
-#' [bc_accordion()].
+#' [bc_radio_group()], [bc_slider()], [bc_select()], [bc_combobox()],
+#' [bc_date_picker()], [bc_calendar()], and [bc_accordion()].
 #'
 #' @param ... Arguments passed on to [bc_deps()], such as `style` and `theme`.
 #' @return A list of [htmltools::htmlDependency()] objects.

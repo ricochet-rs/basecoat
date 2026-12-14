@@ -1,8 +1,9 @@
 # Slider
 
-```mdx
+```html
 <input
   type="range"
+  aria-label="Level"
   class="input w-full"
   min="0"
   max="100"
@@ -12,58 +13,50 @@
 
 ## Usage
 
-<Steps>
-  <Step title="Include CSS">
+  1. **Include CSS**
 
-Import Tailwind and one full Basecoat style bundle.
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import only the base CSS, Slider component CSS, and one style pack.
+   Or import only the base CSS, Slider component CSS, and one style pack.
 
 ```css
 @import "tailwindcss";
-@import "basecoat-css/base.css";
+@import "basecoat-css/base/base.css";
 @import "basecoat-css/components/range.css";
 @import "basecoat-css/styles/vega.css";
 ```
 
-Slider uses the Range component CSS.
+   Slider uses the Range component CSS.
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Include JavaScript**
 
-  </Step>
-  <Step title="Include JavaScript">
-
-Copy or serve the full Basecoat JavaScript bundle.
+   Copy or serve the full Basecoat JavaScript bundle.
 
 ```html
 <script src="/assets/js/all.min.js" defer></script>
 ```
 
-Or copy or serve the Basecoat runtime and Slider script.
+   Or copy or serve the Basecoat runtime and Slider script.
 
 ```html
 <script src="/assets/js/basecoat.min.js" defer></script>
 <script src="/assets/js/range.min.js" defer></script>
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  3. **Add your slider HTML**
 
-  </Step>
-  <Step title="Add your slider HTML">
-
-Use a native `<input type="range" class="input">`. Include `range.js` so Basecoat can keep the filled track in sync with the input value.
+   Use a native `<input type="range" aria-label="Level" class="input">`. Include `range.js` so Basecoat can keep the filled track in sync with the input value.
 
 ```html
-<input type="range" class="input w-full" min="0" max="100" value="50" />
+<input type="range" aria-label="Level" class="input w-full" min="0" max="100" value="50" />
 ```
-
-  </Step>
-</Steps>
 
 ### HTML structure
 
@@ -74,17 +67,19 @@ Use a native `<input type="range" class="input">`. Include `range.js` so Basecoa
 
 Basecoat intentionally uses the native range input. Unlike shadcn/ui's Base UI slider, it does not support multiple thumbs or vertical orientation.
 
+Resetting the owning form restores the initial range value and fill.
+
 ## Examples
 
 ### Default
 
-```mdx
-<input type="range" class="input w-full" min="0" max="100" value="50" />
+```html
+<input type="range" aria-label="Level" class="input w-full" min="0" max="100" value="50" />
 ```
 
 ### Label
 
-```mdx
+```html
 <div class="grid w-full gap-1 max-w-sm">
   <div class="flex items-center justify-between gap-2">
     <label class="label" for="temperature">Temperature</label>
@@ -104,12 +99,12 @@ Basecoat intentionally uses the native range input. Unlike shadcn/ui's Base UI s
 
 ### Disabled
 
-```mdx
-<input type="range" class="input w-full" min="0" max="100" value="50" disabled />
+```html
+<input type="range" aria-label="Level" class="input w-full" min="0" max="100" value="50" disabled />
 ```
 
 ### RTL
 
-```mdx
-<input type="range" class="input w-full" min="0" max="100" value="50" dir="rtl" />
+```html
+<input type="range" aria-label="المستوى" class="input w-full" min="0" max="100" value="50" dir="rtl" />
 ```

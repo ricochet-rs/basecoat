@@ -2,7 +2,7 @@
 
 A vertically stacked set of interactive headings that each reveal a section of content.
 
-```mdx
+```html
 <section class="accordion">
   <details open>
     <summary>
@@ -30,47 +30,42 @@ A vertically stacked set of interactive headings that each reveal a section of c
 
 ## Usage
 
-<Steps>
-  <Step title="Include CSS">
+  1. **Include CSS**
 
-Import Tailwind and one full Basecoat style bundle.
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import only the base CSS, Accordion component CSS, and one style pack.
+   Or import only the base CSS, Accordion component CSS, and one style pack.
 
 ```css
 @import "tailwindcss";
-@import "basecoat-css/base.css";
+@import "basecoat-css/base/base.css";
 @import "basecoat-css/components/accordion.css";
 @import "basecoat-css/styles/vega.css";
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Include JavaScript**
 
-  </Step>
-  <Step title="Include JavaScript">
-
-Copy or serve the full Basecoat JavaScript bundle.
+   Copy or serve the full Basecoat JavaScript bundle.
 
 ```html
 <script src="/assets/js/all.min.js" defer></script>
 ```
 
-Or copy or serve the Basecoat runtime and Accordion script.
+   Or copy or serve the Basecoat runtime and Accordion script.
 
 ```html
 <script src="/assets/js/basecoat.min.js" defer></script>
 <script src="/assets/js/accordion.min.js" defer></script>
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
-
-  </Step>
-  <Step title="Add your accordion HTML">
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  3. **Add your accordion HTML**
 
 ```html
 <section class="accordion">
@@ -83,9 +78,6 @@ Using CDN or bundler imports? See the [Installation page](/installation).
   </details>
 </section>
 ```
-
-  </Step>
-</Steps>
 
 Basecoat uses native `<details>` and `<summary>` elements for disclosure semantics. The accordion JavaScript only enforces single-item behavior by default and prevents disabled items from toggling. Add `data-multiple` to the root when more than one item can be open at a time.
 
@@ -110,9 +102,7 @@ Basecoat uses native `<details>` and `<summary>` elements for disclosure semanti
   </dd>
 </dl>
 
-### JavaScript API
-
-Accordion does not expose custom methods or events. Programmatically open or close an item with the native `details.open` boolean.
+Programmatically open or close an item with the native `details.open` boolean.
 
 ```js
 document.querySelector("#billing").open = true
@@ -124,7 +114,7 @@ document.querySelector("#billing").open = true
 
 A basic accordion that shows one item at a time. The first item is open by default.
 
-```mdx
+```html
 <section class="accordion">
   <details open>
     <summary>
@@ -154,7 +144,7 @@ A basic accordion that shows one item at a time. The first item is open by defau
 
 Use `data-multiple` to allow multiple items to be open at the same time.
 
-```mdx
+```html
 <section class="accordion" data-multiple>
   <details open>
     <summary>
@@ -184,7 +174,7 @@ Use `data-multiple` to allow multiple items to be open at the same time.
 
 Use `aria-disabled="true"` on an item to disable it.
 
-```mdx
+```html
 <section class="accordion">
   <details open>
     <summary>
@@ -214,7 +204,7 @@ Use `aria-disabled="true"` on an item to disable it.
 
 Add horizontal padding to the rows when using a bordered root.
 
-```mdx
+```html
 <section class="accordion rounded-md border [&>details>summary]:px-4 [&>details>:not(summary)]:px-4">
   <details id="billing" open>
     <summary>
@@ -244,7 +234,7 @@ Add horizontal padding to the rows when using a bordered root.
 
 Wrap the accordion in a card for grouped support or billing content.
 
-```mdx
+```html
 <div class="card">
   <header>
     <h2>Subscription & Billing</h2>
@@ -282,7 +272,7 @@ Wrap the accordion in a card for grouped support or billing content.
 
 Accordion spacing uses logical properties. Set `dir="rtl"` on the accordion or a parent element.
 
-```mdx
+```html
 <section class="accordion" dir="rtl">
   <details open>
     <summary>

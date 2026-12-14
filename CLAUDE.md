@@ -10,6 +10,12 @@ Never edit `man/*.Rd` or `NAMESPACE` by hand. Edit the roxygen in `R/` and run
 Phosphor only, never Lucide. Paths live in `R/icons.R`, copied from
 `node_modules/@phosphor-icons/core/assets/`.
 
+## New components
+
+Add every new component to `_pkgdown.yml` and give it a section with an example
+in `vignettes/articles/Components.qmd`, placed with its reference group.
+`tests/testthat/test-components-article.R` fails when one is missing.
+
 ## NEWS.md
 
 Keep every bullet to one line. Only add an entry for a genuinely new exported

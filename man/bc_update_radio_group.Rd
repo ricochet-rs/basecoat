@@ -3,6 +3,8 @@
 \name{bc_update_radio_group}
 \alias{bc_update_radio_group}
 \alias{bc_update_slider}
+\alias{bc_update_date_picker}
+\alias{bc_update_calendar}
 \alias{bc_update_select}
 \alias{bc_update_combobox}
 \alias{bc_update_accordion}
@@ -14,6 +16,10 @@
 bc_update_radio_group(id, value, session = shiny::getDefaultReactiveDomain())
 
 bc_update_slider(id, value, session = shiny::getDefaultReactiveDomain())
+
+bc_update_date_picker(id, value, session = shiny::getDefaultReactiveDomain())
+
+bc_update_calendar(id, value, session = shiny::getDefaultReactiveDomain())
 
 bc_update_select(id, value, session = shiny::getDefaultReactiveDomain())
 
@@ -32,7 +38,8 @@ bc_update_theme_switcher(id, mode, session = shiny::getDefaultReactiveDomain())
 
 \item{value}{The new value. A string for \code{\link[=bc_radio_group]{bc_radio_group()}}, a number for
 \code{\link[=bc_slider]{bc_slider()}}, and a character vector for \code{\link[=bc_select]{bc_select()}} and
-\code{\link[=bc_combobox]{bc_combobox()}}.}
+\code{\link[=bc_combobox]{bc_combobox()}}. For \code{\link[=bc_date_picker]{bc_date_picker()}} and \code{\link[=bc_calendar]{bc_calendar()}}, a \code{Date}
+or \code{"YYYY-MM-DD"} string, two for a range, or \code{NULL} to clear it.}
 
 \item{session}{The Shiny session. Defaults to the current session.}
 

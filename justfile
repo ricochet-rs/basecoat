@@ -37,10 +37,13 @@ vendor:
   cp node_modules/basecoat-css/dist/js/*.min.js inst/basecoat/js/
   # Chart has no component function, so nothing can ask for its script.
   rm inst/basecoat/js/chart.min.js
+  # The calendar and date picker scripts drive Flatpickr.
+  cp node_modules/flatpickr/dist/flatpickr.min.js inst/basecoat/js/
   # This package's own scripts, loaded after the vendored ones so they can
   # correct behaviour rather than fork it.
   cp srcjs/*.js inst/basecoat/js/
   cp node_modules/basecoat-css/LICENSE.md inst/basecoat/LICENSE.md
+  cp node_modules/flatpickr/LICENSE.md inst/basecoat/LICENSE-flatpickr.md
   du -sh inst/basecoat
 
 # Build the website into _site/ and open it (needs the rd2qmd CLI on PATH).

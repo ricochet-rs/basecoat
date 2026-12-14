@@ -25,6 +25,8 @@ reference:
       - bc_card
       - bc_sidebar
       - bc_scroll_area
+      - bc_resizable
+      - bc_carousel
       - bc_item
       - bc_empty
   - title: Actions
@@ -56,12 +58,17 @@ reference:
       - bc_combobox_option
       - bc_combobox_group
       - bc_combobox_separator
+      - bc_input_otp
+      - bc_date_picker
+      - bc_calendar
   - title: Navigation
     desc: Moving between views.
     contents:
       - bc_tabs
       - bc_tab
       - bc_breadcrumb
+      - bc_navigation_menu
+      - bc_menubar
   - title: Overlays
     desc: Content layered over the page.
     contents:
@@ -69,7 +76,10 @@ reference:
       - bc_dialog_trigger
       - bc_alert_dialog
       - bc_drawer
+      - bc_sheet
       - bc_popover
+      - bc_hover_card
+      - bc_context_menu
       - bc_tooltip
       - bc_toast
   - title: Display
@@ -83,6 +93,15 @@ reference:
       - bc_skeleton
       - bc_spinner
       - bc_accordion
+      - bc_code_block
+      - bc_marker
+      - bc_attachment
+      - bc_trace
+  - title: Conversation
+    desc: Messages and the bubbles inside them.
+    contents:
+      - bc_message
+      - bc_bubble
   - title: Misc
     contents:
       - bc_theme_builder

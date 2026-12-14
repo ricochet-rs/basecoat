@@ -1,6 +1,6 @@
 # Kbd
 
-```mdx
+```html
 <div class="flex flex-col items-center gap-4">
   <span class="inline-flex items-center gap-1">
     <kbd class="kbd">⌘</kbd>
@@ -18,67 +18,57 @@
 
 ## Usage
 
-<Steps>
-  <Step title="Include CSS">
+  1. **Include CSS**
 
-Import Tailwind and one full Basecoat style bundle.
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import only the base CSS, Kbd component CSS, and one style pack.
+   Or import only the base CSS, the component CSS files used in the examples, and one style pack.
 
 ```css
 @import "tailwindcss";
-@import "basecoat-css/base.css";
+@import "basecoat-css/base/base.css";
 @import "basecoat-css/components/button.css";
-@import "basecoat-css/components/button-group.css";
 @import "basecoat-css/components/input-group.css";
 @import "basecoat-css/components/kbd.css";
-@import "basecoat-css/components/tooltip.css";
 @import "basecoat-css/styles/vega.css";
 ```
 
-Kbd examples compose Button, Button Group, Input Group, and Tooltip styles.
+   Kbd examples compose Button and Input Group styles.
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Add your kbd HTML**
 
-  </Step>
-  <Step title="Add your kbd HTML">
-
-Use `<kbd class="kbd">` for a key label. Use an inline wrapper with utilities when grouping multiple keys.
+   Use `<kbd class="kbd">` for a key label. Use an inline wrapper with utilities when grouping multiple keys.
 
 ```html
 <kbd class="kbd">⌘K</kbd>
 ```
 
-  </Step>
-</Steps>
-
-Keyboard labels are direction-neutral. Surrounding spacing should use logical utilities when position matters.
-
 ## Examples
 
 ### Group
 
-```mdx
+```html
 <p class="text-muted-foreground text-sm">Use <span class="inline-flex items-center gap-1"><kbd class="kbd">Ctrl</kbd><span>+</span><kbd class="kbd">B</kbd></span> <span class="inline-flex items-center gap-1"><kbd class="kbd">Ctrl</kbd><span>+</span><kbd class="kbd">K</kbd></span> to open the command palette</p>
 ```
 
 ### Button
 
-```mdx
+```html
 <button class="btn" data-variant="outline">
   Accept
-  <kbd class="kbd translate-x-0.5" data-icon="inline-end">⏎</kbd>
+  <kbd class="kbd ms-0.5" data-icon="inline-end">⏎</kbd>
 </button>
 ```
 
 ### Input Group
 
-```mdx
+```html
 <div class="input-group">
   <input type="search" placeholder="Search..." />
   <span data-align="start" aria-hidden="true"><svg class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg></span>
@@ -89,11 +79,11 @@ Keyboard labels are direction-neutral. Surrounding spacing should use logical ut
 </div>
 ```
 
-## RTL
+### RTL
 
 Keyboard labels are direction-neutral. Surrounding spacing should use logical utilities when position matters.
 
-```mdx
+```html
 <div class="flex flex-col items-center gap-4" dir="rtl">
   <span class="inline-flex items-center gap-1">
     <kbd class="kbd">⌘</kbd>

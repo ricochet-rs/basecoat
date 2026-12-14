@@ -7,6 +7,7 @@
 
 @source "../R";
 @source "../inst/examples/*.R";
+@source "../vignettes/articles/*.qmd";
 
 /* This pack squares its components with `rounded-none` rather than by moving
    --radius, so the prose block has to be told as well or code sits round

@@ -1,12 +1,12 @@
 # Dropdown Menu
 
-```mdx
+```html
 <div id="demo-dropdown-menu" class="dropdown-menu">
   <button type="button" id="demo-dropdown-menu-trigger" aria-haspopup="menu" aria-controls="demo-dropdown-menu-menu" aria-expanded="false" class="btn" data-variant="outline">Open</button>
   <div id="demo-dropdown-menu-popover" data-popover aria-hidden="true" class="w-40">
     <div role="menu" id="demo-dropdown-menu-menu" aria-labelledby="demo-dropdown-menu-trigger">
       <div role="group" aria-labelledby="demo-dropdown-account">
-        <div role="heading" id="demo-dropdown-account">My Account</div>
+        <div data-group-label aria-hidden="true" id="demo-dropdown-account">My Account</div>
         <div role="menuitem">
           <span>Profile</span>
           <kbd>⇧⌘P</kbd>
@@ -48,53 +48,51 @@
 
 ## Usage
 
-> **Template macros available**
-> This component ships a `dropdown_menu()` macro for Jinja and Nunjucks.
-> [More](/templates#dropdown_menu)
+Opening with a pointer leaves the items unhighlighted until you move over an item or press an arrow key. Enter, Space, and ArrowDown open on the first enabled item. ArrowUp opens on the last. When the menu is open, type to move to a matching item.
+
+> **Submenus**
+> Dropdown Menu does not support submenus.
 
 Basecoat dropdown menus are inline-positioned relative to the `.dropdown-menu` wrapper. This differs from shadcn/ui's portalled Base UI implementation, but keeps the markup dependency-free and matches Basecoat's current popover/select positioning model.
 
-<Steps>
-  <Step title="Include CSS">
+  1. **Include CSS**
 
-Import Tailwind and one full Basecoat style bundle.
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import only the base CSS, Dropdown Menu component CSS, and one style pack.
+   Or import the base CSS, the component CSS files used in the examples, and one style pack.
 
 ```css
 @import "tailwindcss";
-@import "basecoat-css/base.css";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/button.css";
+@import "basecoat-css/components/popover.css";
 @import "basecoat-css/components/dropdown-menu.css";
 @import "basecoat-css/styles/vega.css";
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Include JavaScript**
 
-  </Step>
-  <Step title="Include JavaScript">
-
-Copy or serve the full Basecoat JavaScript bundle.
+   Copy or serve the full Basecoat JavaScript bundle.
 
 ```html
 <script src="/assets/js/all.min.js" defer></script>
 ```
 
-Or copy or serve the Basecoat runtime and Dropdown Menu script.
+   Or copy or serve the Basecoat runtime and Dropdown Menu script.
 
 ```html
 <script src="/assets/js/basecoat.min.js" defer></script>
 <script src="/assets/js/dropdown-menu.min.js" defer></script>
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
-
-  </Step>
-  <Step title="Add your dropdown menu HTML">
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  3. **Add your dropdown menu HTML**
 
 ```html
 <div id="demo-dropdown-menu" class="dropdown-menu">
@@ -102,7 +100,7 @@ Using CDN or bundler imports? See the [Installation page](/installation).
   <div id="demo-dropdown-menu-popover" data-popover aria-hidden="true" class="w-40">
     <div role="menu" id="demo-dropdown-menu-menu" aria-labelledby="demo-dropdown-menu-trigger">
       <div role="group" aria-labelledby="demo-dropdown-account">
-        <div role="heading" id="demo-dropdown-account">My Account</div>
+        <div data-group-label aria-hidden="true" id="demo-dropdown-account">My Account</div>
         <div role="menuitem">
           <span>Profile</span>
           <kbd>⇧⌘P</kbd>
@@ -141,8 +139,6 @@ Using CDN or bundler imports? See the [Installation page](/installation).
   </div>
 </div>
 ```
-  </Step>
-</Steps>
 
 ### HTML structure
 
@@ -155,7 +151,7 @@ Using CDN or bundler imports? See the [Installation page](/installation).
       <dd>Trigger button. The script toggles <code>aria-expanded</code> and manages keyboard navigation.</dd>
       <dt><code>&lt;div data-popover aria-hidden="true"&gt;</code></dt>
       <dd>
-        Menu content popover. Set <code>data-side="top|right|bottom|left|inline-start|inline-end"</code> and <code>data-align="start|center|end"</code> to control placement.
+        Menu content popover. Set <code>data-side="top|right|bottom|left|inline-start|inline-end"</code> and <code>data-align="start|center|end"</code> to control placement. For a trigger near the inline end of the viewport, use <code>data-align="end"</code> so the menu extends inward.
         <dl>
           <dt><code>&lt;div role="menu"&gt;</code></dt>
           <dd>
@@ -163,10 +159,10 @@ Using CDN or bundler imports? See the [Installation page](/installation).
             <dl>
               <dt><code>&lt;div role="group" aria-labelledby="&#123; HEADING_ID &#125;"&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
               <dd>Groups related menu items.</dd>
-              <dt><code>&lt;div role="heading" id="&#123; HEADING_ID &#125;"&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+              <dt><code>&lt;div data-group-label aria-hidden="true" id="&#123; HEADING_ID &#125;"&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
               <dd>Group heading/label.</dd>
               <dt><code>&lt;div role="menuitem"&gt;</code></dt>
-              <dd>Standard action item. Use <code>aria-disabled="true"</code> for disabled items.</dd>
+              <dd>Standard action item. Add <code>aria-disabled="true"</code> to disable it, <code>data-variant="destructive"</code> for destructive actions, or <code>data-inset</code> to align its label with checkbox or radio items.</dd>
               <dt><code>&lt;div role="menuitemcheckbox" aria-checked="true"&gt;</code></dt>
               <dd>Checkbox-style item. Add a child with <code>data-indicator</code> for the checked icon.</dd>
               <dt><code>&lt;div role="menuitemradio" aria-checked="true"&gt;</code></dt>
@@ -196,13 +192,13 @@ Using CDN or bundler imports? See the [Installation page](/installation).
 
 ### Basic
 
-```mdx
+```html
 <div id="dropdown-basic" class="dropdown-menu">
   <button type="button" id="dropdown-basic-trigger" aria-haspopup="menu" aria-controls="dropdown-basic-menu" aria-expanded="false" class="btn" data-variant="outline">Open</button>
   <div id="dropdown-basic-popover" data-popover aria-hidden="true" class="min-w-32">
     <div role="menu" id="dropdown-basic-menu" aria-labelledby="dropdown-basic-trigger">
       <div role="group" aria-labelledby="dropdown-basic-account">
-        <div role="heading" id="dropdown-basic-account">My Account</div>
+        <div data-group-label aria-hidden="true" id="dropdown-basic-account">My Account</div>
         <div role="menuitem">Profile</div>
         <div role="menuitem">Billing</div>
         <div role="menuitem">Settings</div>
@@ -218,13 +214,13 @@ Using CDN or bundler imports? See the [Installation page](/installation).
 
 ### Shortcuts
 
-```mdx
+```html
 <div id="dropdown-shortcuts" class="dropdown-menu">
   <button type="button" id="dropdown-shortcuts-trigger" aria-haspopup="menu" aria-controls="dropdown-shortcuts-menu" aria-expanded="false" class="btn" data-variant="outline">Open</button>
   <div id="dropdown-shortcuts-popover" data-popover aria-hidden="true" class="min-w-46">
     <div role="menu" id="dropdown-shortcuts-menu" aria-labelledby="dropdown-shortcuts-trigger">
       <div role="group" aria-labelledby="dropdown-shortcuts-account">
-        <div role="heading" id="dropdown-shortcuts-account">My Account</div>
+        <div data-group-label aria-hidden="true" id="dropdown-shortcuts-account">My Account</div>
         <div role="menuitem">
           <span>Profile</span>
           <kbd>⇧⌘P</kbd>
@@ -250,7 +246,7 @@ Using CDN or bundler imports? See the [Installation page](/installation).
 
 ### Icons
 
-```mdx
+```html
 <div id="dropdown-icons" class="dropdown-menu">
   <button type="button" id="dropdown-icons-trigger" aria-haspopup="menu" aria-controls="dropdown-icons-menu" aria-expanded="false" class="btn" data-variant="outline">Open</button>
   <div id="dropdown-icons-popover" data-popover aria-hidden="true" class="min-w-32">
@@ -275,13 +271,13 @@ Using CDN or bundler imports? See the [Installation page](/installation).
 
 ### Checkboxes
 
-```mdx
+```html
 <div id="dropdown-checkboxes" class="dropdown-menu">
   <button type="button" id="dropdown-checkboxes-trigger" aria-haspopup="menu" aria-controls="dropdown-checkboxes-menu" aria-expanded="false" class="btn" data-variant="outline">Open</button>
   <div id="dropdown-checkboxes-popover" data-popover aria-hidden="true" class="w-40">
     <div role="menu" id="dropdown-checkboxes-menu" aria-labelledby="dropdown-checkboxes-trigger">
       <div role="group" aria-labelledby="dropdown-checkboxes-label">
-        <div role="heading" id="dropdown-checkboxes-label">Appearance</div>
+        <div data-group-label aria-hidden="true" id="dropdown-checkboxes-label">Appearance</div>
         <div role="menuitemcheckbox" aria-checked="true">
           <span data-indicator><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
           Status Bar
@@ -302,13 +298,13 @@ Using CDN or bundler imports? See the [Installation page](/installation).
 
 ### Checkboxes Icons
 
-```mdx
+```html
 <div id="dropdown-checkboxes-icons" class="dropdown-menu">
   <button type="button" id="dropdown-checkboxes-icons-trigger" aria-haspopup="menu" aria-controls="dropdown-checkboxes-icons-menu" aria-expanded="false" class="btn" data-variant="outline">Notifications</button>
   <div id="dropdown-checkboxes-icons-popover" data-popover aria-hidden="true" class="w-48">
     <div role="menu" id="dropdown-checkboxes-icons-menu" aria-labelledby="dropdown-checkboxes-icons-trigger">
       <div role="group" aria-labelledby="dropdown-checkboxes-icons-label">
-        <div role="heading" id="dropdown-checkboxes-icons-label">Notification Preferences</div>
+        <div data-group-label aria-hidden="true" id="dropdown-checkboxes-icons-label">Notification Preferences</div>
         <div role="menuitemcheckbox" aria-checked="true">
           <span data-indicator><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
           <svg class="lucide lucide-mail" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>
@@ -332,13 +328,13 @@ Using CDN or bundler imports? See the [Installation page](/installation).
 
 ### Radio group
 
-```mdx
+```html
 <div id="dropdown-radio-group" class="dropdown-menu">
   <button type="button" id="dropdown-radio-group-trigger" aria-haspopup="menu" aria-controls="dropdown-radio-group-menu" aria-expanded="false" class="btn" data-variant="outline">Open</button>
   <div id="dropdown-radio-group-popover" data-popover aria-hidden="true" class="min-w-32">
     <div role="menu" id="dropdown-radio-group-menu" aria-labelledby="dropdown-radio-group-trigger">
       <div role="group" aria-labelledby="dropdown-radio-label">
-        <div role="heading" id="dropdown-radio-label">Panel Position</div>
+        <div data-group-label aria-hidden="true" id="dropdown-radio-label">Panel Position</div>
         <div role="menuitemradio" aria-checked="false">
           <span data-indicator><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
           Top
@@ -359,13 +355,13 @@ Using CDN or bundler imports? See the [Installation page](/installation).
 
 ### Radio Icons
 
-```mdx
+```html
 <div id="dropdown-radio-icons" class="dropdown-menu">
   <button type="button" id="dropdown-radio-icons-trigger" aria-haspopup="menu" aria-controls="dropdown-radio-icons-menu" aria-expanded="false" class="btn" data-variant="outline">Payment Method</button>
   <div id="dropdown-radio-icons-popover" data-popover aria-hidden="true" class="min-w-56">
     <div role="menu" id="dropdown-radio-icons-menu" aria-labelledby="dropdown-radio-icons-trigger">
       <div role="group" aria-labelledby="dropdown-radio-icons-label">
-        <div role="heading" id="dropdown-radio-icons-label">Select Payment Method</div>
+        <div data-group-label aria-hidden="true" id="dropdown-radio-icons-label">Select Payment Method</div>
         <div role="menuitemradio" aria-checked="true">
           <span data-indicator><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
           <svg class="lucide lucide-credit-card" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2" /><line x1="2" x2="22" y1="10" y2="10" /></svg>
@@ -389,7 +385,7 @@ Using CDN or bundler imports? See the [Installation page](/installation).
 
 ### Destructive
 
-```mdx
+```html
 <div id="dropdown-destructive" class="dropdown-menu">
   <button type="button" id="dropdown-destructive-trigger" aria-haspopup="menu" aria-controls="dropdown-destructive-menu" aria-expanded="false" class="btn" data-variant="outline">Actions</button>
   <div id="dropdown-destructive-popover" data-popover aria-hidden="true" class="min-w-32">
@@ -415,7 +411,7 @@ Using CDN or bundler imports? See the [Installation page](/installation).
 
 ### Avatar
 
-```mdx
+```html
 <div id="dropdown-avatar" class="dropdown-menu">
   <button type="button" id="dropdown-avatar-trigger" aria-haspopup="menu" aria-controls="dropdown-avatar-menu" aria-expanded="false" class="btn rounded-full" data-variant="ghost" data-size="icon">
     <span class="avatar">
@@ -449,14 +445,14 @@ Using CDN or bundler imports? See the [Installation page](/installation).
 
 Dropdown menus support document direction. Set `dir="rtl"` on the dropdown root or a parent element. Use logical alignment data attributes where possible.
 
-```mdx
+```html
 <div dir="rtl">
   <div id="dropdown-rtl" class="dropdown-menu">
     <button type="button" id="dropdown-rtl-trigger" aria-haspopup="menu" aria-controls="dropdown-rtl-menu" aria-expanded="false" class="btn" data-variant="outline">افتح القائمة</button>
     <div id="dropdown-rtl-popover" data-popover aria-hidden="true" class="w-36" data-align="end">
       <div role="menu" id="dropdown-rtl-menu" aria-labelledby="dropdown-rtl-trigger">
         <div role="group" aria-labelledby="dropdown-rtl-team">
-          <div role="heading" id="dropdown-rtl-team">الفريق</div>
+          <div data-group-label aria-hidden="true" id="dropdown-rtl-team">الفريق</div>
           <div role="menuitem">الفريق</div>
           <div role="menuitem">
             <span>فريق جديد</span>
@@ -465,7 +461,7 @@ Dropdown menus support document direction. Set `dir="rtl"` on the dropdown root 
         </div>
         <hr role="separator" />
         <div role="group" aria-labelledby="dropdown-rtl-view">
-          <div role="heading" id="dropdown-rtl-view">عرض</div>
+          <div data-group-label aria-hidden="true" id="dropdown-rtl-view">عرض</div>
           <div role="menuitemcheckbox" aria-checked="true">
             <span data-indicator><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
             شريط الحالة
@@ -481,7 +477,7 @@ Dropdown menus support document direction. Set `dir="rtl"` on the dropdown root 
         </div>
         <hr role="separator" />
         <div role="group" aria-labelledby="dropdown-rtl-position">
-          <div role="heading" id="dropdown-rtl-position">الموضع</div>
+          <div data-group-label aria-hidden="true" id="dropdown-rtl-position">الموضع</div>
           <div role="menuitemradio" aria-checked="false">
             <span data-indicator><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
             أعلى

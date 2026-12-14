@@ -53,3 +53,7 @@ SVGs
 (?i)vendored
 (?i)viewport
 (?i)html
+Flatpickr
+Resizable
+Menubar
+pnpm

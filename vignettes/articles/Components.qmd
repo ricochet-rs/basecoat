@@ -39,6 +39,30 @@ bc_scroll_area(
 )
 ```
 
+## Resizable
+
+```{r results="asis"}
+bc_resizable(
+  htmltools::div(class = "p-4", "Files"),
+  htmltools::div(class = "p-4", "Preview"),
+  label = "Files",
+  size = 30,
+  class = "h-48 w-full rounded-lg border"
+)
+```
+
+## Carousel
+
+```{r results="asis"}
+bc_carousel(
+  bc_card(bc_card_body("First")),
+  bc_card(bc_card_body("Second")),
+  bc_card(bc_card_body("Third")),
+  label = "Featured items",
+  class = "mx-12 max-w-xs"
+)
+```
+
 ## Item
 
 ```{r results="asis"}
@@ -138,6 +162,11 @@ bc_theme_switcher()
 ```{r results="asis"}
 bc_field_group(
   aria_label = "Account credentials",
+  bc_field(
+    htmltools::tags$label(`for` = "username-field", "Username"),
+    htmltools::tags$input(id = "username-field", type = "text", class = "input"),
+    htmltools::tags$p("Choose a unique username for your account.")
+  ),
   bc_input(
     id = "email-field",
     label = "Email",
@@ -269,11 +298,53 @@ bc_native_select(
 ```{r results="asis"}
 bc_combobox(
   "framework",
-  bc_combobox_option("Next.js"),
-  bc_combobox_option("SvelteKit"),
-  bc_combobox_option("Remix"),
+  bc_combobox_group(
+    "React",
+    bc_combobox_option("Next.js"),
+    bc_combobox_option("Remix")
+  ),
+  bc_combobox_separator(),
+  bc_combobox_group(
+    "Svelte",
+    bc_combobox_option("SvelteKit")
+  ),
   placeholder = "Select a framework",
   class = "w-60"
+)
+```
+
+## One-Time Code Input
+
+```{r results="asis"}
+bc_input_otp("code", "Verification code", groups = c(3, 3))
+```
+
+## Date Picker
+
+```{r results="asis"}
+htmltools::div(
+  class = "flex flex-wrap gap-4",
+  htmltools::div(class = "w-64", bc_date_picker("due", label = "Due date")),
+  htmltools::div(
+    class = "w-72",
+    bc_date_picker(
+      "trip",
+      label = "Trip",
+      value = c("2026-01-20", "2026-02-09"),
+      range = TRUE,
+      months = 2
+    )
+  )
+)
+```
+
+## Calendar
+
+```{r results="asis"}
+bc_calendar(
+  "stay",
+  value = c("2026-01-12", "2026-01-18"),
+  mode = "range"
 )
 ```
 
@@ -294,6 +365,48 @@ bc_breadcrumb(
   bc_breadcrumb_item("Home", href = "#"),
   bc_breadcrumb_item("Components", href = "#"),
   bc_breadcrumb_item("Breadcrumb", current = TRUE)
+)
+```
+
+## Navigation Menu
+
+```{r results="asis"}
+bc_navigation_menu(
+  bc_navigation_menu_item(
+    "Getting started",
+    bc_navigation_menu_link(
+      "Introduction",
+      "#",
+      description = "What basecoat is and when to use it."
+    ),
+    bc_navigation_menu_link(
+      "Installation",
+      "#",
+      description = "Install the package and load its assets."
+    ),
+    class = "w-72"
+  ),
+  bc_navigation_menu_item("About", href = "#")
+)
+```
+
+## Menubar
+
+```{r results="asis"}
+bc_menubar(
+  bc_menubar_menu(
+    "File",
+    bc_dropdown_item("New tab", shortcut = "Ctrl+T"),
+    bc_dropdown_item("New window", shortcut = "Ctrl+N"),
+    bc_dropdown_separator(),
+    bc_dropdown_item("Print", shortcut = "Ctrl+P")
+  ),
+  bc_menubar_menu(
+    "View",
+    bc_dropdown_checkbox("Word wrap", checked = TRUE),
+    bc_dropdown_checkbox("Show line numbers")
+  ),
+  label = "Editor"
 )
 ```
 
@@ -383,12 +496,52 @@ bc_drawer(
 )
 ```
 
+## Sheet
+
+```{r results="asis"}
+bc_sheet(
+  bc_input(id = "project-name", label = "Name", value = "Basecoat"),
+  title = "Project details",
+  description = "Review the information for this project.",
+  trigger = "Project details",
+  actions = bc_dialog_close("Save")
+)
+```
+
 ## Popover
 
 ```{r results="asis"}
 bc_popover(
   title = "Dimensions",
   description = "Set the dimensions for the layer."
+)
+```
+
+## Hover Card
+
+```{r results="asis"}
+bc_hover_card(
+  htmltools::a(
+    href = "https://github.com/ricochet-rs",
+    class = "btn",
+    `data-variant` = "link",
+    "ricochet-rs"
+  ),
+  htmltools::p("Ricochet builds tools for deploying R and Python.")
+)
+```
+
+## Context Menu
+
+```{r results="asis"}
+bc_context_menu(
+  "Right click here",
+  bc_dropdown_item("Back"),
+  bc_dropdown_item("Forward", disabled = TRUE),
+  bc_dropdown_item("Reload"),
+  bc_dropdown_separator(),
+  bc_dropdown_checkbox("Show bookmarks", checked = TRUE),
+  class = "flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm"
 )
 ```
 
@@ -472,5 +625,77 @@ bc_spinner(size = "6")
 bc_accordion(
   bc_accordion_item("First section", "First section content.", open = TRUE),
   bc_accordion_item("Second section", "Second section content.")
+)
+```
+
+## Code Block
+
+```{r results="asis"}
+bc_code_block(
+  c("library(basecoat)", "", "bc_button(\"Save\")"),
+  title = "app.R",
+  line_numbers = TRUE
+)
+```
+
+## Marker
+
+```{r results="asis"}
+htmltools::div(
+  class = "flex flex-col gap-6",
+  bc_marker("Conversation compacted", variant = "separator"),
+  bc_marker("Thinking", status = TRUE, shimmer = TRUE)
+)
+```
+
+## Attachment
+
+```{r results="asis"}
+bc_attachment_group(
+  bc_attachment("report.pdf", "PDF, 2.4 MB"),
+  bc_attachment("sales.csv", "Uploading, 64%", state = "uploading")
+)
+```
+
+## Trace
+
+```{r results="asis"}
+bc_trace(
+  bc_trace_step("Ran pnpm install", meta = "4s"),
+  bc_trace_step(
+    "Ran node --version",
+    bc_code_block("v24.18.0", copy = FALSE),
+    meta = "1s"
+  ),
+  bc_trace_step("Running pnpm build", shimmer = TRUE)
+)
+```
+
+## Message
+
+```{r results="asis"}
+bc_message_list(
+  bc_message(
+    bc_bubble("Deploying to prod real quick."),
+    sender = "You",
+    show_sender = FALSE,
+    avatar = bc_avatar(fallback = "JP"),
+    align = "end"
+  ),
+  bc_message(
+    bc_bubble("It is 4:55 PM. On a Friday.", variant = "muted"),
+    sender = "Oliver",
+    avatar = bc_avatar(fallback = "OL"),
+    footer = "Read"
+  )
+)
+```
+
+## Bubble
+
+```{r results="asis"}
+bc_bubble_group(
+  bc_bubble("Here is the error from the logs.", variant = "muted"),
+  bc_bubble("It only happens in production.", variant = "muted", reactions = "+1")
 )
 ```

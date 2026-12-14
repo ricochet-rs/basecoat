@@ -1,27 +1,27 @@
 # Avatar
 
-```mdx
+```html
 <div class="flex flex-row flex-wrap items-center gap-12">
   <span class="avatar">
     <img src="https://github.com/shadcn.png" alt="@shadcn" />
-    <span>CN</span>
+    <span aria-hidden="true">CN</span>
   </span>
   <span class="avatar rounded-lg">
     <img src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-    <span>ER</span>
+    <span aria-hidden="true">ER</span>
   </span>
   <div class="avatar-group [&_.avatar]:grayscale">
     <span class="avatar">
       <img src="https://github.com/shadcn.png" alt="@shadcn" />
-      <span>CN</span>
+      <span aria-hidden="true">CN</span>
     </span>
     <span class="avatar">
       <img src="https://github.com/maxleiter.png" alt="@maxleiter" />
-      <span>LR</span>
+      <span aria-hidden="true">LR</span>
     </span>
     <span class="avatar">
       <img src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-      <span>ER</span>
+      <span aria-hidden="true">ER</span>
     </span>
   </div>
 </div>
@@ -29,41 +29,35 @@
 
 ## Usage
 
-<Steps>
-  <Step title="Include CSS">
+  1. **Include CSS**
 
-Import Tailwind and one full Basecoat style bundle.
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import only the base CSS, Avatar component CSS, and one style pack.
+   Or import only the base CSS, Avatar component CSS, and one style pack.
 
 ```css
 @import "tailwindcss";
-@import "basecoat-css/base.css";
+@import "basecoat-css/base/base.css";
 @import "basecoat-css/components/avatar.css";
 @import "basecoat-css/styles/vega.css";
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Add your avatar HTML**
 
-  </Step>
-  <Step title="Add your avatar HTML">
-
-Add `class="avatar"` to a small inline container. Add `data-size="sm"` or `data-size="lg"` when needed. Put the image first and a fallback `<span>` after it. Add `.avatar-badge` for a status badge or badge icon.
+   Add `class="avatar"` to a small inline container. Add `data-size="sm"` or `data-size="lg"` when needed. Put the image first and a fallback `<span>` after it. Add `.avatar-badge` for a status badge or badge icon.
 
 ```html
 <span class="avatar">
   <img src="https://github.com/shadcn.png" alt="@shadcn" />
-  <span>CN</span>
+  <span aria-hidden="true">CN</span>
 </span>
 ```
-
-  </Step>
-</Steps>
 
 ### HTML structure
 
@@ -94,81 +88,81 @@ Add `class="avatar"` to a small inline container. Add `data-size="sm"` or `data-
 
 ### Basic
 
-```mdx
+```html
 <span class="avatar">
   <img src="https://github.com/shadcn.png" alt="@shadcn" />
-  <span>CN</span>
+  <span aria-hidden="true">CN</span>
 </span>
 ```
 
 ### Badge
 
-```mdx
+```html
 <span class="avatar">
   <img src="https://github.com/shadcn.png" alt="@shadcn" />
-  <span>CN</span>
+  <span aria-hidden="true">CN</span>
   <span class="avatar-badge bg-green-600 dark:bg-green-800"></span>
 </span>
 ```
 
 ### Badge with icon
 
-```mdx
+```html
 <span class="avatar">
   <img src="https://github.com/pranathip.png" alt="@pranathip" />
-  <span>PP</span>
+  <span aria-hidden="true">PP</span>
   <span class="avatar-badge"><svg class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span>
 </span>
 ```
 
 ### Avatar group
 
-```mdx
+```html
 <div class="avatar-group">
-  <span class="avatar"><img src="https://github.com/shadcn.png" alt="@shadcn" /><span>CN</span></span>
-  <span class="avatar"><img src="https://github.com/maxleiter.png" alt="@maxleiter" /><span>LR</span></span>
-  <span class="avatar"><img src="https://github.com/evilrabbit.png" alt="@evilrabbit" /><span>ER</span></span>
+  <span class="avatar"><img src="https://github.com/shadcn.png" alt="@shadcn" /><span aria-hidden="true">CN</span></span>
+  <span class="avatar"><img src="https://github.com/maxleiter.png" alt="@maxleiter" /><span aria-hidden="true">LR</span></span>
+  <span class="avatar"><img src="https://github.com/evilrabbit.png" alt="@evilrabbit" /><span aria-hidden="true">ER</span></span>
 </div>
 ```
 
 ### Avatar group count
 
-```mdx
+```html
 <div class="avatar-group">
-  <span class="avatar"><img src="https://github.com/shadcn.png" alt="@shadcn" /><span>CN</span></span>
-  <span class="avatar"><img src="https://github.com/maxleiter.png" alt="@maxleiter" /><span>LR</span></span>
-  <span class="avatar"><img src="https://github.com/evilrabbit.png" alt="@evilrabbit" /><span>ER</span></span>
+  <span class="avatar"><img src="https://github.com/shadcn.png" alt="@shadcn" /><span aria-hidden="true">CN</span></span>
+  <span class="avatar"><img src="https://github.com/maxleiter.png" alt="@maxleiter" /><span aria-hidden="true">LR</span></span>
+  <span class="avatar"><img src="https://github.com/evilrabbit.png" alt="@evilrabbit" /><span aria-hidden="true">ER</span></span>
   <span data-count>+3</span>
 </div>
 ```
 
 ### Avatar group with icon
 
-```mdx
+```html
 <div class="avatar-group">
-  <span class="avatar"><img src="https://github.com/shadcn.png" alt="@shadcn" /><span>CN</span></span>
-  <span class="avatar"><img src="https://github.com/maxleiter.png" alt="@maxleiter" /><span>LR</span></span>
-  <span class="avatar"><img src="https://github.com/evilrabbit.png" alt="@evilrabbit" /><span>ER</span></span>
-  <span data-count aria-label="Additional avatars"><svg class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span>
+  <span class="avatar"><img src="https://github.com/shadcn.png" alt="@shadcn" /><span aria-hidden="true">CN</span></span>
+  <span class="avatar"><img src="https://github.com/maxleiter.png" alt="@maxleiter" /><span aria-hidden="true">LR</span></span>
+  <span class="avatar"><img src="https://github.com/evilrabbit.png" alt="@evilrabbit" /><span aria-hidden="true">ER</span></span>
+  <span data-count><span class="sr-only">Additional avatars</span><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span>
 </div>
 ```
 
 ### Sizes
 
-```mdx
+```html
 <div class="grid gap-2">
   <div class="flex flex-wrap items-center gap-2">
     <span class="avatar" data-size="sm">
       <img src="https://github.com/shadcn.png" alt="@shadcn" />
-      <span>CN</span>
+      <span aria-hidden="true">CN</span>
     </span>
     <span class="avatar">
       <img src="https://github.com/shadcn.png" alt="@shadcn" />
-      <span>CN</span>
+      <span aria-hidden="true">CN</span>
     </span>
     <span class="avatar" data-size="lg">
       <img src="https://github.com/shadcn.png" alt="@shadcn" />
-      <span>CN</span>
+      <span aria-hidden="true">CN</span>
     </span>
   </div>
   <div class="flex flex-wrap items-center gap-2">
@@ -181,12 +175,12 @@ Add `class="avatar"` to a small inline container. Add `data-size="sm"` or `data-
 
 ### Dropdown
 
-```mdx
+```html
 <div class="dropdown-menu">
-  <button type="button" id="avatar-dropdown-trigger" aria-label="Open user menu" aria-haspopup="menu" aria-controls="avatar-dropdown-menu" aria-expanded="false" class="btn rounded-full" data-variant="ghost" data-size="icon">
+  <button type="button" id="avatar-dropdown-trigger" aria-label="CN, open user menu" aria-haspopup="menu" aria-controls="avatar-dropdown-menu" aria-expanded="false" class="btn rounded-full" data-variant="ghost" data-size="icon">
     <span class="avatar">
       <img src="https://github.com/shadcn.png" alt="@shadcn" />
-      <span>CN</span>
+      <span aria-hidden="true">CN</span>
     </span>
   </button>
   <div data-popover aria-hidden="true" class="w-32">
@@ -203,20 +197,20 @@ Add `class="avatar"` to a small inline container. Add `data-size="sm"` or `data-
 
 ### RTL
 
-```mdx
+```html
 <div class="flex flex-row flex-wrap items-center gap-12" dir="rtl">
   <span class="avatar">
     <img src="https://github.com/shadcn.png" alt="@shadcn" />
-    <span>CN</span>
+    <span aria-hidden="true">CN</span>
   </span>
   <span class="avatar rounded-lg">
     <img src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-    <span>ER</span>
+    <span aria-hidden="true">ER</span>
   </span>
   <div class="avatar-group [&_.avatar]:grayscale">
-    <span class="avatar"><img src="https://github.com/shadcn.png" alt="@shadcn" /><span>CN</span></span>
-    <span class="avatar"><img src="https://github.com/maxleiter.png" alt="@maxleiter" /><span>LR</span></span>
-    <span class="avatar"><img src="https://github.com/evilrabbit.png" alt="@evilrabbit" /><span>ER</span></span>
+    <span class="avatar"><img src="https://github.com/shadcn.png" alt="@shadcn" /><span aria-hidden="true">CN</span></span>
+    <span class="avatar"><img src="https://github.com/maxleiter.png" alt="@maxleiter" /><span aria-hidden="true">LR</span></span>
+    <span class="avatar"><img src="https://github.com/evilrabbit.png" alt="@evilrabbit" /><span aria-hidden="true">ER</span></span>
   </div>
 </div>
 ```

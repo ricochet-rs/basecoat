@@ -15,8 +15,8 @@ A list of \code{\link[htmltools:htmlDependency]{htmltools::htmlDependency()}} ob
 \description{
 Load Basecoat in a Shiny app.
 This calls \code{\link[=bc_deps]{bc_deps()}} and additionally lets your Shiny app read and update
-\code{\link[=bc_radio_group]{bc_radio_group()}}, \code{\link[=bc_slider]{bc_slider()}}, \code{\link[=bc_select]{bc_select()}}, \code{\link[=bc_combobox]{bc_combobox()}}, and
-\code{\link[=bc_accordion]{bc_accordion()}}.
+\code{\link[=bc_radio_group]{bc_radio_group()}}, \code{\link[=bc_slider]{bc_slider()}}, \code{\link[=bc_select]{bc_select()}}, \code{\link[=bc_combobox]{bc_combobox()}},
+\code{\link[=bc_date_picker]{bc_date_picker()}}, \code{\link[=bc_calendar]{bc_calendar()}}, and \code{\link[=bc_accordion]{bc_accordion()}}.
 }
 \details{
 Use it in place of \code{\link[=bc_deps]{bc_deps()}} in a Shiny app.

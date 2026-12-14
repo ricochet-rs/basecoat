@@ -2,57 +2,50 @@
 
 ## Usage
 
-> **Template macros available**
-> This component ships a `sidebar()` macro for Jinja and Nunjucks.
-> [More](/templates#sidebar)
-
 Sidebar uses a native `<aside>` next to your page content. Basecoat owns the fixed positioning, overlay behavior, active states, nested lists, and `details` submenu styling. Your app still owns the navigation data and current route.
 
-<Steps>
-  <Step title="Include CSS">
+  1. **Include CSS**
 
-Import Tailwind and one full Basecoat style bundle.
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import only the base CSS, Sidebar component CSS, and one style pack.
+   Or import only the base CSS, Sidebar component CSS, and one style pack.
 
 ```css
 @import "tailwindcss";
-@import "basecoat-css/base.css";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/scrollbar.css";
 @import "basecoat-css/components/sidebar.css";
 @import "basecoat-css/styles/vega.css";
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Include JavaScript**
 
-  </Step>
-  <Step title="Include JavaScript">
-
-Copy or serve the full Basecoat JavaScript bundle.
+   Copy or serve the full Basecoat JavaScript bundle.
 
 ```html
 <script src="/assets/js/all.min.js" defer></script>
 ```
 
-Or copy or serve the Basecoat runtime and Sidebar script.
+   Or copy or serve the Basecoat runtime and Sidebar script.
 
 ```html
 <script src="/assets/js/basecoat.min.js" defer></script>
 <script src="/assets/js/sidebar.min.js" defer></script>
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  3. **Add your sidebar HTML**
 
-  </Step>
-  <Step title="Add your sidebar HTML">
 ```html
 <aside id="sidebar" class="sidebar" data-side="left">
   <nav aria-label="Sidebar navigation">
-    <section class="scrollbar-sm">
+    <section class="scrollbar scrollbar-thin">
       <div role="group" aria-labelledby="group-label-content-1">
         <h3 id="group-label-content-1">Getting started</h3>
         <ul>
@@ -87,19 +80,13 @@ Using CDN or bundler imports? See the [Installation page](/installation).
   </nav>
 </aside>
 <main>
-  <button type="button" onclick="document.getElementById('sidebar')?.toggle()">Toggle sidebar</button>
+  <button type="button" aria-controls="sidebar" aria-expanded="true" onclick="document.getElementById('sidebar')?.toggle()">Toggle sidebar</button>
   <h1>Content</h1>
 </main>
 ```
-  </Step>
-</Steps>
-
-### RTL
-
-Set `dir="rtl"` on the sidebar or a parent element. Logical spacing, nested borders, and item content follow document direction. `data-side` is physical: `left` and `right` refer to viewport sides.
 
 > **Differences with shadcn/ui**
-> Basecoat intentionally supports the stable HTML sidebar surface: fixed left/right sidebars, mobile overlay behavior, grouped navigation, active states, and native `details` submenus. It does not expose shadcn/ui's React provider, rail, inset/floating variants, icon-only collapse mode, menu actions, menu badges, or menu skeleton API.
+> Basecoat intentionally supports the stable HTML sidebar surface: fixed left/right sidebars, mobile overlay behavior, grouped navigation, active states, and native `details` submenus. It does not expose shadcn/ui's React provider, rail, inset/floating variants, icon-only collapse mode, dedicated menu-action, menu-badge, or menu-skeleton APIs. Because Sidebar stays a single `<aside>` rather than a mobile `<dialog>`, opening it on mobile keeps keyboard Tab navigation inside the sidebar without marking sibling page elements `inert` (so dialogs, live regions, and toasts outside the sidebar remain interactive). Use [Sheet](/components/sheet) if you need native modal `<dialog>` screen-reader isolation on mobile.
 
 ### HTML structure
 
@@ -155,3 +142,24 @@ Set `--sidebar-width` and `--sidebar-mobile-width` on `:root` or the sidebar roo
 | `sidebar.open()` | Method | Opens the sidebar. |
 | `sidebar.close()` | Method | Closes the sidebar. |
 | `sidebar.toggle()` | Method | Toggles the sidebar. |
+
+## Examples
+
+### Link with a trailing badge
+
+A sidebar link truncates its final direct-child `<span>` by default. When a badge follows the label inside the link, put `truncate` on the label so long text stays on one line with an ellipsis. The `badge` class already prevents the badge from shrinking. If you wrap the badge in another element, put `shrink-0` on that wrapper.
+
+```html
+<li>
+  <a href="/roles">
+    <span class="truncate">Roles and permissions</span>
+    <span class="badge ms-auto" data-variant="outline">Pro</span>
+  </a>
+</li>
+```
+
+In shadcn/ui, a `SidebarMenuItem` can also contain a separate badge alongside its menu button. See the [upstream sidebar badge example](https://ui.shadcn.com/docs/components/base/sidebar#sidebarmenubadge).
+
+### RTL
+
+Set `dir="rtl"` on the sidebar or a parent element. Logical spacing, nested borders, and item content follow document direction. `data-side` is physical: `left` and `right` refer to viewport sides.

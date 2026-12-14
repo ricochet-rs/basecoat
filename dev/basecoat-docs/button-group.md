@@ -1,6 +1,6 @@
 # Button Group
 
-```mdx
+```html
 <div class="flex w-fit items-stretch gap-2">
   <button type="button" class="btn" data-variant="outline" data-size="icon" aria-label="Go Back"><svg class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg></button>
   <div role="group" class="button-group">
@@ -30,7 +30,7 @@
             Add to List
           </div>
           <hr role="separator" />
-          <div role="menuitem" class="text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/20 focus:bg-destructive/10 dark:focus:bg-destructive/20 focus:text-destructive [&_svg]:!text-destructive"><svg class="lucide lucide-trash-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
+          <div role="menuitem" data-variant="destructive"><svg class="lucide lucide-trash-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
             Trash
           </div>
         </div>
@@ -42,34 +42,31 @@
 
 ## Usage
 
-<Steps>
-  <Step title="Include CSS">
+  1. **Include CSS**
 
-Import Tailwind and one full Basecoat style bundle.
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import only the base CSS, the component CSS files it composes, and one style pack.
+   Or import only the base CSS, the component CSS files it composes, and one style pack.
 
 ```css
 @import "tailwindcss";
-@import "basecoat-css/base.css";
+@import "basecoat-css/base/base.css";
 @import "basecoat-css/components/button-group.css";
 @import "basecoat-css/components/button.css";
 @import "basecoat-css/styles/vega.css";
 ```
 
-Button Group composes Button styles for the child controls.
+   Button Group composes Button styles for the child controls. The preview also uses Dropdown Menu, which needs its CSS and JavaScript dependencies.
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Add your button group HTML**
 
-  </Step>
-  <Step title="Add your button group HTML">
-
-Wrap related controls in a `button-group`.
+   Wrap related controls in a `button-group`.
 
 ```html
 <div role="group" aria-label="Message actions" class="button-group">
@@ -78,10 +75,24 @@ Wrap related controls in a `button-group`.
 </div>
 ```
 
-  </Step>
-</Steps>
+Use `data-orientation="vertical"` to stack items. Use `<hr role="separator" />` between items when you need a visible divider, such as a split action. Use direct child `<span>`, `<label>`, or `<output>` elements for non-interactive text segments. Labels with `.btn` retain Button styling; see [Toggle Group](/components/toggle-group) for grouped checkboxes and radios. Direct child `<div>` elements are left unstyled for custom layouts.
 
-Use `data-orientation="vertical"` to stack items. Use `<hr role="separator" />` between items when you need a visible divider, such as a split action. Use direct child `<span>`, `<label>`, or `<output>` elements for non-interactive text segments. Direct child `<div>` elements are left unstyled for custom layouts.
+### HTML structure
+
+<dl>
+  <dt><code>&lt;div class="button-group" role="group"&gt;</code></dt>
+  <dd>
+    Give related controls a group label when it clarifies their purpose.
+    <dl>
+      <dt><code>&lt;button&gt; or &lt;a&gt;</code></dt>
+      <dd>Each direct child is a segment. A dropdown, select, or popover can also occupy a segment.</dd>
+      <dt><code>&lt;span&gt;, &lt;label&gt;, or &lt;output&gt;</code></dt>
+      <dd>Optional text segment.</dd>
+      <dt><code>&lt;hr role="separator"&gt;</code></dt>
+      <dd>Optional divider between segments.</dd>
+    </dl>
+  </dd>
+</dl>
 
 ## Examples
 
@@ -89,7 +100,7 @@ Use `data-orientation="vertical"` to stack items. Use `<hr role="separator" />` 
 
 Use `data-orientation="vertical"` to stack buttons vertically.
 
-```mdx
+```html
 <div role="group" aria-label="Media controls" class="button-group h-fit" data-orientation="vertical">
   <button type="button" class="btn" data-variant="outline" data-size="icon" aria-label="Zoom in"><svg class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg></button>
   <button type="button" class="btn" data-variant="outline" data-size="icon" aria-label="Zoom out"><svg class="lucide lucide-minus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></button>
@@ -98,7 +109,7 @@ Use `data-orientation="vertical"` to stack buttons vertically.
 
 ### Size
 
-```mdx
+```html
 <div class="flex flex-col items-start gap-8">
   <div role="group" class="button-group">
     <button type="button" class="btn" data-variant="outline" data-size="sm">Small</button>
@@ -125,7 +136,7 @@ Use `data-orientation="vertical"` to stack buttons vertically.
 
 Nest `button-group` components to keep controls joined within each group while adding spacing between groups.
 
-```mdx
+```html
 <div role="group" aria-label="Pagination controls" class="button-group">
   <div role="group" class="button-group">
     <button type="button" class="btn" data-variant="outline" data-size="sm">1</button>
@@ -145,7 +156,7 @@ Nest `button-group` components to keep controls joined within each group while a
 
 Use `<hr role="separator" />` to visually divide buttons within a group.
 
-```mdx
+```html
 <div role="group" class="button-group">
   <button type="button" class="btn" data-variant="secondary" data-size="sm">Copy</button>
   <hr role="separator" />
@@ -157,7 +168,7 @@ Use `<hr role="separator" />` to visually divide buttons within a group.
 
 Use a separator to create a split action.
 
-```mdx
+```html
 <div role="group" class="button-group">
   <button type="button" class="btn" data-variant="secondary">Button</button>
   <hr role="separator" />
@@ -167,7 +178,7 @@ Use a separator to create a split action.
 
 ### Input
 
-```mdx
+```html
 <div role="group" aria-label="Search" class="button-group">
   <input type="text" class="input" placeholder="Search..." />
   <button type="button" class="btn" data-variant="outline" aria-label="Search"><svg class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg></button>
@@ -176,7 +187,7 @@ Use a separator to create a split action.
 
 ### Input group
 
-```mdx
+```html
 <div role="group" class="button-group">
   <div role="group" class="button-group">
     <button type="button" class="btn" data-variant="outline" data-size="icon" aria-label="Add attachment"><svg class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg></button>
@@ -194,7 +205,7 @@ Use a separator to create a split action.
 
 ### Dropdown menu
 
-```mdx
+```html
 <div role="group" class="button-group">
   <button type="button" class="btn" data-variant="outline">Follow</button>
   <div id="dropdown-menu-609880" class="dropdown-menu">
@@ -220,7 +231,7 @@ Use a separator to create a split action.
           Copy Conversation
         </div>
         <hr role="separator" />
-        <div role="menuitem" class="text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/20 focus:bg-destructive/10 dark:focus:bg-destructive/20 focus:text-destructive [&_svg]:!text-destructive"><svg class="lucide lucide-trash-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
+        <div role="menuitem" data-variant="destructive"><svg class="lucide lucide-trash-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
           Delete Conversation
         </div>
       </div>
@@ -231,13 +242,13 @@ Use a separator to create a split action.
 
 ### Select
 
-```mdx
+```html
 <div class="flex items-stretch gap-2">
   <div role="group" aria-label="Currency amount" class="button-group">
     <div id="select-797405" class="select">
-      <button type="button" class="[&amp;_[data-name]]:hidden" id="select-797405-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="select-797405-listbox">
-        <span class="truncate">$</span>
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down-icon lucide-chevron-down text-muted-foreground opacity-50 shrink-0"><path d="m6 9 6 6 6-6" /></svg>
+      <button type="button" id="select-797405-trigger" aria-label="Currency" aria-haspopup="listbox" aria-expanded="false" aria-controls="select-797405-listbox">
+        <span>$</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </button>
       <div id="select-797405-popover" data-popover aria-hidden="true">
         <div role="listbox" id="select-797405-listbox" aria-orientation="vertical" aria-labelledby="select-797405-trigger">
@@ -265,7 +276,7 @@ Use a separator to create a split action.
 
 ### Popover
 
-```mdx
+```html
 <div role="group" class="button-group">
   <button type="button" class="btn" data-variant="outline"><svg class="lucide lucide-bot" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></svg>
     Copilot
@@ -288,7 +299,7 @@ Use a separator to create a split action.
 
 Add `dir="rtl"` to the group or an ancestor. Flip directional icons explicitly.
 
-```mdx
+```html
 <div dir="rtl">
   <div role="group" aria-label="إجراءات الرسالة" class="button-group">
     <div role="group" class="button-group">

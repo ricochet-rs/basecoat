@@ -1,6 +1,6 @@
 # Checkbox
 
-```mdx
+```html
 <div role="group" class="fieldset">
   <div role="group" class="field" data-orientation="horizontal">
     <input type="checkbox" id="terms-checkbox" name="terms-checkbox" class="input" />
@@ -13,56 +13,52 @@
       <p>By clicking this checkbox, you agree to the terms.</p>
     </section>
   </div>
-  <div role="group" class="field" data-orientation="horizontal" data-disabled>
+  <div role="group" class="field" data-orientation="horizontal" data-disabled="true">
     <input type="checkbox" id="toggle-checkbox" name="toggle-checkbox" class="input" disabled />
     <label for="toggle-checkbox">Enable notifications</label>
   </div>
   <label>
-    <div role="group" class="field" data-orientation="horizontal">
-      <input type="checkbox" id="toggle-checkbox-2" name="toggle-checkbox-2" class="input" />
-      <section>
-        <h3>Enable notifications</h3>
-        <p>You can enable or disable notifications at any time.</p>
-      </section>
-    </div>
+    <span class="field" data-orientation="horizontal">
+      <input aria-labelledby="toggle-checkbox-2-label" aria-describedby="toggle-checkbox-2-description" type="checkbox" id="toggle-checkbox-2" name="toggle-checkbox-2" class="input" />
+      <span>
+        <strong id="toggle-checkbox-2-label">Enable notifications</strong>
+        <span id="toggle-checkbox-2-description">You can enable or disable notifications at any time.</span>
+      </span>
+    </span>
   </label>
 </div>
 ```
 
 ## Usage
 
-<Steps>
-  <Step title="Include CSS">
+  1. **Include CSS**
 
-Import Tailwind and one full Basecoat style bundle.
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import only the base CSS, Checkbox component CSS, and one style pack.
+   Or import the base CSS, the component CSS files used in the examples, and one style pack.
 
 ```css
 @import "tailwindcss";
-@import "basecoat-css/base.css";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/label.css";
+@import "basecoat-css/components/field.css";
 @import "basecoat-css/components/checkbox.css";
 @import "basecoat-css/styles/vega.css";
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Add your checkbox HTML**
 
-  </Step>
-  <Step title="Add your checkbox HTML">
-
-Add `class="input"` to checkbox inputs. Pair it with [Field](/components/field) and a native `<label>` for layout and labeling.
+   Add `class="input"` to checkbox inputs. Pair it with [Field](/components/field) and a native `<label>` for layout and labeling.
 
 ```html
 <input type="checkbox" class="input" />
 ```
-
-  </Step>
-</Steps>
 
 ## Examples
 
@@ -70,7 +66,7 @@ Add `class="input"` to checkbox inputs. Pair it with [Field](/components/field) 
 
 Pair the checkbox with `field` and a native `<label>` for proper layout and labeling.
 
-```mdx
+```html
 <div role="group" class="fieldset">
   <div role="group" class="field" data-orientation="horizontal">
     <input type="checkbox" id="terms-checkbox-basic" name="terms-checkbox-basic" class="input" />
@@ -83,7 +79,7 @@ Pair the checkbox with `field` and a native `<label>` for proper layout and labe
 
 Use a `section` and paragraph for helper text.
 
-```mdx
+```html
 <div role="group" class="fieldset">
   <div role="group" class="field" data-orientation="horizontal">
     <input type="checkbox" id="terms-checkbox-desc" name="terms-checkbox-desc" class="input" checked aria-describedby="terms-checkbox-desc-description" />
@@ -97,11 +93,11 @@ Use a `section` and paragraph for helper text.
 
 ### Disabled
 
-Use the `disabled` attribute to prevent interaction and add `data-disabled` to the `.field` component for disabled styles.
+Use the `disabled` attribute to prevent interaction and add `data-disabled="true"` to the `.field` component for disabled styles.
 
-```mdx
+```html
 <div role="group" class="fieldset">
-  <div role="group" class="field" data-orientation="horizontal" data-disabled>
+  <div role="group" class="field" data-orientation="horizontal" data-disabled="true">
     <input type="checkbox" id="toggle-checkbox-disabled" name="toggle-checkbox-disabled" class="input" disabled />
     <label for="toggle-checkbox-disabled">Enable notifications</label>
   </div>
@@ -112,7 +108,7 @@ Use the `disabled` attribute to prevent interaction and add `data-disabled` to t
 
 Set `aria-invalid="true"` on the checkbox and `data-invalid` on the field wrapper to show invalid styles.
 
-```mdx
+```html
 <div role="group" class="fieldset">
   <div role="group" class="field" data-orientation="horizontal" data-invalid>
     <input type="checkbox" id="terms-checkbox-invalid" name="terms-checkbox-invalid" class="input" aria-invalid="true" />
@@ -125,11 +121,11 @@ Set `aria-invalid="true"` on the checkbox and `data-invalid` on the field wrappe
 
 Use multiple fields to create a checkbox list.
 
-```mdx
+```html
 <fieldset class="fieldset">
   <legend data-variant="label">Show these items on the desktop:</legend>
   <p>Select the items you want to show on the desktop.</p>
-  <div role="group" aria-label="Desktop items" data-slot="checkbox-group">
+  <div role="group" aria-label="Desktop items">
     <div role="group" class="field" data-orientation="horizontal">
       <input class="input" type="checkbox" id="finder-pref-9k2-hard-disks-ljj-checkbox" name="finder-pref-9k2-hard-disks-ljj-checkbox" checked />
       <label for="finder-pref-9k2-hard-disks-ljj-checkbox" class="font-normal">Hard disks</label>
@@ -152,7 +148,7 @@ Use multiple fields to create a checkbox list.
 
 ### Table
 
-```mdx
+```html
 <div class="table-container">
   <table class="table" data-checkbox-table>
     <thead>
@@ -193,11 +189,11 @@ Use multiple fields to create a checkbox list.
 </div>
 ```
 
-## RTL
+### RTL
 
 Add `dir="rtl"` to the field group or an ancestor.
 
-```mdx
+```html
 <div role="group" class="fieldset" dir="rtl">
   <div role="group" class="field" data-orientation="horizontal">
     <input type="checkbox" id="terms-checkbox-rtl" name="terms-checkbox" class="input" />
@@ -210,18 +206,18 @@ Add `dir="rtl"` to the field group or an ancestor.
       <p id="terms-checkbox-2-rtl-description">بالنقر على هذا المربع، فإنك توافق على الشروط.</p>
     </section>
   </div>
-  <div role="group" class="field" data-orientation="horizontal" data-disabled>
+  <div role="group" class="field" data-orientation="horizontal" data-disabled="true">
     <input type="checkbox" id="toggle-checkbox-rtl" name="toggle-checkbox" class="input" disabled />
     <label for="toggle-checkbox-rtl">تفعيل الإشعارات</label>
   </div>
   <label>
-    <div role="group" class="field" data-orientation="horizontal">
-      <input type="checkbox" id="toggle-checkbox-2-rtl" name="toggle-checkbox-2" class="input" />
-      <section>
-        <h3>تفعيل الإشعارات</h3>
-        <p>يمكنك تفعيل أو إلغاء تفعيل الإشعارات في أي وقت.</p>
-      </section>
-    </div>
+    <span class="field" data-orientation="horizontal">
+      <input aria-labelledby="toggle-checkbox-2-rtl-label" aria-describedby="toggle-checkbox-2-rtl-description" type="checkbox" id="toggle-checkbox-2-rtl" name="toggle-checkbox-2" class="input" />
+      <span>
+        <strong id="toggle-checkbox-2-rtl-label">تفعيل الإشعارات</strong>
+        <span id="toggle-checkbox-2-rtl-description">يمكنك تفعيل أو إلغاء تفعيل الإشعارات في أي وقت.</span>
+      </span>
+    </span>
   </label>
 </div>
 ```

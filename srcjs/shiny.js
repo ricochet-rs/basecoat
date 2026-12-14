@@ -418,6 +418,100 @@
   });
   inputBindings.register(nativeInputBinding, "basecoat.nativeInput");
 
+  // A calendar keeps its dates on the Flatpickr instance mounted on its hidden
+  // input. Dates go to the server as `"YYYY-MM-DD"` strings, which the
+  // `shiny.date` handler turns into a Date vector, as it does for dateInput().
+  const calendarBinding = new InputBinding();
+  Object.assign(calendarBinding, {
+    find(scope) {
+      return $(scope).find("div.calendar[data-input][id]");
+    },
+    getValue(el) {
+      const input = el.querySelector(":scope > input");
+      const picker = input && input._flatpickr;
+      if (!picker) return null;
+      const dates = picker.selectedDates.map((date) =>
+        picker.formatDate(date, "Y-m-d"),
+      );
+      return dates.length ? dates : null;
+    },
+    setValue(el, value) {
+      const input = el.querySelector(":scope > input");
+      const picker = input && input._flatpickr;
+      if (!picker) return;
+      if (value === null || (Array.isArray(value) && !value.length)) {
+        picker.clear();
+      } else {
+        picker.setDate(value, true);
+      }
+    },
+    subscribe(el, callback) {
+      $(el).on("change.basecoatCalendarBinding", () => callback(false));
+      // The value is only readable once Flatpickr has mounted.
+      $(el).on("basecoat:initialized.basecoatCalendarBinding", () =>
+        callback(false),
+      );
+    },
+    unsubscribe(el) {
+      $(el).off(".basecoatCalendarBinding");
+    },
+    getType() {
+      return "shiny.date";
+    },
+    receiveMessage(el, data) {
+      if (Object.prototype.hasOwnProperty.call(data, "value")) {
+        this.setValue(el, data.value);
+      }
+    },
+    getState(el) {
+      return { value: this.getValue(el) };
+    },
+  });
+  inputBindings.register(calendarBinding, "basecoat.calendar");
+
+  // A date picker's value lives on its date fields, one for a single date and
+  // a start and an end for a range. The script listens for a bubbling
+  // `change` on a field to redraw, so that is how the server sets one too.
+  const datePickerBinding = new InputBinding();
+  Object.assign(datePickerBinding, {
+    find(scope) {
+      return $(scope).find("div.date-picker[id]");
+    },
+    fields(el) {
+      return Array.from(el.querySelectorAll(':scope > input[type="date"]'));
+    },
+    getValue(el) {
+      const values = this.fields(el).map((field) => field.value || null);
+      if (values.every((value) => value === null)) return null;
+      return values;
+    },
+    setValue(el, value) {
+      const values = value === null ? [] : [].concat(value);
+      this.fields(el).forEach((field, i) => {
+        field.value = values[i] || "";
+        field.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    },
+    subscribe(el, callback) {
+      $(el).on("change.basecoatDatePickerBinding", () => callback(false));
+    },
+    unsubscribe(el) {
+      $(el).off(".basecoatDatePickerBinding");
+    },
+    getType() {
+      return "shiny.date";
+    },
+    receiveMessage(el, data) {
+      if (Object.prototype.hasOwnProperty.call(data, "value")) {
+        this.setValue(el, data.value);
+      }
+    },
+    getState(el) {
+      return { value: this.getValue(el) };
+    },
+  });
+  inputBindings.register(datePickerBinding, "basecoat.datePicker");
+
   // Shiny's text binding reads a command menu's search box as is, but
   // updateTextInput() only fires `change`, and command.js filters on `input`.
   $(document).on("change", ".command header input", (event) => {

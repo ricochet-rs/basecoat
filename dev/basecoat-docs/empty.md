@@ -1,10 +1,10 @@
 # Empty
 
-```mdx
+```html
 <section class="empty">
   <header>
     <figure><svg class="lucide lucide-folder-code" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10.5 8 13l2 2.5" /><path d="m14 10.5 2 2.5-2 2.5" /><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z" /></svg></figure>
-    <h3>No Projects Yet</h3>
+    <h2>No Projects Yet</h2>
     <p>You haven't created any projects yet. Get started by creating your first project.</p>
   </header>
   <footer>
@@ -22,31 +22,29 @@
 
 ## Usage
 
-<Steps>
-  <Step title="Include CSS">
+  1. **Include CSS**
 
-Import Tailwind and one full Basecoat style bundle.
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import only the base CSS, Empty component CSS, and one style pack.
+   Or import the base CSS, the component CSS files used in the examples, and one style pack.
 
 ```css
 @import "tailwindcss";
-@import "basecoat-css/base.css";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/button.css";
 @import "basecoat-css/components/empty.css";
 @import "basecoat-css/styles/vega.css";
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Add your empty HTML**
 
-  </Step>
-  <Step title="Add your empty HTML">
-
-Add `class="empty"` to a semantic container. The component styles common children like `header`, `figure`, headings, descriptions, and `footer`.
+   Add `class="empty"` to a semantic container. The component styles common children like `header`, `figure`, headings, descriptions, and `footer`.
 
 ```html
 <section class="empty">
@@ -68,10 +66,7 @@ Add `class="empty"` to a semantic container. The component styles common childre
 </section>
 ```
 
-  </Step>
-</Steps>
-
-#### HTML structure
+### HTML structure
 
 <dl>
   <dt><code>&lt;section class="empty"&gt;</code></dt>
@@ -90,7 +85,7 @@ Add `class="empty"` to a semantic container. The component styles common childre
           <dd>The empty-state description.</dd>
         </dl>
       </dd>
-      <dt><code>&lt;section&gt;</code> or <code>&lt;footer&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+      <dt><code>&lt;div&gt;</code> or <code>&lt;footer&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
       <dd>Actions and supporting content.</dd>
     </dl>
   </dd>
@@ -100,7 +95,7 @@ Add `class="empty"` to a semantic container. The component styles common childre
 
 ### Outline
 
-```mdx
+```html
 <section class="empty border border-dashed">
   <header>
     <figure><svg class="lucide lucide-cloud" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></svg></figure>
@@ -115,7 +110,7 @@ Add `class="empty"` to a semantic container. The component styles common childre
 
 ### Background
 
-```mdx
+```html
 <section class="empty h-full bg-muted/30">
   <header>
     <figure><svg class="lucide lucide-bell" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0" /><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></svg></figure>
@@ -132,7 +127,7 @@ Add `class="empty"` to a semantic container. The component styles common childre
 
 ### Avatar
 
-```mdx
+```html
 <section class="empty">
   <header>
     <figure class="size-12 rounded-full">
@@ -149,7 +144,7 @@ Add `class="empty"` to a semantic container. The component styles common childre
 
 ### Avatar group
 
-```mdx
+```html
 <section class="empty">
   <header>
     <figure class="-space-x-2 [&_img]:ring-background [&_img]:ring-2 [&_img]:grayscale [&_img]:size-12 [&_img]:rounded-full">
@@ -170,7 +165,7 @@ Add `class="empty"` to a semantic container. The component styles common childre
 
 ### Input group
 
-```mdx
+```html
 <section class="empty">
   <header>
     <h3>404 - Not Found</h3>
@@ -189,7 +184,7 @@ Add `class="empty"` to a semantic container. The component styles common childre
 
 ### RTL
 
-```mdx
+```html
 <section class="empty" dir="rtl">
   <header>
     <figure><svg class="lucide lucide-folder-code" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10.5 8 13l2 2.5" /><path d="m14 10.5 2 2.5-2 2.5" /><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z" /></svg></figure>

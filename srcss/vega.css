@@ -10,3 +10,4 @@
 
 @source "../R";
 @source "../inst/examples/*.R";
+@source "../vignettes/articles/*.qmd";

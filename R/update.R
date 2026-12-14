@@ -6,7 +6,8 @@
 #' @param id String. The ID of the input to update.
 #' @param value The new value. A string for [bc_radio_group()], a number for
 #'   [bc_slider()], and a character vector for [bc_select()] and
-#'   [bc_combobox()].
+#'   [bc_combobox()]. For [bc_date_picker()] and [bc_calendar()], a `Date`
+#'   or `"YYYY-MM-DD"` string, two for a range, or `NULL` to clear it.
 #' @param open For `bc_update_accordion()`, a character vector of the IDs, or
 #'   titles, of the items to open. Every other item is closed. Use
 #'   `character(0)` to close them all. For `bc_update_dialog()`, a Bool:
@@ -55,6 +56,28 @@ bc_update_slider <- function(
   session = shiny::getDefaultReactiveDomain()
 ) {
   check_number_decimal(value)
+  bc_send_input_message(id, list(value = value), session)
+}
+
+#' @rdname bc_update_radio_group
+#' @export
+bc_update_date_picker <- function(
+  id,
+  value,
+  session = shiny::getDefaultReactiveDomain()
+) {
+  value <- bc_dates(value, max_n = 2)
+  bc_send_input_message(id, list(value = value), session)
+}
+
+#' @rdname bc_update_radio_group
+#' @export
+bc_update_calendar <- function(
+  id,
+  value,
+  session = shiny::getDefaultReactiveDomain()
+) {
+  value <- bc_dates(value)
   bc_send_input_message(id, list(value = value), session)
 }
 

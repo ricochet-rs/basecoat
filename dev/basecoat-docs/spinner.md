@@ -3,47 +3,41 @@
 > **No dedicated component**
 > There is no dedicated Spinner component in Basecoat.
 
-```mdx
+```html
 <article class="item bg-muted/50 border-transparent">
   <figure><svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg></figure>
-  <section> <h3>Processing payment...</h3></section>
-  <aside class="tabular-nums text-sm">$100.00</aside>
+  <section> <h2>Processing payment...</h2></section>
+  <div class="tabular-nums text-sm">$100.00</div>
 </article>
 ```
 
 ## Usage
 
-<Steps>
-  <Step title="Include CSS">
+  1. **Include CSS**
 
-Import Tailwind and one full Basecoat style bundle.
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import Tailwind only when the component is not composed with other Basecoat components.
+   Or import Tailwind only when the component is not composed with other Basecoat components.
 
 ```css
 @import "tailwindcss";
 ```
 
-Spinner is pure HTML plus Tailwind utilities and has no dedicated component CSS file.
+   Spinner is pure HTML plus Tailwind utilities and has no dedicated component CSS file.
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Add your spinner HTML**
 
-  </Step>
-  <Step title="Add your spinner HTML">
-
-Spinners are pure HTML using the `loader-circle` Lucide icon with the `animate-spin` Tailwind utility. Add `role="status"` and `aria-label="Loading"` for accessibility.
+   Spinners are pure HTML using the `loader-circle` Lucide icon with the `animate-spin` Tailwind utility. Add `role="status"` and `aria-label="Loading"` for accessibility.
 
 ```html
 <svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
 ```
-
-  </Step>
-</Steps>
 
 ## Examples
 
@@ -51,7 +45,7 @@ Spinners are pure HTML using the `loader-circle` Lucide icon with the `animate-s
 
 Use the `size-*` utility class to change the size of the spinner.
 
-```mdx
+```html
 <div class="flex items-center gap-6"><svg aria-label="Loading" role="status" class="size-3 animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg><svg aria-label="Loading" role="status" class="size-4 animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg><svg aria-label="Loading" role="status" class="size-6 animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg><svg aria-label="Loading" role="status" class="size-8 animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg></div>
 ```
 
@@ -59,7 +53,7 @@ Use the `size-*` utility class to change the size of the spinner.
 
 Add a spinner to a button to indicate a loading state. Place the spinner before or after the label; button spacing is handled automatically.
 
-```mdx
+```html
 <div class="flex flex-col items-center gap-4">
   <button class="btn" data-size="sm" disabled><svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
     Loading...
@@ -77,7 +71,7 @@ Add a spinner to a button to indicate a loading state. Place the spinner before 
 
 Add a spinner to a badge to indicate a loading state. Place the spinner before or after the label; badge spacing is handled automatically.
 
-```mdx
+```html
 <div class="flex items-center gap-4">
   <span class="badge"><svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
     Syncing
@@ -93,7 +87,7 @@ Add a spinner to a badge to indicate a loading state. Place the spinner before o
 
 ### Input group
 
-```mdx
+```html
 <div class="flex w-full max-w-md flex-col gap-4">
   <div class="input-group">
     <input placeholder="Send a message..." disabled />
@@ -113,7 +107,7 @@ Add a spinner to a badge to indicate a loading state. Place the spinner before o
 
 ### Empty
 
-```mdx
+```html
 <div class="empty w-full">
   <header>
     <figure><svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg></figure>
@@ -124,14 +118,14 @@ Add a spinner to a badge to indicate a loading state. Place the spinner before o
 </div>
 ```
 
-## RTL
+### RTL
 
 Spinner layout follows document direction. Use logical utilities when surrounding spacing depends on direction.
 
-```mdx
+```html
 <article class="item bg-muted/50 border-transparent" dir="rtl">
   <figure><svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg></figure>
   <section> <h3>جاري معالجة الدفع...</h3></section>
-  <aside class="tabular-nums text-sm">١٠٠.٠٠ دولار</aside>
+  <div class="tabular-nums text-sm">١٠٠.٠٠ دولار</div>
 </article>
 ```

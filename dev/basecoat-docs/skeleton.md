@@ -1,6 +1,6 @@
 # Skeleton
 
-```mdx
+```html
 <div class="flex items-center gap-4">
   <div class="skeleton size-10 shrink-0 rounded-full"></div>
   <div class="grid gap-2">
@@ -12,44 +12,38 @@
 
 ## Usage
 
-<Steps>
-  <Step title="Include CSS">
+  1. **Include CSS**
 
-Import Tailwind and one full Basecoat style bundle.
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import only the base CSS, Skeleton component CSS, and one style pack.
+   Or import only the base CSS, Skeleton component CSS, and one style pack.
 
 ```css
 @import "tailwindcss";
-@import "basecoat-css/base.css";
+@import "basecoat-css/base/base.css";
 @import "basecoat-css/components/skeleton.css";
 @import "basecoat-css/styles/vega.css";
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Add your skeleton HTML**
 
-  </Step>
-  <Step title="Add your skeleton HTML">
-
-Add `class="skeleton"` with sizing utilities to create loading placeholders.
+   Add `class="skeleton"` with sizing utilities to create loading placeholders.
 
 ```html
 <div class="skeleton h-4 w-[150px]"></div>
 ```
 
-  </Step>
-</Steps>
-
 ## Examples
 
 ### Avatar
 
-```mdx
+```html
 <div class="flex items-center gap-4">
   <div class="skeleton size-10 shrink-0 rounded-full"></div>
   <div class="grid gap-2">
@@ -61,7 +55,7 @@ Add `class="skeleton"` with sizing utilities to create loading placeholders.
 
 ### Card
 
-```mdx
+```html
 <div class="card w-full">
   <header>
     <div class="skeleton h-4 w-2/3"></div>
@@ -73,7 +67,7 @@ Add `class="skeleton"` with sizing utilities to create loading placeholders.
 
 ### Text
 
-```mdx
+```html
 <div class="flex flex-col gap-2">
   <div class="skeleton h-4 w-full"></div>
   <div class="skeleton h-4 w-full"></div>
@@ -83,7 +77,7 @@ Add `class="skeleton"` with sizing utilities to create loading placeholders.
 
 ### Form
 
-```mdx
+```html
 <div class="flex flex-col gap-7">
   <div class="flex flex-col gap-3">
     <div class="skeleton h-4 w-20"></div>
@@ -99,7 +93,7 @@ Add `class="skeleton"` with sizing utilities to create loading placeholders.
 
 ### Table
 
-```mdx
+```html
 <div class="flex flex-col gap-2">
   <div class="flex gap-4">
     <div class="skeleton h-4 flex-1"></div>
@@ -123,7 +117,7 @@ Add `class="skeleton"` with sizing utilities to create loading placeholders.
 
 Skeleton blocks are direction-neutral. Use logical layout utilities around them when spacing depends on direction.
 
-```mdx
+```html
 <div dir="rtl" class="flex items-center gap-4">
   <div class="skeleton size-10 shrink-0 rounded-full"></div>
   <div class="grid gap-2">

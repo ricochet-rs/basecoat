@@ -1,68 +1,78 @@
 # Radio Group
 
-```mdx
-<div role="radiogroup" aria-label="View density" data-slot="radio-group" class="w-fit">
+```html
+<div role="radiogroup" aria-label="View density" class="w-fit">
   <div class="flex items-center gap-3">
     <input type="radio" id="r1" name="radio-demo" value="default" class="input" />
-    <label for="r1">Default</label>
+    <label for="r1" class="label">Default</label>
   </div>
   <div class="flex items-center gap-3">
     <input type="radio" id="r2" name="radio-demo" value="comfortable" class="input" checked />
-    <label for="r2">Comfortable</label>
+    <label for="r2" class="label">Comfortable</label>
   </div>
   <div class="flex items-center gap-3">
     <input type="radio" id="r3" name="radio-demo" value="compact" class="input" />
-    <label for="r3">Compact</label>
+    <label for="r3" class="label">Compact</label>
   </div>
 </div>
 ```
 
 ## Usage
 
-<Steps>
-  <Step title="Include CSS">
+  1. **Include CSS**
 
-Import Tailwind and one full Basecoat style bundle.
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import only the base CSS, Radio Group component CSS, and one style pack.
+   Or import only the base CSS, Label, Field, and Radio component CSS, and one style pack.
 
 ```css
 @import "tailwindcss";
-@import "basecoat-css/base.css";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/label.css";
 @import "basecoat-css/components/field.css";
 @import "basecoat-css/components/radio.css";
 @import "basecoat-css/styles/vega.css";
 ```
 
-Radio Group uses Radio styles and composes Field styles in the richer examples.
+   Radio Group uses Radio styles and composes Field styles in the richer examples.
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Add your radio group HTML**
 
-  </Step>
-  <Step title="Add your radio group HTML">
-
-Add `class="input"` to radio inputs. Use a shared `name` attribute for mutually exclusive options, and wrap related options in a semantic `<fieldset>` or an element with `role="radiogroup"`.
+   Add `class="input"` to radio inputs. Use a shared `name` attribute for mutually exclusive options, and wrap related options in a semantic `<fieldset>` or an element with `role="radiogroup"`.
 
 ```html
 <input type="radio" name="plan" class="input" />
 ```
 
-  </Step>
-</Steps>
+### HTML structure
+
+<dl>
+  <dt><code>&lt;fieldset&gt;</code></dt>
+  <dd>
+    Groups related choices. An existing labelled radiogroup can also contain them.
+    <dl>
+      <dt><code>&lt;legend&gt;</code></dt>
+      <dd>Names the group.</dd>
+      <dt><code>&lt;input type="radio" class="input"&gt;</code></dt>
+      <dd>Give each radio a label and a distinct value. Use the same name for mutually exclusive choices.</dd>
+    </dl>
+  </dd>
+</dl>
 
 ## Examples
 
 ### Description
 
-Radio group items with a description using the `Field` component.
+Radio group items with a description using the [Field](/components/field) component.
 
-```mdx
-<div role="radiogroup" aria-label="View density" data-slot="radio-group" class="w-fit">
+```html
+<div role="radiogroup" aria-label="View density" class="w-fit">
   <div role="group" class="field" data-orientation="horizontal">
     <input type="radio" id="desc-r1" name="radio-description" value="default" class="input" />
     <section>
@@ -91,34 +101,34 @@ Radio group items with a description using the `Field` component.
 
 Use a native `<label>` to wrap the entire `.field` for a clickable card-style selection.
 
-```mdx
-<div role="radiogroup" aria-label="Plans" data-slot="radio-group" class="w-full max-w-md">
+```html
+<div role="radiogroup" aria-label="Plans" class="w-full max-w-md">
   <label for="plus-plan">
-    <div role="group" class="field" data-orientation="horizontal">
-      <section>
-        <h3>Plus</h3>
-        <p>For individuals and small teams.</p>
-      </section>
-      <input type="radio" id="plus-plan" name="choice-plan" value="plus" class="input" checked />
-    </div>
+    <span class="field" data-orientation="horizontal">
+      <span>
+        <strong id="plus-plan-label">Plus</strong>
+        <span id="plus-plan-description">For individuals and small teams.</span>
+      </span>
+      <input aria-labelledby="plus-plan-label" aria-describedby="plus-plan-description" type="radio" id="plus-plan" name="choice-plan" value="plus" class="input" checked />
+    </span>
   </label>
   <label for="pro-plan">
-    <div role="group" class="field" data-orientation="horizontal">
-      <section>
-        <h3>Pro</h3>
-        <p>For growing businesses.</p>
-      </section>
-      <input type="radio" id="pro-plan" name="choice-plan" value="pro" class="input" />
-    </div>
+    <span class="field" data-orientation="horizontal">
+      <span>
+        <strong id="pro-plan-label">Pro</strong>
+        <span id="pro-plan-description">For growing businesses.</span>
+      </span>
+      <input aria-labelledby="pro-plan-label" aria-describedby="pro-plan-description" type="radio" id="pro-plan" name="choice-plan" value="pro" class="input" />
+    </span>
   </label>
   <label for="enterprise-plan">
-    <div role="group" class="field" data-orientation="horizontal">
-      <section>
-        <h3>Enterprise</h3>
-        <p>For large teams and enterprises.</p>
-      </section>
-      <input type="radio" id="enterprise-plan" name="choice-plan" value="enterprise" class="input" />
-    </div>
+    <span class="field" data-orientation="horizontal">
+      <span>
+        <strong id="enterprise-plan-label">Enterprise</strong>
+        <span id="enterprise-plan-description">For large teams and enterprises.</span>
+      </span>
+      <input aria-labelledby="enterprise-plan-label" aria-describedby="enterprise-plan-description" type="radio" id="enterprise-plan" name="choice-plan" value="enterprise" class="input" />
+    </span>
   </label>
 </div>
 ```
@@ -127,11 +137,11 @@ Use a native `<label>` to wrap the entire `.field` for a clickable card-style se
 
 Use a native `<fieldset>` and `<legend>` to group radio items with a label and description.
 
-```mdx
+```html
 <fieldset class="fieldset">
   <legend data-variant="label">Subscription Plan</legend>
   <p>Yearly and lifetime plans offer significant savings.</p>
-  <div role="radiogroup" aria-label="Subscription plan" data-slot="radio-group">
+  <div role="radiogroup" aria-label="Subscription plan">
     <div role="group" class="field" data-orientation="horizontal">
       <input type="radio" id="plan-monthly" name="subscription-plan" value="monthly" class="input" checked />
       <label for="plan-monthly" class="font-normal">Monthly ($9.99/month)</label>
@@ -152,9 +162,9 @@ Use a native `<fieldset>` and `<legend>` to group radio items with a label and d
 
 Use the `disabled` attribute to disable individual items.
 
-```mdx
-<div role="radiogroup" aria-label="Disabled options" data-slot="radio-group" class="w-fit">
-  <div role="group" class="field" data-orientation="horizontal" data-disabled>
+```html
+<div role="radiogroup" aria-label="Disabled options" class="w-fit">
+  <div role="group" class="field" data-orientation="horizontal" data-disabled="true">
     <input type="radio" id="disabled-1" name="radio-disabled" value="option1" class="input" disabled />
     <label for="disabled-1" class="font-normal">Disabled</label>
   </div>
@@ -173,11 +183,11 @@ Use the `disabled` attribute to disable individual items.
 
 Use `aria-invalid="true"` on radio inputs and `data-invalid` on fields to show validation errors.
 
-```mdx
+```html
 <fieldset class="fieldset">
   <legend data-variant="label">Notification Preferences</legend>
   <p>Choose how you want to receive notifications.</p>
-  <div role="radiogroup" aria-label="Notification preferences" data-slot="radio-group">
+  <div role="radiogroup" aria-label="Notification preferences">
     <div role="group" class="field" data-orientation="horizontal" data-invalid>
       <input type="radio" id="invalid-email" name="notification-preference" value="email" class="input" aria-invalid="true" checked />
       <label for="invalid-email" class="font-normal">Email only</label>
@@ -194,12 +204,12 @@ Use `aria-invalid="true"` on radio inputs and `data-invalid` on fields to show v
 </fieldset>
 ```
 
-## RTL
+### RTL
 
 Set `dir="rtl"` on the radio group or an ancestor.
 
-```mdx
-<div dir="rtl" role="radiogroup" aria-label="كثافة العرض" data-slot="radio-group" class="w-fit">
+```html
+<div dir="rtl" role="radiogroup" aria-label="كثافة العرض" class="w-fit">
   <div role="group" class="field" data-orientation="horizontal">
     <input type="radio" id="r1-rtl" name="radio-rtl" value="default" class="input" />
     <section>

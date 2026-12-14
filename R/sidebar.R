@@ -83,7 +83,7 @@ bc_sidebar <- function(
       tags$nav(
         `aria-label` = aria_label,
         if (!is.null(header)) tags$header(header),
-        tags$section(class = "scrollbar-sm", ...),
+        tags$section(class = "scrollbar scrollbar-thin", ...),
         if (!is.null(footer)) tags$footer(footer)
       )
     ),

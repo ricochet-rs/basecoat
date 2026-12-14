@@ -1,6 +1,6 @@
 # Field
 
-```mdx
+```html
 <form>
   <div role="group" aria-label="Checkout fields" class="fieldset">
     <fieldset class="fieldset">
@@ -81,31 +81,35 @@
 
 ## Usage
 
-<Steps>
-  <Step title="Include CSS">
+  1. **Include CSS**
 
-Import Tailwind and one full Basecoat style bundle.
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import only the base CSS, Field component CSS, and one style pack.
+   Or import the base CSS, the component CSS files used in the examples, and one style pack.
 
 ```css
 @import "tailwindcss";
-@import "basecoat-css/base.css";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/label.css";
+@import "basecoat-css/components/button.css";
+@import "basecoat-css/components/input.css";
+@import "basecoat-css/components/native-select.css";
+@import "basecoat-css/components/switch.css";
+@import "basecoat-css/components/textarea.css";
+@import "basecoat-css/components/checkbox.css";
 @import "basecoat-css/components/field.css";
 @import "basecoat-css/styles/vega.css";
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Add your field HTML**
 
-  </Step>
-  <Step title="Add your field HTML">
-
-Use `class="field"` for one control and `class="fieldset"` for related controls. Use a native `<fieldset>` when the group needs a `<legend>`; otherwise use a labelled `role="group"`.
+   Use `class="field"` for one control and `class="fieldset"` for related controls. Use a native `<fieldset>` when the group needs a `<legend>`; otherwise use a labelled `role="group"`.
 
 ```html
 <fieldset class="fieldset">
@@ -114,12 +118,12 @@ Use `class="field"` for one control and `class="fieldset"` for related controls.
   <div role="group" aria-label="Profile fields">
     <div role="group" class="field">
       <label for="name">Full name</label>
-      <input id="name" autocomplete="off" placeholder="Evil Rabbit" />
+      <input id="name" type="text" autocomplete="off" placeholder="Evil Rabbit" />
       <p>This appears on invoices and emails.</p>
     </div>
     <div role="group" class="field" data-invalid>
       <label for="username">Username</label>
-      <input id="username" autocomplete="off" aria-invalid="true" aria-describedby="username-error" />
+      <input id="username" type="text" autocomplete="off" aria-invalid="true" aria-describedby="username-error" />
       <p id="username-error" role="alert">Choose another username.</p>
     </div>
     <div role="group" class="field" data-orientation="horizontal">
@@ -130,18 +134,17 @@ Use `class="field"` for one control and `class="fieldset"` for related controls.
 </fieldset>
 ```
 
-  </Step>
-</Steps>
-
 ### HTML structure
 
 <dl>
   <dt><code>&lt;fieldset class="fieldset"&gt;</code></dt>
-  <dd>Native group for related fields. Use <code>&lt;legend&gt;</code> for the label and a following <code>&lt;p&gt;</code> for description.</dd>
+  <dd>Native group for related fields. Use <code>&lt;legend&gt;</code> (optional <code>data-variant="label"</code> for label sizing) and a following <code>&lt;p&gt;</code> for description.</dd>
   <dt><code>&lt;div role="group" class="fieldset"&gt;</code></dt>
   <dd>Structural group when <code>&lt;fieldset&gt;</code> is not appropriate. Add <code>aria-label</code> or <code>aria-labelledby</code>.</dd>
   <dt><code>&lt;div role="group" class="field"&gt;</code></dt>
-  <dd>Single field wrapper. Add <code>data-orientation</code> when needed.</dd>
+  <dd>Single field wrapper. Supports <code>data-orientation="horizontal|responsive"</code>, <code>data-invalid</code>, and <code>data-disabled="true"</code>.</dd>
+  <dt><code>&lt;div class="field-separator"&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+  <dd>Horizontal divider between field groups. Contains <code>&lt;hr role="separator" /&gt;</code> and an optional centered <code>&lt;span&gt;</code> label.</dd>
   <dt><code>&lt;label&gt;</code></dt>
   <dd>Label for the control. Use <code>for</code> when the control has an <code>id</code>.</dd>
   <dt><code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code></dt>
@@ -149,14 +152,14 @@ Use `class="field"` for one control and `class="fieldset"` for related controls.
   <dt><code>&lt;section&gt;</code></dt>
   <dd>Optional content wrapper for label and description when the control sits beside text.</dd>
   <dt><code>&lt;p&gt;</code></dt>
-  <dd>Helper text or error text. Use <code>role="alert"</code> for validation errors and connect it with <code>aria-describedby</code>.</dd>
+  <dd>Helper text or error text. Connect static errors with <code>aria-describedby</code>, and add <code>role="alert"</code> when an error appears dynamically during interaction.</dd>
 </dl>
 
 ## Examples
 
 ### Input
 
-```mdx
+```html
 <fieldset class="fieldset">
   <div role="group" aria-label="Account credentials">
     <div role="group" class="field">
@@ -175,7 +178,7 @@ Use `class="field"` for one control and `class="fieldset"` for related controls.
 
 ### Textarea
 
-```mdx
+```html
 <fieldset class="fieldset">
   <div role="group" class="field">
     <label for="feedback">Feedback</label>
@@ -187,7 +190,7 @@ Use `class="field"` for one control and `class="fieldset"` for related controls.
 
 ### Select
 
-```mdx
+```html
 <div role="group" class="field">
   <label for="department">Department</label>
   <select id="department" class="select w-full" aria-describedby="department-description">
@@ -207,7 +210,7 @@ Use `class="field"` for one control and `class="fieldset"` for related controls.
 
 ### Slider
 
-```mdx
+```html
 <div role="group" class="field">
   <label for="price-range">Price Range</label>
   <p id="price-range-description">Set your maximum budget <span id="price-range-output">(up to $800)</span>.</p>
@@ -217,7 +220,7 @@ Use `class="field"` for one control and `class="fieldset"` for related controls.
 
 ### Fieldset
 
-```mdx
+```html
 <fieldset class="fieldset">
   <legend>Address Information</legend>
   <p>We need your address to deliver your order.</p>
@@ -242,7 +245,7 @@ Use `class="field"` for one control and `class="fieldset"` for related controls.
 
 ### Checkbox
 
-```mdx
+```html
 <div role="group" aria-label="Finder preferences" class="fieldset">
   <fieldset class="fieldset">
     <legend data-variant="label">Show these items on the desktop</legend>
@@ -281,7 +284,7 @@ Use `class="field"` for one control and `class="fieldset"` for related controls.
 
 ### Radio
 
-```mdx
+```html
 <fieldset class="fieldset">
   <legend data-variant="label">Subscription Plan</legend>
   <p>Yearly and lifetime plans offer significant savings.</p>
@@ -304,7 +307,7 @@ Use `class="field"` for one control and `class="fieldset"` for related controls.
 
 ### Switch
 
-```mdx
+```html
 <div role="group" class="field" data-orientation="horizontal">
   <section>
     <label for="multi-factor-authentication">Multi-factor authentication</label>
@@ -318,28 +321,28 @@ Use `class="field"` for one control and `class="fieldset"` for related controls.
 
 Wrap a `.field` inside a `<label>` to create selectable field cards. This works with radio, checkbox, and switch controls.
 
-```mdx
+```html
 <fieldset class="fieldset">
   <legend data-variant="label">Compute Environment</legend>
   <p>Select the compute environment for your cluster.</p>
   <div role="radiogroup" aria-label="Compute environment">
     <label for="compute-kubernetes">
-      <div role="group" class="field" data-orientation="horizontal">
-        <section>
-          <h3>Kubernetes</h3>
-          <p>Run GPU workloads on a K8s cluster.</p>
-        </section>
-        <input id="compute-kubernetes" type="radio" name="compute" value="kubernetes" checked />
-      </div>
+      <span class="field" data-orientation="horizontal">
+        <span>
+          <strong id="compute-kubernetes-label">Kubernetes</strong>
+          <span id="compute-kubernetes-description">Run GPU workloads on a K8s cluster.</span>
+        </span>
+        <input aria-labelledby="compute-kubernetes-label" aria-describedby="compute-kubernetes-description" id="compute-kubernetes" type="radio" name="compute" value="kubernetes" checked />
+      </span>
     </label>
     <label for="compute-vm">
-      <div role="group" class="field" data-orientation="horizontal">
-        <section>
-          <h3>Virtual Machine</h3>
-          <p>Access a cluster to run GPU workloads.</p>
-        </section>
-        <input id="compute-vm" type="radio" name="compute" value="vm" />
-      </div>
+      <span class="field" data-orientation="horizontal">
+        <span>
+          <strong id="compute-vm-label">Virtual Machine</strong>
+          <span id="compute-vm-description">Access a cluster to run GPU workloads.</span>
+        </span>
+        <input aria-labelledby="compute-vm-label" aria-describedby="compute-vm-description" id="compute-vm" type="radio" name="compute" value="vm" />
+      </span>
     </label>
   </div>
 </fieldset>
@@ -349,7 +352,7 @@ Wrap a `.field` inside a `<label>` to create selectable field cards. This works 
 
 Stack fields inside a group and use `.field-separator` to divide sections.
 
-```mdx
+```html
 <div role="group" aria-label="Notification preferences" class="fieldset">
   <fieldset class="fieldset">
     <legend data-variant="label">Responses</legend>
@@ -385,7 +388,7 @@ Stack fields inside a group and use `.field-separator` to divide sections.
 
 Use `data-orientation="responsive"` to stack by default and switch to horizontal in wider containers.
 
-```mdx
+```html
 <form>
   <fieldset class="fieldset">
     <legend>Profile</legend>
@@ -427,7 +430,7 @@ Use `data-orientation="responsive"` to stack by default and switch to horizontal
 
 Add `data-invalid` to `.field` and `aria-invalid="true"` to the invalid control.
 
-```mdx
+```html
 <div role="group" class="field" data-invalid>
   <label for="invalid-email">Email</label>
   <input id="invalid-email" type="email" value="wrong-email" aria-invalid="true" aria-describedby="invalid-email-error" />
@@ -439,7 +442,7 @@ Add `data-invalid` to `.field` and `aria-invalid="true"` to the invalid control.
 
 Add `dir="rtl"` to the field, fieldset, or an ancestor.
 
-```mdx
+```html
 <fieldset class="fieldset" dir="rtl">
   <legend>الملف الشخصي</legend>
   <p>تظهر هذه المعلومات في حسابك.</p>

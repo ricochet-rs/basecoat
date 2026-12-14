@@ -1,28 +1,28 @@
 # Popover
 
-```mdx
+```html
 <div id="demo-popover" class="popover">
   <button id="demo-popover-trigger" type="button" aria-expanded="false" aria-controls="demo-popover-popover" class="btn" data-variant="outline">Open popover</button>
-  <div id="demo-popover-popover" data-popover aria-hidden="true" class="w-72">
+  <div id="demo-popover-popover" data-popover aria-hidden="true" inert data-align="center" class="w-72">
     <header>
       <h4>Dimensions</h4>
       <p>Set the dimensions for the layer.</p>
     </header>
     <form class="grid gap-2" onsubmit="event.preventDefault()">
       <div class="grid grid-cols-3 items-center gap-4">
-        <label for="demo-popover-width">Width</label>
+        <label class="label" for="demo-popover-width">Width</label>
         <input type="text" id="demo-popover-width" value="100%" class="input col-span-2 h-8" autofocus />
       </div>
       <div class="grid grid-cols-3 items-center gap-4">
-        <label for="demo-popover-max-width">Max. width</label>
+        <label class="label" for="demo-popover-max-width">Max. width</label>
         <input type="text" id="demo-popover-max-width" value="300px" class="input col-span-2 h-8" />
       </div>
       <div class="grid grid-cols-3 items-center gap-4">
-        <label for="demo-popover-height">Height</label>
+        <label class="label" for="demo-popover-height">Height</label>
         <input type="text" id="demo-popover-height" value="25px" class="input col-span-2 h-8" />
       </div>
       <div class="grid grid-cols-3 items-center gap-4">
-        <label for="demo-popover-max-height">Max. height</label>
+        <label class="label" for="demo-popover-max-height">Max. height</label>
         <input type="text" id="demo-popover-max-height" value="none" class="input col-span-2 h-8" />
       </div>
     </form>
@@ -32,86 +32,60 @@
 
 ## Usage
 
-> **Template macros available**
-> This component ships a `popover()` macro for Jinja and Nunjucks.
-> [More](/templates#popover)
+Escape closes the popover containing focus and returns focus to its trigger. Press Escape again to dismiss an enclosing popover or modal dialog. Tabbing out of the popover closes it and leaves focus on the control you tabbed to. The panel becomes inert as soon as it closes.
 
 Basecoat popovers are inline-positioned relative to the `.popover` wrapper. This differs from shadcn/ui's portalled Base UI implementation, but keeps the markup dependency-free and works with Basecoat's existing dropdown/select positioning model.
 
-<Steps>
-  <Step title="Include CSS">
+  1. **Include CSS**
 
-Import Tailwind and one full Basecoat style bundle.
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import only the base CSS, Popover component CSS, and one style pack.
+   Or import the base CSS, the component CSS files used in the examples, and one style pack.
 
 ```css
 @import "tailwindcss";
-@import "basecoat-css/base.css";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/button.css";
+@import "basecoat-css/components/input.css";
 @import "basecoat-css/components/popover.css";
 @import "basecoat-css/styles/vega.css";
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Include JavaScript**
 
-  </Step>
-  <Step title="Include JavaScript">
-
-Copy or serve the full Basecoat JavaScript bundle.
+   Copy or serve the full Basecoat JavaScript bundle.
 
 ```html
 <script src="/assets/js/all.min.js" defer></script>
 ```
 
-Or copy or serve the Basecoat runtime and Popover script.
+   Or copy or serve the Basecoat runtime and Popover script.
 
 ```html
 <script src="/assets/js/basecoat.min.js" defer></script>
 <script src="/assets/js/popover.min.js" defer></script>
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
-
-  </Step>
-  <Step title="Add your popover HTML">
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  3. **Add your popover HTML**
 
 ```html
-<div id="demo-popover" class="popover">
-  <button id="demo-popover-trigger" type="button" aria-expanded="false" aria-controls="demo-popover-popover" class="btn" data-variant="outline">Open popover</button>
-  <div id="demo-popover-popover" data-popover aria-hidden="true" class="w-72">
+<div id="popover-example" class="popover">
+  <button id="popover-example-trigger" type="button" aria-expanded="false" aria-controls="popover-example-panel" class="btn" data-variant="outline">Open popover</button>
+  <div id="popover-example-panel" data-popover aria-hidden="true" inert data-align="center" class="w-72">
     <header>
       <h4>Dimensions</h4>
       <p>Set the dimensions for the layer.</p>
     </header>
-    <form class="grid gap-2" onsubmit="event.preventDefault()">
-      <div class="grid grid-cols-3 items-center gap-4">
-        <label for="demo-popover-width">Width</label>
-        <input type="text" id="demo-popover-width" value="100%" class="input col-span-2 h-8" autofocus />
-      </div>
-      <div class="grid grid-cols-3 items-center gap-4">
-        <label for="demo-popover-max-width">Max. width</label>
-        <input type="text" id="demo-popover-max-width" value="300px" class="input col-span-2 h-8" />
-      </div>
-      <div class="grid grid-cols-3 items-center gap-4">
-        <label for="demo-popover-height">Height</label>
-        <input type="text" id="demo-popover-height" value="25px" class="input col-span-2 h-8" />
-      </div>
-      <div class="grid grid-cols-3 items-center gap-4">
-        <label for="demo-popover-max-height">Max. height</label>
-        <input type="text" id="demo-popover-max-height" value="none" class="input col-span-2 h-8" />
-      </div>
-    </form>
   </div>
 </div>
 ```
-
-  </Step>
-</Steps>
 
 ### HTML structure
 
@@ -123,7 +97,13 @@ Using CDN or bundler imports? See the [Installation page](/installation).
       <dt><code>&lt;button type="button" aria-expanded="false" aria-controls="&#123; POPOVER_ID &#125;"&gt;</code></dt>
       <dd>Trigger button. The script toggles <code>aria-expanded</code> and opens or closes the content.</dd>
       <dt><code>&lt;div data-popover id="&#123; POPOVER_ID &#125;" aria-hidden="true"&gt;</code></dt>
-      <dd>Popover content. Supports <code>data-side="top|right|bottom|left|inline-start|inline-end"</code> and <code>data-align="start|center|end"</code>.</dd>
+      <dd>
+        Popover content. Supports <code>data-side="top|right|bottom|left|inline-start|inline-end"</code> and <code>data-align="start|center|end"</code>. Focus moves to the first descendant with <code>autofocus</code> when opened.
+        <dl>
+          <dt><code>&lt;header&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+          <dd>Optional title (<code>h1</code>–<code>h6</code>) and description (<code>p</code>) block styled for popovers.</dd>
+        </dl>
+      </dd>
     </dl>
   </dd>
 </dl>
@@ -132,10 +112,10 @@ Using CDN or bundler imports? See the [Installation page](/installation).
 
 ### Basic
 
-```mdx
+```html
 <div id="popover-basic" class="popover">
   <button id="popover-basic-trigger" type="button" aria-expanded="false" aria-controls="popover-basic-popover" class="btn" data-variant="outline">Open</button>
-  <div id="popover-basic-popover" data-popover aria-hidden="true" class="w-72">
+  <div id="popover-basic-popover" data-popover aria-hidden="true" inert data-align="center" class="w-72">
     <header>
       <h4>Title</h4>
       <p>Description text here.</p>
@@ -146,23 +126,23 @@ Using CDN or bundler imports? See the [Installation page](/installation).
 
 ### Align
 
-```mdx
+```html
 <div class="flex flex-wrap gap-3">
   <div id="popover-align-start" class="popover">
     <button id="popover-align-start-trigger" type="button" aria-expanded="false" aria-controls="popover-align-start-popover" class="btn" data-variant="outline">Start</button>
-    <div id="popover-align-start-popover" data-popover aria-hidden="true" class="w-56" data-align="start">
+    <div id="popover-align-start-popover" data-popover aria-hidden="true" inert class="w-56" data-align="start">
       <p>Aligned to start.</p>
     </div>
   </div>
   <div id="popover-align-center" class="popover">
     <button id="popover-align-center-trigger" type="button" aria-expanded="false" aria-controls="popover-align-center-popover" class="btn" data-variant="outline">Center</button>
-    <div id="popover-align-center-popover" data-popover aria-hidden="true" class="w-56" data-align="center">
+    <div id="popover-align-center-popover" data-popover aria-hidden="true" inert class="w-56" data-align="center">
       <p>Aligned to center.</p>
     </div>
   </div>
   <div id="popover-align-end" class="popover">
     <button id="popover-align-end-trigger" type="button" aria-expanded="false" aria-controls="popover-align-end-popover" class="btn" data-variant="outline">End</button>
-    <div id="popover-align-end-popover" data-popover aria-hidden="true" class="w-56" data-align="end">
+    <div id="popover-align-end-popover" data-popover aria-hidden="true" inert class="w-56" data-align="end">
       <p>Aligned to end.</p>
     </div>
   </div>
@@ -171,42 +151,42 @@ Using CDN or bundler imports? See the [Installation page](/installation).
 
 ### Sides
 
-```mdx
-<div class="flex flex-wrap gap-3">
-  <div id="popover-side-inline-start" class="popover">
-    <button id="popover-side-inline-start-trigger" type="button" aria-expanded="false" aria-controls="popover-side-inline-start-popover" class="btn" data-variant="outline">Inline start</button>
-    <div id="popover-side-inline-start-popover" data-popover aria-hidden="true" data-side="inline-start" data-align="center" class="w-40">
-      <p>Inline start side.</p>
+```html
+<div class="grid grid-cols-[auto_auto] justify-center justify-items-center gap-3">
+  <div id="popover-side-inline-end" class="popover">
+    <button id="popover-side-inline-end-trigger" type="button" aria-expanded="false" aria-controls="popover-side-inline-end-popover" class="btn" data-variant="outline">Inline end</button>
+    <div id="popover-side-inline-end-popover" data-popover aria-hidden="true" inert data-side="inline-end" data-align="center" class="w-32 sm:w-40">
+      <p>Inline end side.</p>
     </div>
   </div>
-  <div id="popover-side-top" class="popover">
-    <button id="popover-side-top-trigger" type="button" aria-expanded="false" aria-controls="popover-side-top-popover" class="btn" data-variant="outline">Top</button>
-    <div id="popover-side-top-popover" data-popover aria-hidden="true" data-side="top" data-align="center" class="w-40">
-      <p>Top side.</p>
+  <div id="popover-side-inline-start" class="popover">
+    <button id="popover-side-inline-start-trigger" type="button" aria-expanded="false" aria-controls="popover-side-inline-start-popover" class="btn" data-variant="outline">Inline start</button>
+    <div id="popover-side-inline-start-popover" data-popover aria-hidden="true" inert data-side="inline-start" data-align="center" class="w-32 sm:w-40">
+      <p>Inline start side.</p>
     </div>
   </div>
   <div id="popover-side-right" class="popover">
     <button id="popover-side-right-trigger" type="button" aria-expanded="false" aria-controls="popover-side-right-popover" class="btn" data-variant="outline">Right</button>
-    <div id="popover-side-right-popover" data-popover aria-hidden="true" data-side="right" data-align="center" class="w-40">
+    <div id="popover-side-right-popover" data-popover aria-hidden="true" inert data-side="right" data-align="center" class="w-32 sm:w-40">
       <p>Right side.</p>
-    </div>
-  </div>
-  <div id="popover-side-bottom" class="popover">
-    <button id="popover-side-bottom-trigger" type="button" aria-expanded="false" aria-controls="popover-side-bottom-popover" class="btn" data-variant="outline">Bottom</button>
-    <div id="popover-side-bottom-popover" data-popover aria-hidden="true" data-side="bottom" data-align="center" class="w-40">
-      <p>Bottom side.</p>
     </div>
   </div>
   <div id="popover-side-left" class="popover">
     <button id="popover-side-left-trigger" type="button" aria-expanded="false" aria-controls="popover-side-left-popover" class="btn" data-variant="outline">Left</button>
-    <div id="popover-side-left-popover" data-popover aria-hidden="true" data-side="left" data-align="center" class="w-40">
+    <div id="popover-side-left-popover" data-popover aria-hidden="true" inert data-side="left" data-align="center" class="w-32 sm:w-40">
       <p>Left side.</p>
     </div>
   </div>
-  <div id="popover-side-inline-end" class="popover">
-    <button id="popover-side-inline-end-trigger" type="button" aria-expanded="false" aria-controls="popover-side-inline-end-popover" class="btn" data-variant="outline">Inline end</button>
-    <div id="popover-side-inline-end-popover" data-popover aria-hidden="true" data-side="inline-end" data-align="center" class="w-40">
-      <p>Inline end side.</p>
+  <div id="popover-side-top" class="popover">
+    <button id="popover-side-top-trigger" type="button" aria-expanded="false" aria-controls="popover-side-top-popover" class="btn" data-variant="outline">Top</button>
+    <div id="popover-side-top-popover" data-popover aria-hidden="true" inert data-side="top" data-align="center" class="w-32 sm:w-40">
+      <p>Top side.</p>
+    </div>
+  </div>
+  <div id="popover-side-bottom" class="popover">
+    <button id="popover-side-bottom-trigger" type="button" aria-expanded="false" aria-controls="popover-side-bottom-popover" class="btn" data-variant="outline">Bottom</button>
+    <div id="popover-side-bottom-popover" data-popover aria-hidden="true" inert data-side="bottom" data-align="center" class="w-32 sm:w-40">
+      <p>Bottom side.</p>
     </div>
   </div>
 </div>
@@ -214,29 +194,29 @@ Using CDN or bundler imports? See the [Installation page](/installation).
 
 ### With form
 
-```mdx
+```html
 <div id="popover-form" class="popover">
   <button id="popover-form-trigger" type="button" aria-expanded="false" aria-controls="popover-form-popover" class="btn" data-variant="outline">Open popover</button>
-  <div id="popover-form-popover" data-popover aria-hidden="true" class="w-72">
+  <div id="popover-form-popover" data-popover aria-hidden="true" inert data-align="center" class="w-72">
     <header>
       <h4>Dimensions</h4>
       <p>Set the dimensions for the layer.</p>
     </header>
     <form class="grid gap-2" onsubmit="event.preventDefault()">
       <div class="grid grid-cols-3 items-center gap-4">
-        <label for="popover-form-width">Width</label>
+        <label class="label" for="popover-form-width">Width</label>
         <input type="text" id="popover-form-width" value="100%" class="input col-span-2 h-8" autofocus />
       </div>
       <div class="grid grid-cols-3 items-center gap-4">
-        <label for="popover-form-max-width">Max. width</label>
+        <label class="label" for="popover-form-max-width">Max. width</label>
         <input type="text" id="popover-form-max-width" value="300px" class="input col-span-2 h-8" />
       </div>
       <div class="grid grid-cols-3 items-center gap-4">
-        <label for="popover-form-height">Height</label>
+        <label class="label" for="popover-form-height">Height</label>
         <input type="text" id="popover-form-height" value="25px" class="input col-span-2 h-8" />
       </div>
       <div class="grid grid-cols-3 items-center gap-4">
-        <label for="popover-form-max-height">Max. height</label>
+        <label class="label" for="popover-form-max-height">Max. height</label>
         <input type="text" id="popover-form-max-height" value="none" class="input col-span-2 h-8" />
       </div>
     </form>
@@ -248,11 +228,11 @@ Using CDN or bundler imports? See the [Installation page](/installation).
 
 Popover alignment uses logical start and end offsets. Set `dir="rtl"` on a parent to flip start/end alignment.
 
-```mdx
+```html
 <div dir="rtl">
   <div id="popover-rtl" class="popover">
     <button id="popover-rtl-trigger" type="button" aria-expanded="false" aria-controls="popover-rtl-popover" class="btn" data-variant="outline">فتح</button>
-    <div id="popover-rtl-popover" data-popover aria-hidden="true" class="w-72" data-align="start">
+    <div id="popover-rtl-popover" data-popover aria-hidden="true" inert class="w-72" data-align="start">
       <header>
         <h4>العنوان</h4>
         <p>نص الوصف هنا.</p>

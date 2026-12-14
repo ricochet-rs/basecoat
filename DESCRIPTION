@@ -5,7 +5,9 @@ Authors@R: c(
     person("Josiah", "Parry", , "josiah.parry@gmail.com", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0001-9910-865X")),
     person("Ronan", "Berder", role = c("ctb", "cph"),
-           comment = "Author of the bundled basecoat-css library")
+           comment = "Author of the bundled basecoat-css library"),
+    person("Gregory", "Petrosyan", role = c("ctb", "cph"),
+           comment = "Author of the bundled flatpickr library")
   )
 Description: Build web pages and 'shiny' apps from 'Basecoat UI' components.
     'Basecoat UI' is a 'Tailwind CSS' version of 'shadcn/ui' that needs no 'React'.
@@ -21,7 +23,7 @@ Suggests:
     knitr,
     shiny,
     testthat (>= 3.0.0)
-Config/Needs/website: commonmark, downlit, knitr, xml2, yaml, yyjsonr, rmarkdown
+Config/Needs/website: commonmark, downlit, knitr, phosphoricons, xml2, yaml, yyjsonr, rmarkdown
 Config/roxygen2/version: 8.1.0.9000
 Config/testthat/edition: 3
 Encoding: UTF-8

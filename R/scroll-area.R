@@ -1,5 +1,5 @@
 # Basecoat has no scroll area component and no script: put `scrollbar` or
-# `scrollbar-sm` on an element that already scrolls. The class augments native
+# `scrollbar scrollbar-thin` on an element that already scrolls. The class augments native
 # scrolling instead of wrapping content.
 
 #' Scroll Area
@@ -34,7 +34,7 @@ bc_scroll_area <- function(
   bc_tag(div(
     class = paste(
       c(
-        if (size == "sm") "scrollbar-sm" else "scrollbar",
+        if (size == "sm") "scrollbar scrollbar-thin" else "scrollbar",
         if (overflow == "auto") {
           "overflow-auto"
         } else {

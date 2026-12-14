@@ -1,6 +1,6 @@
 # Switch
 
-```mdx
+```html
 <div role="group" class="field" data-orientation="horizontal">
   <input type="checkbox" id="airplane-mode" role="switch" class="input" />
   <label for="airplane-mode">Airplane Mode</label>
@@ -9,38 +9,34 @@
 
 ## Usage
 
-<Steps>
-  <Step title="Include CSS">
+  1. **Include CSS**
 
-Import Tailwind and one full Basecoat style bundle.
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import only the base CSS, Switch component CSS, and one style pack.
+   Or import the base CSS, the component CSS files used in the examples, and one style pack.
 
 ```css
 @import "tailwindcss";
-@import "basecoat-css/base.css";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/label.css";
+@import "basecoat-css/components/field.css";
 @import "basecoat-css/components/switch.css";
 @import "basecoat-css/styles/vega.css";
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Add your switch HTML**
 
-  </Step>
-  <Step title="Add your switch HTML">
-
-Add `class="input"` and `role="switch"` to a native checkbox. Use a native `<label>` or `aria-label` for accessible naming.
+   Add `class="input"` and `role="switch"` to a native checkbox. Use a native `<label>` or `aria-label` for accessible naming.
 
 ```html
 <input type="checkbox" role="switch" class="input" />
 ```
-
-  </Step>
-</Steps>
 
 ### HTML structure
 
@@ -55,7 +51,7 @@ Add `class="input"` and `role="switch"` to a native checkbox. Use a native `<lab
 
 ### Description
 
-```mdx
+```html
 <div role="group" class="field" data-orientation="horizontal">
   <section>
     <label for="switch-focus-mode">Share across devices</label>
@@ -69,25 +65,25 @@ Add `class="input"` and `role="switch"` to a native checkbox. Use a native `<lab
 
 Use a wrapping `<label>` when the whole card should toggle the switch.
 
-```mdx
+```html
 <div role="group" class="grid w-full gap-3" aria-label="Focus settings">
   <label>
-    <div role="group" class="field" data-orientation="horizontal">
-      <section>
-        <h3>Share across devices</h3>
-        <p>Focus is shared across devices, and turns off when you leave the app.</p>
-      </section>
-      <input type="checkbox" role="switch" class="input" />
-    </div>
+    <span class="field" data-orientation="horizontal">
+      <span>
+        <strong id="switch-share-across-devices-label">Share across devices</strong>
+        <span id="switch-share-across-devices-description">Focus is shared across devices, and turns off when you leave the app.</span>
+      </span>
+      <input aria-labelledby="switch-share-across-devices-label" aria-describedby="switch-share-across-devices-description" type="checkbox" role="switch" class="input" />
+    </span>
   </label>
   <label>
-    <div role="group" class="field" data-orientation="horizontal">
-      <section>
-        <h3>Enable notifications</h3>
-        <p>Receive notifications when focus mode changes.</p>
-      </section>
-      <input type="checkbox" role="switch" class="input" checked />
-    </div>
+    <span class="field" data-orientation="horizontal">
+      <span>
+        <strong id="switch-enable-notifications-label">Enable notifications</strong>
+        <span id="switch-enable-notifications-description">Receive notifications when focus mode changes.</span>
+      </span>
+      <input aria-labelledby="switch-enable-notifications-label" aria-describedby="switch-enable-notifications-description" type="checkbox" role="switch" class="input" checked />
+    </span>
   </label>
 </div>
 ```
@@ -96,7 +92,7 @@ Use a wrapping `<label>` when the whole card should toggle the switch.
 
 Add `disabled` to the switch and `data-disabled="true"` to the field wrapper when the surrounding field should use disabled styling.
 
-```mdx
+```html
 <div role="group" class="field" data-orientation="horizontal" data-disabled="true">
   <input type="checkbox" id="switch-disabled-unchecked" role="switch" class="input" disabled />
   <label for="switch-disabled-unchecked">Disabled</label>
@@ -107,7 +103,7 @@ Add `disabled` to the switch and `data-disabled="true"` to the field wrapper whe
 
 Add `aria-invalid="true"` to the switch and `data-invalid="true"` to the field wrapper.
 
-```mdx
+```html
 <div role="group" class="field" data-orientation="horizontal" data-invalid="true">
   <section>
     <label for="switch-invalid">Accept terms and conditions.</label>
@@ -121,7 +117,7 @@ Add `aria-invalid="true"` to the switch and `data-invalid="true"` to the field w
 
 Use `data-size="sm"` to render the smaller switch size.
 
-```mdx
+```html
 <div role="group" class="grid w-full gap-4" aria-label="Switch sizes">
   <div role="group" class="field" data-orientation="horizontal">
     <input type="checkbox" id="switch-size-sm" role="switch" class="input" data-size="sm" />
@@ -134,11 +130,11 @@ Use `data-size="sm"` to render the smaller switch size.
 </div>
 ```
 
-## RTL
+### RTL
 
 Switch field layout uses document direction. Set `dir="rtl"` on the field or an ancestor.
 
-```mdx
+```html
 <div dir="rtl" role="group" class="field" data-orientation="horizontal">
   <section>
     <label for="switch-rtl">المشاركة عبر الأجهزة</label>

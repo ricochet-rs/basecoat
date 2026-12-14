@@ -1,6 +1,6 @@
 # Native Select
 
-```mdx
+```html
 <select class="select w-full" aria-label="Fruit">
   <option value="">Select a fruit</option>
   <option value="apple">Apple</option>
@@ -12,31 +12,28 @@
 
 ## Usage
 
-<Steps>
-  <Step title="Include CSS">
+  1. **Include CSS**
 
-Import Tailwind and one full Basecoat style bundle.
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import only the base CSS, Native Select component CSS, and one style pack.
+   Or import only the base CSS, Native Select component CSS, and one style pack.
 
 ```css
 @import "tailwindcss";
-@import "basecoat-css/base.css";
+@import "basecoat-css/base/base.css";
 @import "basecoat-css/components/native-select.css";
 @import "basecoat-css/styles/vega.css";
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Add your native select HTML**
 
-  </Step>
-  <Step title="Add your native select HTML">
-
-Add `class="select"` to a native `<select>`. Use standard `<option>` and `<optgroup>` elements.
+   Add `class="select"` to a native `<select>`. Use standard `<option>` and `<optgroup>` elements.
 
 ```html
 <select class="select" aria-label="Fruit">
@@ -48,16 +45,28 @@ Add `class="select"` to a native `<select>`. Use standard `<option>` and `<optgr
 </select>
 ```
 
-  </Step>
-</Steps>
-
 Use Native Select for native browser behavior, form integration, and mobile-optimized pickers. Use [Select](/components/select/) for custom option content, multi-select behavior, or JavaScript APIs.
+
+### HTML structure
+
+<dl>
+  <dt><code>&lt;select class="select"&gt;</code></dt>
+  <dd>
+    The browser renders and manages the control. Associate it with a label.
+    <dl>
+      <dt><code>&lt;option&gt;</code></dt>
+      <dd>Supplies a value and its visible label.</dd>
+      <dt><code>&lt;optgroup&gt;</code></dt>
+      <dd>Optionally groups related options under a label.</dd>
+    </dl>
+  </dd>
+</dl>
 
 ## Examples
 
 ### Groups
 
-```mdx
+```html
 <select class="select w-full" aria-label="Food">
   <option value="">Select food</option>
   <optgroup label="Fruits">
@@ -75,7 +84,7 @@ Use Native Select for native browser behavior, form integration, and mobile-opti
 
 ### Disabled
 
-```mdx
+```html
 <select class="select w-full" aria-label="Fruit" disabled>
   <option value="">Select a fruit</option>
   <option value="apple">Apple</option>
@@ -85,7 +94,7 @@ Use Native Select for native browser behavior, form integration, and mobile-opti
 
 ### Invalid
 
-```mdx
+```html
 <div role="group" class="field" data-invalid="true">
   <label for="native-select-invalid">Fruit</label>
   <select id="native-select-invalid" class="select w-full" aria-invalid="true" aria-describedby="native-select-invalid-error">
@@ -99,7 +108,7 @@ Use Native Select for native browser behavior, form integration, and mobile-opti
 
 ### Size
 
-```mdx
+```html
 <div class="flex flex-wrap items-center gap-3">
   <select class="select w-42" aria-label="Default size">
     <option>Default</option>
@@ -118,7 +127,7 @@ Use Native Select for native browser behavior, form integration, and mobile-opti
 
 Set `dir="rtl"` on the select or a parent element.
 
-```mdx
+```html
 <select dir="rtl" class="select w-full" aria-label="الفاكهة">
   <option value="">اختر فاكهة</option>
   <option value="apple">تفاح</option>

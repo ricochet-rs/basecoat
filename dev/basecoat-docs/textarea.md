@@ -1,45 +1,39 @@
 # Textarea
 
-```mdx
+```html
 <textarea class="textarea" placeholder="Type your message here"></textarea>
 ```
 
 ## Usage
 
-<Steps>
-  <Step title="Include CSS">
+  1. **Include CSS**
 
-Import Tailwind and one full Basecoat style bundle.
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import only the base CSS, Textarea component CSS, and one style pack.
+   Or import only the base CSS, Textarea component CSS, and one style pack.
 
 ```css
 @import "tailwindcss";
-@import "basecoat-css/base.css";
+@import "basecoat-css/base/base.css";
 @import "basecoat-css/components/textarea.css";
 @import "basecoat-css/styles/vega.css";
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Add your textarea HTML**
 
-  </Step>
-  <Step title="Add your textarea HTML">
+   Add `class="textarea"` to a `<textarea>` element. Textareas inside a `class="field"` container also receive the same styling automatically.
 
-Add `class="textarea"` to a `<textarea>` element. Textareas inside a `class="field"` container also receive the same styling automatically.
-
-Use native HTML attributes for behavior: `disabled` for disabled textareas and `aria-invalid="true"` for invalid state styling.
+   Use native HTML attributes for behavior: `disabled` for disabled textareas and `aria-invalid="true"` for invalid state styling.
 
 ```html
 <textarea class="textarea" placeholder="Type your message here"></textarea>
 ```
-
-  </Step>
-</Steps>
 
 Textareas support right-to-left layouts through native browser direction handling.
 
@@ -49,7 +43,7 @@ Textareas support right-to-left layouts through native browser direction handlin
 
 Use `field` with a label and description to create an accessible textarea.
 
-```mdx
+```html
 <div role="group" class="field">
   <label for="textarea-field">Message</label>
   <textarea id="textarea-field" placeholder="Type your message here"></textarea>
@@ -59,32 +53,32 @@ Use `field` with a label and description to create an accessible textarea.
 
 ### Disabled
 
-```mdx
+```html
 <textarea class="textarea" placeholder="Type your message here" disabled></textarea>
 ```
 
 ### Invalid
 
-```mdx
-<div role="group" class="field w-full max-w-xs">
+```html
+<div role="group" class="field w-full max-w-xs" data-invalid="true">
   <label for="textarea-invalid">Message</label>
-  <textarea class="textarea" id="textarea-invalid" placeholder="Type your message here" aria-invalid="true"></textarea>
-  <p>Message is required.</p>
+  <textarea id="textarea-invalid" placeholder="Type your message here" aria-invalid="true" aria-describedby="textarea-invalid-error"></textarea>
+  <p id="textarea-invalid-error">Message is required.</p>
 </div>
 ```
 
 ### Button
 
-```mdx
+```html
 <div class="grid w-full max-w-xs gap-3">
   <textarea class="textarea" placeholder="Type your message here"></textarea>
-  <button type="submit" class="btn">Submit</button>
+  <button type="button" class="btn">Submit</button>
 </div>
 ```
 
 ### Form
 
-```mdx
+```html
 <form class="w-full max-w-sm space-y-6">
   <div role="group" class="field">
     <label for="textarea-form">Bio</label>
@@ -99,7 +93,7 @@ Use `field` with a label and description to create an accessible textarea.
 
 Add `dir="rtl"` to the textarea, field, or an ancestor.
 
-```mdx
+```html
 <div role="group" class="field w-full max-w-xs" dir="rtl">
   <label for="textarea-rtl">التعليقات</label>
   <textarea id="textarea-rtl" placeholder="تعليقاتك تساعدنا على التحسين..." rows="4"></textarea>

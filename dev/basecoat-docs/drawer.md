@@ -1,9 +1,9 @@
 # Drawer
 
-```mdx
+```html
 <button type="button" class="btn" data-variant="outline" onclick="document.getElementById('demo-drawer').showModal()">Open Drawer</button>
 <dialog id="demo-drawer" class="drawer" aria-labelledby="demo-drawer-title" aria-describedby="demo-drawer-description">
-  <article>
+  <div>
     <header class="mx-auto w-full max-w-sm">
       <h2 id="demo-drawer-title">Move Goal</h2>
       <p id="demo-drawer-description">Set your daily activity goal.</p>
@@ -24,60 +24,59 @@
       <button type="button" class="btn" onclick="this.closest('dialog').close()">Submit</button>
       <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Cancel</button>
     </footer>
-  </article>
+  </div>
 </dialog>
 ```
 
 ## Usage
 
-<Steps>
-  <Step title="Include CSS">
+> **Drawer behavior**
+> Drawer uses a native modal dialog. Swipe-to-close, snap points, and drag handles are not supported.
 
-Import Tailwind and one full Basecoat style bundle.
+  1. **Include CSS**
+
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import only the base CSS, Drawer component CSS, and one style pack.
+   For individual imports, include the base CSS, the components you use, and one style pack.
 
 ```css
 @import "tailwindcss";
-@import "basecoat-css/base.css";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/button.css";
 @import "basecoat-css/components/drawer.css";
 @import "basecoat-css/styles/vega.css";
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Include JavaScript**
 
-  </Step>
-  <Step title="Include JavaScript">
-
-Copy or serve the full Basecoat JavaScript bundle.
+   Copy or serve the full Basecoat JavaScript bundle.
 
 ```html
 <script src="/assets/js/all.min.js" defer></script>
 ```
 
-Or copy or serve the Basecoat runtime and Drawer script.
+   Or copy or serve the Basecoat runtime and Drawer script.
 
 ```html
 <script src="/assets/js/basecoat.min.js" defer></script>
 <script src="/assets/js/drawer.min.js" defer></script>
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  3. **Add your drawer HTML**
 
-  </Step>
-  <Step title="Add your drawer HTML">
-
-Basecoat maps shadcn/ui's Vaul Drawer to a native `<dialog>` element. This keeps modality, focus handling, and inert page content in the browser platform. The Drawer script adds safe backdrop-click close and lets the exit animation finish before calling the native close. Drag gestures, snap points, and the drag handle are intentionally not included.
+   Drawer uses a native `<dialog>` element. The Drawer script handles backdrop clicks and lets the exit animation finish before closing.
 
 ```html
 <button type="button" class="btn" data-variant="outline" onclick="document.getElementById('demo-drawer').showModal()">Open Drawer</button>
 <dialog id="demo-drawer" class="drawer" aria-labelledby="demo-drawer-title" aria-describedby="demo-drawer-description">
-  <article>
+  <div>
     <header class="mx-auto w-full max-w-sm">
       <h2 id="demo-drawer-title">Move Goal</h2>
       <p id="demo-drawer-description">Set your daily activity goal.</p>
@@ -98,17 +97,13 @@ Basecoat maps shadcn/ui's Vaul Drawer to a native `<dialog>` element. This keeps
       <button type="button" class="btn" onclick="this.closest('dialog').close()">Submit</button>
       <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Cancel</button>
     </footer>
-  </article>
+  </div>
 </dialog>
 ```
 
-  </Step>
-</Steps>
-
 ### HTML structure
 
-> **No drag handle**
-> Basecoat does not implement Vaul's drag-to-close gesture, snap points, or drag handle. Drawers close with outside click, Escape, or explicit close controls.
+When the on-screen keyboard opens while editing a bottom drawer, Basecoat uses the visible viewport to position the panel and size its scrollable body.
 
 <dl>
   <dt><code>&lt;button type="button" onclick="drawer.showModal()"&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
@@ -117,7 +112,7 @@ Basecoat maps shadcn/ui's Vaul Drawer to a native `<dialog>` element. This keeps
   <dd>
     Native modal drawer. Omit <code>data-side</code> for the default bottom drawer. Add <code>aria-labelledby</code> and <code>aria-describedby</code> when title and description are present. JavaScript adds the <code>data-drawer-initialized</code> flag and manages animated close behavior.
     <dl>
-      <dt><code>&lt;article&gt;</code></dt>
+      <dt><code>&lt;div&gt;</code></dt>
       <dd>
         Drawer content surface.
         <dl>
@@ -139,7 +134,7 @@ Basecoat maps shadcn/ui's Vaul Drawer to a native `<dialog>` element. This keeps
 
 Use `data-side` to set the viewport side. Available values are `top`, `right`, `bottom`, and `left`.
 
-```mdx
+```html
 <div class="flex flex-wrap gap-2">
   <button type="button" class="btn" data-variant="outline" onclick="document.getElementById('drawer-side-top').showModal()">Top</button>
   <button type="button" class="btn" data-variant="outline" onclick="document.getElementById('drawer-side-right').showModal()">Right</button>
@@ -147,7 +142,7 @@ Use `data-side` to set the viewport side. Available values are `top`, `right`, `
   <button type="button" class="btn" data-variant="outline" onclick="document.getElementById('drawer-side-left').showModal()">Left</button>
 </div>
 <dialog id="drawer-side-top" class="drawer" data-side="top" aria-labelledby="drawer-side-top-title" aria-describedby="drawer-side-top-description">
-  <article class="max-h-[50vh]">
+  <div class="max-h-[50vh]">
     <header>
       <h2 id="drawer-side-top-title">Move Goal</h2>
       <p id="drawer-side-top-description">Set your daily activity goal.</p>
@@ -168,10 +163,10 @@ Use `data-side` to set the viewport side. Available values are `top`, `right`, `
       <button type="button" class="btn" onclick="this.closest('dialog').close()">Submit</button>
       <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Cancel</button>
     </footer>
-  </article>
+  </div>
 </dialog>
 <dialog id="drawer-side-right" class="drawer" data-side="right" aria-labelledby="drawer-side-right-title" aria-describedby="drawer-side-right-description">
-  <article>
+  <div>
     <header>
       <h2 id="drawer-side-right-title">Move Goal</h2>
       <p id="drawer-side-right-description">Set your daily activity goal.</p>
@@ -192,10 +187,10 @@ Use `data-side` to set the viewport side. Available values are `top`, `right`, `
       <button type="button" class="btn" onclick="this.closest('dialog').close()">Submit</button>
       <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Cancel</button>
     </footer>
-  </article>
+  </div>
 </dialog>
 <dialog id="drawer-side-bottom" class="drawer" data-side="bottom" aria-labelledby="drawer-side-bottom-title" aria-describedby="drawer-side-bottom-description">
-  <article class="max-h-[50vh]">
+  <div class="max-h-[50vh]">
     <header>
       <h2 id="drawer-side-bottom-title">Move Goal</h2>
       <p id="drawer-side-bottom-description">Set your daily activity goal.</p>
@@ -216,10 +211,10 @@ Use `data-side` to set the viewport side. Available values are `top`, `right`, `
       <button type="button" class="btn" onclick="this.closest('dialog').close()">Submit</button>
       <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Cancel</button>
     </footer>
-  </article>
+  </div>
 </dialog>
 <dialog id="drawer-side-left" class="drawer" data-side="left" aria-labelledby="drawer-side-left-title" aria-describedby="drawer-side-left-description">
-  <article>
+  <div>
     <header>
       <h2 id="drawer-side-left-title">Move Goal</h2>
       <p id="drawer-side-left-description">Set your daily activity goal.</p>
@@ -240,7 +235,7 @@ Use `data-side` to set the viewport side. Available values are `top`, `right`, `
       <button type="button" class="btn" onclick="this.closest('dialog').close()">Submit</button>
       <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Cancel</button>
     </footer>
-  </article>
+  </div>
 </dialog>
 ```
 
@@ -248,10 +243,10 @@ Use `data-side` to set the viewport side. Available values are `top`, `right`, `
 
 Keep actions visible while the drawer body scrolls.
 
-```mdx
+```html
 <button type="button" class="btn" data-variant="outline" onclick="document.getElementById('drawer-scrollable').showModal()">Scrollable Content</button>
 <dialog id="drawer-scrollable" class="drawer" data-side="right" aria-labelledby="drawer-scrollable-title" aria-describedby="drawer-scrollable-description">
-  <article>
+  <div>
     <header>
       <h2 id="drawer-scrollable-title">Move Goal</h2>
       <p id="drawer-scrollable-description">Set your daily activity goal.</p>
@@ -272,7 +267,7 @@ Keep actions visible while the drawer body scrolls.
       <button type="button" class="btn" onclick="this.closest('dialog').close()">Submit</button>
       <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Cancel</button>
     </footer>
-  </article>
+  </div>
 </dialog>
 ```
 
@@ -280,11 +275,11 @@ Keep actions visible while the drawer body scrolls.
 
 Drawer sides are physical viewport sides. Content spacing and text alignment follow document direction.
 
-```mdx
+```html
 <div dir="rtl">
   <button type="button" class="btn" data-variant="outline" onclick="document.getElementById('drawer-rtl').showModal()">فتح الدرج</button>
   <dialog id="drawer-rtl" class="drawer" aria-labelledby="drawer-rtl-title" aria-describedby="drawer-rtl-description">
-    <article>
+    <div>
       <header class="mx-auto w-full max-w-sm">
         <h2 id="drawer-rtl-title">نقل الهدف</h2>
         <p id="drawer-rtl-description">حدد هدف نشاطك اليومي.</p>
@@ -305,7 +300,7 @@ Drawer sides are physical viewport sides. Content spacing and text alignment fol
         <button type="button" class="btn" onclick="this.closest('dialog').close()">إرسال</button>
         <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close()">إلغاء</button>
       </footer>
-    </article>
+    </div>
   </dialog>
 </div>
 ```

@@ -1,10 +1,10 @@
 # Progress
 
-```mdx
+```html
 <div id="progress-demo" class="progress" role="progressbar" aria-label="Loading" aria-valuenow="13" aria-valuemin="0" aria-valuemax="100">
   <span style="width: 13%"></span>
 </div>
-<script>{`
+<script>
 setTimeout(() => {
   const progress = document.getElementById("progress-demo");
   const indicator = progress?.querySelector("span");
@@ -12,36 +12,33 @@ setTimeout(() => {
   progress.setAttribute("aria-valuenow", "66");
   indicator.style.width = "66%";
 }, 500);
-`}</script>
+</script>
 ```
 
 ## Usage
 
-<Steps>
-  <Step title="Include CSS">
+  1. **Include CSS**
 
-Import Tailwind and one full Basecoat style bundle.
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import only the base CSS, Progress component CSS, and one style pack.
+   Or import only the base CSS, Progress component CSS, and one style pack.
 
 ```css
 @import "tailwindcss";
-@import "basecoat-css/base.css";
+@import "basecoat-css/base/base.css";
 @import "basecoat-css/components/progress.css";
 @import "basecoat-css/styles/vega.css";
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Add your progress HTML**
 
-  </Step>
-  <Step title="Add your progress HTML">
-
-Add `class="progress"` and `role="progressbar"` to the root. Use one child `<span>` as the visual indicator.
+   Add `class="progress"` and `role="progressbar"` to the root. Use one child `<span>` as the visual indicator.
 
 ```html
 <div class="progress" role="progressbar" aria-label="Loading" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100">
@@ -49,26 +46,27 @@ Add `class="progress"` and `role="progressbar"` to the root. Use one child `<spa
 </div>
 ```
 
-  </Step>
-</Steps>
-
 ### HTML structure
 
 <dl>
   <dt><code>&lt;div class="progress" role="progressbar"&gt;</code></dt>
-  <dd>Progress root. Set <code>aria-label</code> or <code>aria-labelledby</code>, plus <code>aria-valuenow</code>, <code>aria-valuemin</code>, and <code>aria-valuemax</code>.</dd>
-  <dt><code>&lt;span style="width: ..."&gt;</code></dt>
-  <dd>Visual indicator. Its width should match the current value.</dd>
+  <dd>
+    Progress root. Set <code>aria-label</code> or <code>aria-labelledby</code>, plus <code>aria-valuenow</code>, <code>aria-valuemin</code>, and <code>aria-valuemax</code>.
+    <dl>
+      <dt><code>&lt;span style="width: ..."&gt;</code></dt>
+      <dd>Visual indicator. Its width should match the current value.</dd>
+    </dl>
+  </dd>
 </dl>
 
 ## Examples
 
 ### Label
 
-```mdx
+```html
 <div class="field">
-  <div class="flex items-center gap-3 text-sm">
-    <label id="progress-label">Upload progress</label>
+  <div class="flex items-center gap-3 text-sm font-medium leading-none">
+    <span id="progress-label">Upload progress</span>
     <output class="ms-auto tabular-nums">66%</output>
   </div>
   <div class="progress" role="progressbar" aria-labelledby="progress-label" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100">
@@ -81,10 +79,13 @@ Add `class="progress"` and `role="progressbar"` to the root. Use one child `<spa
 
 Progress supports `dir="rtl"` on the root or a parent.
 
-```mdx
+```html
 <div class="field w-full" dir="rtl">
-  <label id="progress-upload-rtl" for="progress-upload">تقدم الرفع <span class="ms-auto">٦٦%</span></label>
-  <div id="progress-upload" class="progress" role="progressbar" aria-labelledby="progress-upload-rtl" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100">
+  <div class="flex items-center gap-3 text-sm font-medium leading-none">
+    <span id="progress-upload-rtl">تقدم الرفع</span>
+    <output class="ms-auto tabular-nums">٦٦%</output>
+  </div>
+  <div class="progress" role="progressbar" aria-labelledby="progress-upload-rtl" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100">
     <span style="width: 66%"></span>
   </div>
 </div>

@@ -1,6 +1,6 @@
 # Button
 
-```mdx
+```html
 <div class="flex flex-wrap items-center gap-2">
   <button type="button" class="btn" data-variant="outline">Button</button>
   <button type="button" class="btn" data-variant="outline" data-size="icon" aria-label="Submit"><svg class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></button>
@@ -9,29 +9,26 @@
 
 ## Usage
 
-<Steps>
-  <Step title="Include CSS">
+  1. **Include CSS**
 
-Import Tailwind and one full Basecoat style bundle.
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import only the base CSS, Button component CSS, and one style pack.
+   Or import only the base CSS, Button component CSS, and one style pack.
 
 ```css
 @import "tailwindcss";
-@import "basecoat-css/base.css";
+@import "basecoat-css/base/base.css";
 @import "basecoat-css/components/button.css";
 @import "basecoat-css/styles/vega.css";
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
-
-  </Step>
-  <Step title="Add your button HTML">
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Add your button HTML**
 
 ```html
 <button type="button" class="btn">Primary</button>
@@ -40,12 +37,9 @@ Using CDN or bundler imports? See the [Installation page](/installation).
 <button type="button" class="btn" data-variant="outline" data-size="icon" aria-label="Settings"><svg class="lucide lucide-settings" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></svg></button>
 ```
 
-  </Step>
-</Steps>
-
 Add `class="btn"` to a `<button>` or `<a>`. Add `data-variant` and `data-size` when needed. Add `data-icon="inline-start"` or `data-icon="inline-end"` to inline icons when a text button needs icon-aware spacing.
 
-#### HTML structure
+### HTML structure
 
 <dl>
   <dt><code>&lt;button class="btn"&gt;</code></dt>
@@ -86,13 +80,15 @@ Use `data-icon="inline-start"` or `data-icon="inline-end"` on inline icons when 
 
 To group related buttons, use the [Button Group](/components/button-group/) component.
 
+Use a `.btn` label containing a checkbox or radio to create a native selectable button. See [Toggle](/components/toggle) for checked, disabled, and keyboard-focus states.
+
 ## Examples
 
 ### Size
 
 Use `data-size` to change the size of the button.
 
-```mdx
+```html
 <div class="flex flex-wrap items-center gap-2">
   <button type="button" class="btn" data-variant="outline" data-size="xs">Extra Small</button>
   <button type="button" class="btn" data-variant="outline" data-size="icon-xs" aria-label="Submit"><svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></button>
@@ -107,43 +103,43 @@ Use `data-size` to change the size of the button.
 
 ### Default
 
-```mdx
+```html
 <button type="button" class="btn">Button</button>
 ```
 
 ### Outline
 
-```mdx
+```html
 <button type="button" class="btn" data-variant="outline">Outline</button>
 ```
 
 ### Secondary
 
-```mdx
+```html
 <button type="button" class="btn" data-variant="secondary">Secondary</button>
 ```
 
 ### Ghost
 
-```mdx
+```html
 <button type="button" class="btn" data-variant="ghost">Ghost</button>
 ```
 
 ### Destructive
 
-```mdx
+```html
 <button type="button" class="btn" data-variant="destructive">Destructive</button>
 ```
 
 ### Link
 
-```mdx
+```html
 <button type="button" class="btn" data-variant="link">Link</button>
 ```
 
 ### Icon
 
-```mdx
+```html
 <button type="button" class="btn" data-variant="outline" data-size="icon" aria-label="Open"><svg class="lucide lucide-circle-fading-arrow-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 7.38 16.75" /><path d="m16 12-4-4-4 4" /><path d="M12 16V8" /><path d="M2.5 8.875a10 10 0 0 0-.5 3" /><path d="M2.83 16a10 10 0 0 0 2.43 3.4" /><path d="M4.636 5.235a10 10 0 0 1 .891-.857" /><path d="M8.644 21.42a10 10 0 0 0 7.631-.38" /></svg></button>
 ```
 
@@ -151,7 +147,7 @@ Use `data-size` to change the size of the button.
 
 Use `data-icon="inline-start"` or `data-icon="inline-end"` on inline icons to match upstream icon-aware spacing.
 
-```mdx
+```html
 <button type="button" class="btn" data-variant="outline" data-size="sm"><svg data-icon="inline-start" class="lucide lucide-git-branch" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6a9 9 0 0 0-9 9V3" /><circle cx="18" cy="6" r="3" /><circle cx="6" cy="18" r="3" /></svg>
   New Branch
 </button>
@@ -161,13 +157,13 @@ Use `data-icon="inline-start"` or `data-icon="inline-end"` on inline icons to ma
 
 Use the `rounded-full` class to make the button rounded.
 
-```mdx
+```html
 <button type="button" class="btn rounded-full" data-variant="outline" data-size="icon" aria-label="Scroll up"><svg class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></button>
 ```
 
 ### Spinner
 
-```mdx
+```html
 <div class="flex flex-wrap items-center gap-2">
   <button type="button" class="btn" disabled><svg data-icon="inline-start" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
     Generating
@@ -183,7 +179,7 @@ Use the `rounded-full` class to make the button rounded.
 
 To group related buttons, use the [Button Group](/components/button-group/) component.
 
-```mdx
+```html
 <div class="flex w-fit items-stretch gap-2">
   <button type="button" class="btn" data-variant="outline" data-size="icon" aria-label="Go back"><svg class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg></button>
   <div role="group" class="button-group">
@@ -213,7 +209,7 @@ To group related buttons, use the [Button Group](/components/button-group/) comp
             Add to List
           </div>
           <hr role="separator" />
-          <div role="menuitem" class="text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/20 focus:bg-destructive/10 dark:focus:bg-destructive/20 focus:text-destructive [&_svg]:!text-destructive"><svg class="lucide lucide-trash-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
+          <div role="menuitem" data-variant="destructive"><svg class="lucide lucide-trash-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
             Trash
           </div>
         </div>
@@ -227,7 +223,7 @@ To group related buttons, use the [Button Group](/components/button-group/) comp
 
 Add `dir="rtl"` to the button or an ancestor. Flip directional icons explicitly.
 
-```mdx
+```html
 <div dir="rtl" class="flex flex-wrap items-center gap-2">
   <button type="button" class="btn" data-variant="outline">زر</button>
   <button type="button" class="btn" data-variant="destructive">حذف</button>

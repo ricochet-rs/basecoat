@@ -19,6 +19,14 @@ The scripts are copied from basecoat-css unchanged:
   Copyright (c) 2025 Ronan Berder
   License: MIT, reproduced in inst/basecoat/LICENSE.md
 
+Flatpickr, which the calendar and date picker scripts drive, is copied from
+its npm release unchanged:
+
+  Files: inst/basecoat/js/flatpickr.min.js
+  Source: https://github.com/flatpickr/flatpickr (npm: flatpickr)
+  Copyright (c) 2017 Gregory Petrosyan
+  License: MIT, reproduced in inst/basecoat/LICENSE-flatpickr.md
+
 The icon paths in R/icons.R are copied from the Phosphor icon set:
 
   Files: R/icons.R

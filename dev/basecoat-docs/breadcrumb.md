@@ -1,6 +1,6 @@
 # Breadcrumb
 
-```mdx
+```html
 <nav class="breadcrumb" aria-label="Breadcrumb">
   <ol>
     <li><a href="#">Home</a></li>
@@ -14,31 +14,28 @@
 
 ## Usage
 
-<Steps>
-  <Step title="Include CSS">
+  1. **Include CSS**
 
-Import Tailwind and one full Basecoat style bundle.
+   Import Tailwind and one full Basecoat style bundle.
 
 ```css
 @import "tailwindcss";
 @import "basecoat-css/vega.css";
 ```
 
-Or import only the base CSS, Breadcrumb component CSS, and one style pack.
+   Or import only the base CSS, Breadcrumb component CSS, and one style pack.
 
 ```css
 @import "tailwindcss";
-@import "basecoat-css/base.css";
+@import "basecoat-css/base/base.css";
 @import "basecoat-css/components/breadcrumb.css";
 @import "basecoat-css/styles/vega.css";
 ```
 
-Using CDN or bundler imports? See the [Installation page](/installation).
+   Using CDN or bundler imports? See the [Installation page](/installation).
+  2. **Add your breadcrumb HTML**
 
-  </Step>
-  <Step title="Add your breadcrumb HTML">
-
-Use a navigation landmark with an ordered list. Mark the current page with `aria-current="page"`.
+   Use a navigation landmark with an ordered list. Mark the current page with `aria-current="page"`.
 
 ```html
 <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -50,24 +47,33 @@ Use a navigation landmark with an ordered list. Mark the current page with `aria
 </nav>
 ```
 
-  </Step>
-</Steps>
+### HTML structure
 
-## HTML structure
-
-- `nav.breadcrumb` is the root landmark and should include `aria-label="Breadcrumb"`.
-- `ol` contains the breadcrumb items in hierarchy order.
-- `li > a` represents navigable ancestors.
-- `li[aria-hidden="true"]` represents a visual separator.
-- `[aria-current="page"]` represents the current page.
-- `li > span[aria-hidden="true"]` represents a collapsed ellipsis.
+<dl>
+  <dt><code>&lt;nav class="breadcrumb"&gt;</code></dt>
+  <dd>
+    Navigation landmark. Give it an accessible name such as Breadcrumb.
+    <dl>
+      <dt><code>&lt;ol&gt;</code></dt>
+      <dd>
+        Lists items in hierarchy order.
+        <dl>
+          <dt><code>&lt;li&gt;</code></dt>
+          <dd>Contains a link for an ancestor or an element with <code>aria-current="page"</code> for the current page. Hide a decorative ellipsis from assistive technology.</dd>
+          <dt><code>&lt;li aria-hidden="true"&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+          <dd>Visual separator.</dd>
+        </dl>
+      </dd>
+    </dl>
+  </dd>
+</dl>
 
 ## Examples
 
 ### Basic
 
-```mdx
-<nav class="breadcrumb" aria-label="Breadcrumb">
+```html
+<nav class="breadcrumb" aria-label="Basic breadcrumb">
   <ol>
     <li><a href="#">Home</a></li>
     <li aria-hidden="true"><svg data-rtl-flip class="lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></li>
@@ -80,8 +86,8 @@ Use a navigation landmark with an ordered list. Mark the current page with `aria
 
 ### Custom separator
 
-```mdx
-<nav class="breadcrumb" aria-label="Breadcrumb">
+```html
+<nav class="breadcrumb" aria-label="Breadcrumb with custom separator">
   <ol>
     <li><a href="#">Home</a></li>
     <li aria-hidden="true"><svg class="lucide lucide-dot" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12.1" cy="12.1" r="1" /></svg></li>
@@ -94,8 +100,8 @@ Use a navigation landmark with an ordered list. Mark the current page with `aria
 
 ### Dropdown
 
-```mdx
-<nav class="breadcrumb" aria-label="Breadcrumb">
+```html
+<nav class="breadcrumb" aria-label="Breadcrumb with dropdown">
   <ol>
     <li><a href="#">Home</a></li>
     <li aria-hidden="true"><svg data-rtl-flip class="lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></li>
@@ -106,11 +112,9 @@ Use a navigation landmark with an ordered list. Mark the current page with `aria
         </button>
         <div id="breadcrumb-dropdown-popover" data-popover aria-hidden="true">
           <div role="menu" id="breadcrumb-dropdown-menu" aria-labelledby="breadcrumb-dropdown-trigger">
-            <nav role="menu">
-              <button type="button" role="menuitem">Documentation</button>
-              <button type="button" role="menuitem">Themes</button>
-              <button type="button" role="menuitem">GitHub</button>
-            </nav>
+            <button type="button" role="menuitem">Documentation</button>
+            <button type="button" role="menuitem">Themes</button>
+            <button type="button" role="menuitem">GitHub</button>
           </div>
         </div>
       </div>
@@ -125,8 +129,8 @@ Use a navigation landmark with an ordered list. Mark the current page with `aria
 
 ### Collapsed
 
-```mdx
-<nav class="breadcrumb" aria-label="Breadcrumb">
+```html
+<nav class="breadcrumb" aria-label="Collapsed breadcrumb">
   <ol>
     <li><a href="#">Home</a></li>
     <li aria-hidden="true"><svg data-rtl-flip class="lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></li>
@@ -141,8 +145,8 @@ Use a navigation landmark with an ordered list. Mark the current page with `aria
 
 ### RTL
 
-```mdx
-<nav class="breadcrumb" aria-label="Breadcrumb" dir="rtl">
+```html
+<nav class="breadcrumb" lang="ar" aria-label="مسار التنقل" dir="rtl">
   <ol>
     <li><a href="#">الرئيسية</a></li>
     <li aria-hidden="true"><svg data-rtl-flip class="lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></li>
