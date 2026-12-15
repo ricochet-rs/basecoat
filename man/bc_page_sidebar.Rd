@@ -17,24 +17,26 @@ bc_page_sidebar(
 bc_sidebar_toggle(id, label = "Toggle sidebar")
 }
 \arguments{
-\item{...}{Page content.}
+\item{...}{htmltools tags included in the main area of the page, beside the
+sidebar.}
 
-\item{sidebar}{A \code{\link[=bc_sidebar]{bc_sidebar()}}.}
+\item{sidebar}{a \code{\link[=bc_sidebar]{bc_sidebar()}}.}
 
-\item{title}{String or tag. The page title.}
+\item{title}{a character scalar or \code{htmltools::tag}, default \code{NULL}. The page title.}
 
-\item{header}{Tag or \code{NULL}. Extra content for the top of the page, such
-as \code{\link[=bc_theme_switcher]{bc_theme_switcher()}} or an avatar.}
+\item{header}{an \code{htmltools::tag}, default \code{NULL}. Extra content for the top of the page,
+such as \code{\link[=bc_theme_switcher]{bc_theme_switcher()}} or an avatar.}
 
-\item{toggle}{Bool. Whether to show a button that opens and closes the
-sidebar. Defaults to \code{TRUE}.}
+\item{toggle}{a logical scalar, default \code{TRUE}. Whether to show a button
+that opens and closes the sidebar.}
 
-\item{toggle_label}{String. Accessible name for the toggle. Defaults to
-\code{"Toggle sidebar"}.}
+\item{toggle_label}{a character scalar, default \code{"Toggle sidebar"}.
+Accessible name for the toggle.}
 
-\item{id}{String. The ID of the \code{\link[=bc_sidebar]{bc_sidebar()}} to toggle.}
+\item{id}{a character scalar. The ID of the \code{\link[=bc_sidebar]{bc_sidebar()}} to toggle.}
 
-\item{label}{String. Accessible name for the button.}
+\item{label}{a character scalar, default \code{"Toggle sidebar"}. Accessible
+name for the button.}
 }
 \value{
 An \code{\link[htmltools:tagList]{htmltools::tagList()}}.

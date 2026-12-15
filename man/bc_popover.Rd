@@ -17,29 +17,31 @@ bc_popover(
 )
 }
 \arguments{
-\item{...}{Popover content.}
+\item{...}{popover content.}
 
-\item{id}{String. The ID. Defaults to a random ID.}
+\item{id}{a character scalar, default \code{NULL}. The ID. When \code{NULL}, a random
+ID is used.}
 
-\item{title}{String or tag. The title.}
+\item{title}{a character scalar or \code{htmltools::tag}, default \code{NULL}. The title.}
 
-\item{description}{String or tag. Text under the title.}
+\item{description}{a character scalar or \code{htmltools::tag}, default \code{NULL}. Text under
+the title.}
 
-\item{trigger_label}{String or tag. The button's label. Defaults to
-\code{"Open popover"}.}
+\item{trigger_label}{a character scalar or \code{htmltools::tag}, default \code{"Open popover"}.
+The button's label.}
 
-\item{trigger}{Tag, usually a \code{\link[=bc_button]{bc_button()}}, that opens the popover in
-place of the default button.}
+\item{trigger}{an \code{htmltools::tag}, default \code{NULL}. A tag, usually a \code{\link[=bc_button]{bc_button()}}, that
+opens the popover in place of the default button.}
 
-\item{side}{String. Where the popover opens next to the button. One of
-\code{"top"}, \code{"right"}, \code{"bottom"} (default), \code{"left"}, \code{"inline-start"} or
-\code{"inline-end"}.}
+\item{side}{a character scalar, default \code{"bottom"}. Where the popover opens
+next to the button. One of \code{"top"}, \code{"right"}, \code{"bottom"}, \code{"left"},
+\code{"inline-start"}, or \code{"inline-end"}.}
 
-\item{align}{String. Alignment of the popover along that side. One of
-\code{"start"}, \code{"center"} (default), or \code{"end"}.}
+\item{align}{a character scalar, default \code{"center"}. Alignment of the
+popover along that side. One of \code{"start"}, \code{"center"}, or \code{"end"}.}
 
-\item{class}{Character vector. CSS classes for the popover. Replaces the
-default \code{w-72} width.}
+\item{class}{a character vector, default \code{NULL}. CSS classes for the
+popover. When set, they replace the \code{w-72} width.}
 }
 \value{
 An htmltools tag.

@@ -14,23 +14,23 @@ bc_hover_card(
 )
 }
 \arguments{
-\item{trigger}{Tag. The link or button that shows the preview, such as an
+\item{trigger}{an \code{htmltools::tag}. The link or button that shows the preview, such as an
 \verb{<a>} or a \code{\link[=bc_button]{bc_button()}}.}
 
-\item{...}{Preview content.}
+\item{...}{preview content.}
 
-\item{side}{String. Where the popover opens next to the button. One of
-\code{"top"}, \code{"right"}, \code{"bottom"} (default), \code{"left"}, \code{"inline-start"} or
-\code{"inline-end"}.}
+\item{side}{a character scalar, default \code{"bottom"}. Where the preview opens
+next to the trigger. One of \code{"top"}, \code{"right"}, \code{"bottom"}, \code{"left"},
+\code{"inline-start"}, or \code{"inline-end"}.}
 
-\item{align}{String. Alignment of the popover along that side. One of
-\code{"start"}, \code{"center"} (default), or \code{"end"}.}
+\item{align}{a character scalar, default \code{"center"}. Alignment of the
+preview along that side. One of \code{"start"}, \code{"center"}, or \code{"end"}.}
 
-\item{inline}{Bool. Use the hover card within a sentence. Defaults to
-\code{FALSE}.}
+\item{inline}{a logical scalar, default \code{FALSE}. Use the hover card within a
+sentence.}
 
-\item{class}{Character vector. CSS classes for the preview. Replaces the
-default \code{w-64} width.}
+\item{class}{a character vector, default \code{NULL}. CSS classes for the
+preview. When set, they replace the \code{w-64} width.}
 }
 \value{
 An htmltools tag.

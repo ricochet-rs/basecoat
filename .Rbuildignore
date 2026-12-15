@@ -32,3 +32,4 @@ _files$
 ^\.pre-commit-config\.yaml$
 ^CRAN-SUBMISSION$
 ^\.claude$
+^jarl\.toml$

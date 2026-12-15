@@ -45,50 +45,56 @@ bc_dropdown_checkbox(
 bc_dropdown_radio(label, ..., checked = FALSE, disabled = FALSE, icon = NULL)
 }
 \arguments{
-\item{...}{For \code{bc_dropdown_menu()} and \code{bc_dropdown_group()}, menu items
+\item{...}{for \code{bc_dropdown_menu()} and \code{bc_dropdown_group()}, menu items
 from \code{bc_dropdown_item()}, \code{bc_dropdown_group()},
 \code{bc_dropdown_separator()}, \code{bc_dropdown_checkbox()} and
 \code{bc_dropdown_radio()}. A string becomes an item, and a list is passed to
 \code{\link[=bc_dropdown_item]{bc_dropdown_item()}} as its arguments. For the item functions, extra tag
 attributes.}
 
-\item{id}{String. The ID. \code{bc_dropdown_menu()} uses a random ID by default.
-With \code{\link[=bc_shiny_deps]{bc_shiny_deps()}}, \code{input$id} is \code{TRUE} or \code{FALSE} for a
-\code{bc_dropdown_checkbox()}, and the label of the checked
-\code{bc_dropdown_radio()} for a \code{bc_dropdown_group()}.}
+\item{id}{a character scalar, default \code{NULL}. The ID. When \code{NULL},
+\code{bc_dropdown_menu()} uses a random ID. With \code{\link[=bc_shiny_deps]{bc_shiny_deps()}}, \code{input$id}
+is \code{TRUE} or \code{FALSE} for a \code{bc_dropdown_checkbox()}, and the label of the
+checked \code{bc_dropdown_radio()} for a \code{bc_dropdown_group()}.}
 
-\item{trigger_label}{String. The button's label. Defaults to \code{"Menu"}.}
+\item{trigger_label}{a character scalar, default \code{"Menu"}. The button's
+label.}
 
-\item{trigger}{Tag, such as an avatar, that opens the menu in place of the
-default button.}
+\item{trigger}{an \code{htmltools::tag}, default \code{NULL}. A tag, such as an avatar, that opens the
+menu in place of the default button.}
 
-\item{variant}{String. For \code{bc_dropdown_menu()}, the button variant from
-\code{\link[=bc_button]{bc_button()}}. Defaults to \code{"outline"}. For \code{bc_dropdown_item()},
-\code{"destructive"} or \code{NULL}.}
+\item{variant}{a character scalar. For \code{bc_dropdown_menu()}, default
+\code{"outline"}, the button variant from \code{\link[=bc_button]{bc_button()}}. For
+\code{bc_dropdown_item()}, default \code{NULL}, or \code{"destructive"}.}
 
-\item{side}{String. Where the menu opens next to the button. One of
-\code{"top"}, \code{"right"}, \code{"bottom"}, \code{"left"}, \code{"inline-start"} or
-\code{"inline-end"}.}
+\item{side}{a character scalar, default \code{NULL}. Where the menu opens next to
+the button. One of \code{"top"}, \code{"right"}, \code{"bottom"}, \code{"left"},
+\code{"inline-start"}, or \code{"inline-end"}.}
 
-\item{align}{String. Alignment of the menu along that side. One of
-\code{"start"}, \code{"center"}, or \code{"end"}.}
+\item{align}{a character scalar, default \code{NULL}. Alignment of the menu
+along that side. One of \code{"start"}, \code{"center"}, or \code{"end"}.}
 
-\item{class}{String. Extra CSS classes for the menu.}
+\item{class}{a character scalar, default \code{NULL}. Extra CSS classes for the
+menu.}
 
-\item{label}{String. The item's label.}
+\item{label}{a character scalar. The item's label.}
 
-\item{shortcut}{String. A shortcut hint shown at the end of the item.}
+\item{shortcut}{a character scalar, default \code{NULL}. A shortcut hint shown at
+the end of the item.}
 
-\item{icon}{Tag. An icon before the label.}
+\item{icon}{an \code{htmltools::tag}, default \code{NULL}. An icon before the label.}
 
-\item{disabled}{Bool. Whether the item is disabled. Defaults to \code{FALSE}.}
+\item{disabled}{a logical scalar, default \code{FALSE}. Whether the item is
+disabled.}
 
-\item{title}{String. A group title shown above its items.}
+\item{title}{a character scalar, default \code{NULL}. A group title shown above
+its items.}
 
-\item{heading_id}{String. The ID of the group title. Defaults to a random
-ID.}
+\item{heading_id}{a character scalar, default \code{NULL}. The ID of the group
+title. When \code{NULL}, a random ID is used.}
 
-\item{checked}{Bool. Whether the item starts checked. Defaults to \code{FALSE}.}
+\item{checked}{a logical scalar, default \code{FALSE}. Whether the item starts
+checked.}
 }
 \value{
 An htmltools tag.

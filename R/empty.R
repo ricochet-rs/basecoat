@@ -7,12 +7,13 @@
 #' Create a centred empty state with an optional icon, title, description and
 #' actions.
 #'
-#' @param title String. The title.
-#' @param description String. Helper text under the title.
-#' @param icon Tag. An icon shown above the title.
-#' @param actions Tag or tag list. Buttons or other actions shown below the
-#'   text.
-#' @param ... Tag attributes, such as `class`.
+#' @param title a character scalar, default `NULL`. The title.
+#' @param description a character scalar, default `NULL`. Helper text under
+#'   the title.
+#' @param icon an `htmltools::tag`, default `NULL`. An icon shown above the title.
+#' @param actions an `htmltools::tag` or `htmltools::tagList`, default `NULL`. Buttons or other actions
+#'   shown below the text.
+#' @param ... tag attributes, such as `class`.
 #' @return An htmltools tag.
 #' @export
 #' @examples

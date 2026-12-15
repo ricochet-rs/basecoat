@@ -19,28 +19,33 @@ bc_dialog(
 bc_dialog_close(label = "Close", ..., variant = "primary")
 }
 \arguments{
-\item{id}{String. The dialog's ID, which \code{\link[=bc_dialog_trigger]{bc_dialog_trigger()}} targets.
+\item{id}{a character scalar. The dialog's ID, which \code{\link[=bc_dialog_trigger]{bc_dialog_trigger()}} targets.
 With \code{\link[=bc_shiny_deps]{bc_shiny_deps()}}, \code{input$id} is \code{TRUE} while the dialog is open.}
 
-\item{title}{String or tag. The dialog title.}
+\item{title}{a character scalar or \code{htmltools::tag}, default \code{NULL}. The dialog title.}
 
-\item{description}{String or tag. Text under the title.}
+\item{description}{a character scalar or \code{htmltools::tag}, default \code{NULL}. Text under
+the title.}
 
-\item{content}{Tag or tag list. The main content, which scrolls when tall.}
+\item{content}{an \code{htmltools::tag} or \code{htmltools::tagList}, default \code{NULL}. The main content, which
+scrolls when tall.}
 
-\item{actions}{Tag or tag list. Buttons at the bottom of the dialog.}
+\item{actions}{an \code{htmltools::tag} or \code{htmltools::tagList}, default \code{NULL}. Buttons at the bottom of
+the dialog.}
 
-\item{...}{Extra tag attributes.}
+\item{...}{extra tag attributes.}
 
-\item{open}{Bool. Whether the dialog starts open. Defaults to \code{FALSE}.}
+\item{open}{a logical scalar, default \code{FALSE}. Whether the dialog starts
+open.}
 
-\item{close_on_click}{Bool. Whether a click outside the dialog closes it.
-Defaults to \code{TRUE}.}
+\item{close_on_click}{a logical scalar, default \code{TRUE}. Whether a click
+outside the dialog closes it.}
 
-\item{label}{String or tag. The button's label.}
+\item{label}{a character scalar or \code{htmltools::tag}, default \code{"Close"}. The button's
+label.}
 
-\item{variant}{String. The button variant, as in \code{\link[=bc_button]{bc_button()}}. Defaults
-to \code{"primary"}.}
+\item{variant}{a character scalar, default \code{"primary"}. The button variant,
+as in \code{\link[=bc_button]{bc_button()}}.}
 }
 \value{
 An htmltools tag.

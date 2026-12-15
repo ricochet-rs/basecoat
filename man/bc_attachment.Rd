@@ -20,31 +20,34 @@ bc_attachment(
 bc_attachment_group(..., label = "Attachments")
 }
 \arguments{
-\item{name}{String. The file name.}
+\item{name}{a character scalar. The file name.}
 
-\item{...}{Details shown under the name, such as the file type and size.}
+\item{...}{details shown under the name, such as the file type and size.}
 
-\item{icon}{Tag or \code{NULL}. An icon for the file. Defaults to a file icon.}
+\item{icon}{an \code{htmltools::tag}, default \code{NULL}. An icon for the file. When \code{NULL}, a file
+icon is used.}
 
-\item{image}{String or \code{NULL}. URL of an image preview, shown in place of
-the icon.}
+\item{image}{a character scalar, default \code{NULL}. URL of an image preview,
+shown in place of the icon.}
 
-\item{href}{String or \code{NULL}. Where the attachment links to when it is
-clicked.}
+\item{href}{a character scalar, default \code{NULL}. Where the attachment links
+to when it is clicked.}
 
-\item{actions}{Tag or tag list. Buttons, such as remove or cancel, shown at
-the end. Use ghost icon buttons from \code{\link[=bc_button]{bc_button()}}.}
+\item{actions}{an \code{htmltools::tag} or \code{htmltools::tagList}, default \code{NULL}. Buttons, such as remove or
+cancel, shown at the end. Use ghost icon buttons from \code{\link[=bc_button]{bc_button()}}.}
 
-\item{state}{String. One of done, idle, uploading, processing, error (default).
-Uploading and processing animate the file name.}
+\item{state}{a character scalar, default \code{"done"}. One of
+done, idle, uploading, processing, error. Uploading and processing animate the
+file name.}
 
-\item{size}{String. One of \code{"default"}, \code{"sm"}, or \code{"xs"}.}
+\item{size}{a character scalar, default \code{"default"}. One of \code{"default"},
+\code{"sm"}, or \code{"xs"}.}
 
-\item{orientation}{String. \code{"horizontal"} (default), or \code{"vertical"} to
-show an image preview above the name.}
+\item{orientation}{a character scalar, default \code{"horizontal"}. Use
+\code{"vertical"} to show an image preview above the name.}
 
-\item{label}{String. The group's accessible name. Defaults to
-\code{"Attachments"}.}
+\item{label}{a character scalar, default \code{"Attachments"}. The group's
+accessible name.}
 }
 \value{
 An htmltools tag.

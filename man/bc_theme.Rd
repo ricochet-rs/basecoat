@@ -7,21 +7,15 @@
 bc_theme(path)
 }
 \arguments{
-\item{path}{String. Path to a \code{.css} file defining Basecoat's tokens.}
+\item{path}{a character scalar. Path to a \code{.css} file defining Basecoat's
+tokens.}
 }
 \value{
 An \code{\link[htmltools:htmlDependency]{htmltools::htmlDependency()}}.
 }
 \description{
-Load a CSS file of your own as an \code{\link[htmltools:htmlDependency]{htmltools::htmlDependency()}}. Prefer the
-\code{theme} argument of \code{\link[=bc_deps]{bc_deps()}}, which loads it after the style pack for
-you.
-}
-\details{
-Place it after \code{\link[=bc_deps]{bc_deps()}} on the page. The file needs only the tokens it
-changes, in \verb{:root} and \code{.dark}.
-
-A tweakcn export works as is. Load any web fonts it names yourself.
+Intended for advanced use only.
+Use the \code{theme} argument in \code{\link[=bc_deps]{bc_deps()}} instead.
 }
 \examples{
 css <- tempfile(fileext = ".css")

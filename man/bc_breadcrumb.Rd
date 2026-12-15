@@ -13,24 +13,24 @@ bc_breadcrumb_item(item, href = NULL, current = FALSE)
 bc_breadcrumb_separator(icon = "chevron-right")
 }
 \arguments{
-\item{...}{Items from \code{\link[=bc_breadcrumb_item]{bc_breadcrumb_item()}}. Separators are added between
+\item{...}{items from \code{\link[=bc_breadcrumb_item]{bc_breadcrumb_item()}}. Separators are added between
 items for you.}
 
-\item{label}{String. Accessible name for the breadcrumb. Defaults to
-\code{"Breadcrumb"}.}
+\item{label}{a character scalar, default \code{"Breadcrumb"}. Accessible name
+for the breadcrumb.}
 
-\item{separator}{String. The separator icon, \code{"chevron-right"} (default) or
-\code{"dot"}.}
+\item{separator}{a character scalar, default \code{"chevron-right"}. The
+separator icon, \code{"chevron-right"} or \code{"dot"}.}
 
-\item{item}{String. The item's label.}
+\item{item}{a character scalar. The item's label.}
 
-\item{href}{String. The link URL.}
+\item{href}{a character scalar, default \code{NULL}. The link URL.}
 
-\item{current}{Bool. Whether this is the current page, shown as text
-instead of a link. Defaults to \code{FALSE}.}
+\item{current}{a logical scalar, default \code{FALSE}. Whether this is the
+current page, shown as text instead of a link.}
 
-\item{icon}{String. The separator icon, \code{"chevron-right"} (default) or
-\code{"dot"}.}
+\item{icon}{a character scalar, default \code{"chevron-right"}. The separator
+icon, \code{"chevron-right"} or \code{"dot"}.}
 }
 \value{
 An htmltools tag.

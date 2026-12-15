@@ -17,28 +17,31 @@ bc_sheet(
 )
 }
 \arguments{
-\item{...}{Sheet content.}
+\item{...}{sheet content.}
 
-\item{id}{String. The drawer's ID. Defaults to a random ID. With
-\code{\link[=bc_shiny_deps]{bc_shiny_deps()}}, \code{input$id} is \code{TRUE} while the drawer is open when
-\code{bc_drawer()} is given an \code{id}.}
+\item{id}{a character scalar, default \code{NULL}. The drawer's ID. When \code{NULL},
+a random ID is used. With \code{\link[=bc_shiny_deps]{bc_shiny_deps()}}, \code{input$id} is \code{TRUE} while
+the drawer is open when \code{bc_drawer()} is given an \code{id}.}
 
-\item{side}{String. The edge the sheet slides from. One of \code{"right"}
-(default), \code{"left"}, \code{"top"}, or \code{"bottom"}.}
+\item{side}{a character scalar, default \code{"right"}. The edge the sheet slides
+from. One of \code{"right"}, \code{"left"}, \code{"top"}, or \code{"bottom"}.}
 
-\item{trigger}{String. Label for a button that opens the sheet, or \code{NULL}
-for no button. Defaults to \code{"Open Sheet"}.}
+\item{trigger}{a character scalar, default \code{"Open Sheet"}. Label for a
+button that opens the sheet. Use \code{NULL} for no button.}
 
-\item{title}{String. A title shown above the content.}
+\item{title}{a character scalar, default \code{NULL}. A title shown above the
+content.}
 
-\item{description}{String. Text under the title, shown only with a
-\code{title}.}
+\item{description}{a character scalar, default \code{NULL}. Text under the
+title, shown only with a \code{title}.}
 
-\item{actions}{Tag or tag list. Buttons pinned below the content.}
+\item{actions}{an \code{htmltools::tag} or \code{htmltools::tagList}, default \code{NULL}. Buttons pinned below the
+content.}
 
-\item{close}{Bool. Show a close button in the corner. Defaults to \code{TRUE}.}
+\item{close}{a logical scalar, default \code{TRUE}. Show a close button in the
+corner.}
 
-\item{class}{String. Extra CSS classes.}
+\item{class}{a character scalar, default \code{NULL}. Extra CSS classes.}
 }
 \value{
 A tag list of the button and the sheet. With \code{trigger = NULL}, an

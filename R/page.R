@@ -18,15 +18,16 @@ bc_panel_icon <- paste0(
 #'
 #' Create a page with a collapsible sidebar.
 #'
-#' @param ... Page content.
-#' @param sidebar A [bc_sidebar()].
-#' @param title String or tag. The page title.
-#' @param header Tag or `NULL`. Extra content for the top of the page, such
-#'   as [bc_theme_switcher()] or an avatar.
-#' @param toggle Bool. Whether to show a button that opens and closes the
-#'   sidebar. Defaults to `TRUE`.
-#' @param toggle_label String. Accessible name for the toggle. Defaults to
-#'   `"Toggle sidebar"`.
+#' @param ... htmltools tags included in the main area of the page, beside the
+#'   sidebar.
+#' @param sidebar a [bc_sidebar()].
+#' @param title a character scalar or `htmltools::tag`, default `NULL`. The page title.
+#' @param header an `htmltools::tag`, default `NULL`. Extra content for the top of the page,
+#'   such as [bc_theme_switcher()] or an avatar.
+#' @param toggle a logical scalar, default `TRUE`. Whether to show a button
+#'   that opens and closes the sidebar.
+#' @param toggle_label a character scalar, default `"Toggle sidebar"`.
+#'   Accessible name for the toggle.
 #' @return An [htmltools::tagList()].
 #' @seealso [bc_page_navbar()]
 #' @export
@@ -85,8 +86,9 @@ bc_page_sidebar <- function(
 }
 
 #' @rdname bc_page_sidebar
-#' @param id String. The ID of the [bc_sidebar()] to toggle.
-#' @param label String. Accessible name for the button.
+#' @param id a character scalar. The ID of the [bc_sidebar()] to toggle.
+#' @param label a character scalar, default `"Toggle sidebar"`. Accessible
+#'   name for the button.
 #' @export
 #' @examples
 #'
@@ -114,16 +116,19 @@ bc_sidebar_toggle <- function(id, label = "Toggle sidebar") {
 #'
 #' Create a page with a navbar.
 #'
-#' @param ... For `bc_page_navbar()`, page content. For `bc_nav_item()`, extra
-#'   tag attributes.
-#' @param title String or tag. The app name, shown first in the navbar.
-#' @param nav Tag or list. Links for the navbar, usually from [bc_nav_item()].
-#' @param end Tag or `NULL`. Content aligned to the end of the navbar, such as
-#'   [bc_theme_switcher()] or a [bc_dropdown_menu()].
-#' @param href String or `NULL`. A link URL. For `bc_page_navbar()`, it makes
-#'   the app name a link. For `bc_nav_item()`, `NULL` makes a button.
-#' @param aria_label String. Accessible name for the navbar. Defaults to
-#'   `"Main navigation"`.
+#' @param ... for `bc_page_navbar()`, htmltools tags included in the main area
+#'   of the page, below the navbar. For `bc_nav_item()`, extra tag attributes.
+#' @param title a character scalar or `htmltools::tag`, default `NULL`. The app name, shown
+#'   first in the navbar.
+#' @param nav an `htmltools::tag` or list, default `NULL`. Links for the navbar, usually from
+#'   [bc_nav_item()].
+#' @param end an `htmltools::tag`, default `NULL`. Content aligned to the end of the navbar,
+#'   such as [bc_theme_switcher()] or a [bc_dropdown_menu()].
+#' @param href a character scalar, default `NULL`. A link URL. For
+#'   `bc_page_navbar()`, it makes the app name a link. For `bc_nav_item()`,
+#'   `NULL` makes a button.
+#' @param aria_label a character scalar, default `"Main navigation"`.
+#'   Accessible name for the navbar.
 #' @return An [htmltools::tagList()].
 #' @seealso [bc_page_sidebar()]
 #' @export
@@ -179,10 +184,11 @@ bc_page_navbar <- function(
 }
 
 #' @rdname bc_page_navbar
-#' @param label String or tag. The item's text.
-#' @param current Bool. Whether the item is the current page. Defaults to
-#'   `FALSE`.
-#' @param disabled Bool. Whether the item is disabled. Defaults to `FALSE`.
+#' @param label a character scalar or `htmltools::tag`. The item's text.
+#' @param current a logical scalar, default `FALSE`. Whether the item is the
+#'   current page.
+#' @param disabled a logical scalar, default `FALSE`. Whether the item is
+#'   disabled.
 #' @export
 #' @examples
 #'
@@ -228,25 +234,38 @@ bc_nav_item <- function(
 
 #' HTML Page as a String
 #'
-#' Create a full HTML page as a string, for servers that send strings rather
-#' than tags, such as plumber2, ambiorix, or nanonext. The page loads the
-#' stylesheet and the scripts your components need.
+#' Render an HTML page as a string.
+#' This is intended to be used when returning raw HTML, such as when using
+#' [plumber2](https://plumber2.posit.co/),
+#' [ambiorix](https://ambiorix.dev/), or
+#' [nanonext](https://nanonext.r-lib.org/).
+#' `bc_page()` includes the basecoat stylesheets in the rendered page.
 #'
-#' @param ... Page content.
-#' @param title String. The page title.
-#' @param assets String. The URL the bundled Basecoat files are served from.
-#'   Defaults to `"/basecoat/"`.
-#' @param style String or `NULL`. A style pack, as in [bc_deps()].
-#' @param theme String or `NULL`. Path to a CSS file of your own. It loads
-#'   after the style pack, so its tokens take precedence.
-#' @param head Tag or `NULL`. Extra content for the page head, such as the
-#'   htmx script.
-#' @param lang String. The page language. Defaults to `"en"`.
+#' @param ... htmltools tags included in the body of the page.
+#' @param title a character scalar, default `NULL`. The page title.
+#' @param assets a character scalar, default `"/basecoat/"`. The URL your
+#'   server serves the bundled basecoat files from.
+#' @param style a character scalar, default `NULL`. A style pack, as in
+#'   [bc_deps()].
+#' @param theme a character scalar, default `NULL`. Path to a CSS file of your
+#'   own.
+#' @param head an `htmltools::tag`, default `NULL`. Extra content for the page head, such as
+#'   the htmx script.
+#' @param lang a character scalar, default `"en"`. The page language.
 #' @return A single string.
 #' @details
-#' Serve `system.file("basecoat", package = "basecoat")` at the `assets` URL.
+#' ## Serving the assets
 #'
-#' The `theme` file is written into the page, so you do not need to serve it.
+#' The rendered page links to the stylesheets and scripts at the `assets` URL.
+#' Your server needs to serve `system.file("basecoat", package = "basecoat")`
+#' at that URL.
+#'
+#' ## Customizing themes
+#'
+#' The `theme` file is a path on the machine that renders the page.
+#' It does not need to be relative to the `assets` URL.
+#' Themes are written directly into the rendered HTML, so you do not need to
+#' serve the theme yourself.
 #' @seealso [bc_deps()], [bc_page_sidebar()], [bc_page_navbar()]
 #' @export
 #' @examples

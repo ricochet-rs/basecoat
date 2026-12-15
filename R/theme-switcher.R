@@ -8,9 +8,9 @@
 #'
 #' Create a button that switches the page between light and dark mode.
 #'
-#' @param ... Extra tag attributes.
-#' @param id String or `NULL`. The switcher's ID. With [bc_shiny_deps()],
-#'   `input$id` is `"light"` or `"dark"`.
+#' @param ... extra tag attributes.
+#' @param id a character scalar, default `NULL`. The switcher's ID. With
+#'   [bc_shiny_deps()], `input$id` is `"light"` or `"dark"`.
 #' @return An htmltools tag.
 #' @export
 #' @examples

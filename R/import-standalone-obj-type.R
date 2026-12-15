@@ -62,10 +62,10 @@
 # nocov start
 
 #' Return English-friendly type
-#' @param x Any R object.
-#' @param value Whether to describe the value of `x`. Special values
+#' @param x any R object.
+#' @param value whether to describe the value of `x`. Special values
 #'   like `NA` or `""` are always described.
-#' @param length Whether to mention the length of vectors and lists.
+#' @param length whether to mention the length of vectors and lists.
 #' @return A string describing the type. Starts with an indefinite
 #'   article, e.g. "an integer vector".
 #' @noRd
@@ -273,7 +273,7 @@ vec_type_friendly <- function(x, length = FALSE) {
 }
 
 #' Return OO type
-#' @param x Any R object.
+#' @param x any R object.
 #' @return One of `"bare"` (for non-OO objects), `"S3"`, `"S4"`,
 #'   `"R6"`, or `"S7"`.
 #' @noRd

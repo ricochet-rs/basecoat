@@ -7,13 +7,13 @@
 bc_spinner(label = "Loading", size = NULL, ...)
 }
 \arguments{
-\item{label}{String. Accessible name for the spinner. Defaults to
-\code{"Loading"}.}
+\item{label}{a character scalar, default \code{"Loading"}. Accessible name for
+the spinner.}
 
-\item{size}{String. A Tailwind size, such as \code{"4"} for \code{size-4}. \code{NULL}
-keeps the default of 24 pixels.}
+\item{size}{a character scalar, default \code{NULL}. A Tailwind size, such as
+\code{"4"} for \code{size-4}. When \code{NULL}, the spinner is 24 pixels.}
 
-\item{...}{Extra tag attributes.}
+\item{...}{extra tag attributes.}
 }
 \value{
 An htmltools tag.

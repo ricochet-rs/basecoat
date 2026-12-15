@@ -17,28 +17,30 @@ bc_resizable(
 )
 }
 \arguments{
-\item{primary}{Tag. The first panel's content. \code{size}, \code{min}, and \code{max}
+\item{primary}{an \code{htmltools::tag}. The first panel's content. \code{size}, \code{min}, and \code{max}
 apply to this panel.}
 
-\item{secondary}{Tag. The second panel's content. Another
+\item{secondary}{an \code{htmltools::tag}. The second panel's content. Another
 \code{bc_resizable()} nests a further split.}
 
-\item{label}{String. The accessible name of the handle, usually the
+\item{label}{a character scalar. The accessible name of the handle, usually the
 primary panel's title.}
 
-\item{orientation}{String. \code{"horizontal"} (default) places the panels side
-by side and \code{"vertical"} stacks them.}
+\item{orientation}{a character scalar, default \code{"horizontal"}.
+\code{"horizontal"} places the panels side by side and \code{"vertical"} stacks
+them.}
 
-\item{size}{Number. The primary panel's starting size, as a percentage.
-Defaults to \code{50}.}
+\item{size}{a numeric scalar, default \code{50}. The primary panel's starting size, as a
+percentage.}
 
-\item{min, max}{Number. The smallest and largest size, as a percentage, the
-primary panel can be resized to. Default to \code{0} and \code{100}.}
+\item{min, max}{a numeric scalar, default \code{0} and \code{100}. The smallest and largest size,
+as a percentage, the primary panel can be resized to.}
 
-\item{id}{String. The primary panel's ID. Defaults to a random ID.}
+\item{id}{a character scalar, default \code{NULL}. The primary panel's ID. When
+\code{NULL}, a random ID is used.}
 
-\item{class}{Character vector. Extra CSS classes, such as a height for
-stacked panels.}
+\item{class}{a character vector, default \code{NULL}. Extra CSS classes, such as
+a height for stacked panels.}
 }
 \value{
 An htmltools tag.

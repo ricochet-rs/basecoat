@@ -7,15 +7,17 @@
 bc_context_menu(target, ..., id = NULL, class = NULL)
 }
 \arguments{
-\item{target}{Tag or string. The area that opens the menu.}
+\item{target}{an \code{htmltools::tag} or character scalar. The area that opens the menu.}
 
-\item{...}{Menu items from \code{\link[=bc_dropdown_item]{bc_dropdown_item()}}, \code{\link[=bc_dropdown_checkbox]{bc_dropdown_checkbox()}},
+\item{...}{menu items from \code{\link[=bc_dropdown_item]{bc_dropdown_item()}}, \code{\link[=bc_dropdown_checkbox]{bc_dropdown_checkbox()}},
 \code{\link[=bc_dropdown_radio]{bc_dropdown_radio()}}, \code{\link[=bc_dropdown_group]{bc_dropdown_group()}}, and
 \code{\link[=bc_dropdown_separator]{bc_dropdown_separator()}}. A string becomes a \code{\link[=bc_dropdown_item]{bc_dropdown_item()}}.}
 
-\item{id}{String. The ID. Defaults to a random ID.}
+\item{id}{a character scalar, default \code{NULL}. The ID. When \code{NULL}, a random
+ID is used.}
 
-\item{class}{Character vector. Extra CSS classes for the target.}
+\item{class}{a character vector, default \code{NULL}. Extra CSS classes for the
+target.}
 }
 \value{
 An htmltools tag.

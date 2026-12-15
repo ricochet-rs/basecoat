@@ -16,7 +16,11 @@ test_that("every component in the reference has an example in the components art
   lines <- readLines(pkgdown)
   group <- sub("^\\s*- title:\\s*", "", lines)
   group[!grepl("^\\s*- title:", lines)] <- NA
-  group <- Reduce(function(prev, x) if (is.na(x)) prev else x, group, accumulate = TRUE)
+  group <- Reduce(
+    function(prev, x) if (is.na(x)) prev else x,
+    group,
+    accumulate = TRUE
+  )
 
   topic <- sub("^\\s*- (bc_\\w+)\\s*$", "\\1", lines)
   is_topic <- grepl("^\\s*- bc_\\w+\\s*$", lines)
@@ -24,11 +28,13 @@ test_that("every component in the reference has an example in the components art
   expect_gt(length(topics), 50)
 
   text <- paste(readLines(article), collapse = "\n")
-  missing <- topics[!vapply(
-    topics,
-    function(x) grepl(paste0(x, "("), text, fixed = TRUE),
-    logical(1)
-  )]
+  missing <- topics[
+    !vapply(
+      topics,
+      function(x) grepl(paste0(x, "("), text, fixed = TRUE),
+      logical(1)
+    )
+  ]
 
   expect_identical(missing, character(0))
 })

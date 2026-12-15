@@ -18,26 +18,30 @@ bc_slider(
 )
 }
 \arguments{
-\item{min}{Whole number. The smallest value.}
+\item{min}{a scalar integer. The smallest value.}
 
-\item{max}{Whole number. The largest value.}
+\item{max}{a scalar integer. The largest value.}
 
-\item{value}{Whole number. The starting value.}
+\item{value}{a scalar integer. The starting value.}
 
-\item{...}{Extra tag attributes for the slider.}
+\item{...}{extra tag attributes for the slider.}
 
-\item{disabled}{Bool. Whether the slider is disabled. Defaults to \code{FALSE}.}
+\item{disabled}{a logical scalar, default \code{FALSE}. Whether the slider is
+disabled.}
 
-\item{id}{String. The input ID. Defaults to a random ID.}
+\item{id}{a character scalar, default \code{NULL}. The input ID. When \code{NULL}, a
+random ID is used.}
 
-\item{label}{String or tag. A visible label.}
+\item{label}{a character scalar or \code{htmltools::tag}, default \code{NULL}. A visible label.}
 
-\item{description}{String or tag. Helper text shown under the label.}
+\item{description}{a character scalar or \code{htmltools::tag}, default \code{NULL}. Helper text
+shown under the label.}
 
-\item{oninput}{String. JavaScript to run when the value changes.}
+\item{oninput}{a character scalar, default \code{NULL}. JavaScript to run when
+the value changes.}
 
-\item{aria_label}{String. Accessible name for the slider. Set it when there
-is no \code{label}.}
+\item{aria_label}{a character scalar, default \code{NULL}. Accessible name for
+the slider. Set it when there is no \code{label}.}
 }
 \value{
 An htmltools tag.

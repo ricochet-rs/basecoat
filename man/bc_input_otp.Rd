@@ -15,21 +15,23 @@ bc_input_otp(
 )
 }
 \arguments{
-\item{id}{String. The input's ID and form name.}
+\item{id}{a character scalar. The input's ID and form name.}
 
-\item{label}{String. The input's accessible name.}
+\item{label}{a character scalar. The input's accessible name.}
 
-\item{length}{Integer. How many characters the code has. Defaults to \code{6}.}
+\item{length}{a scalar integer, default \code{6}. How many characters the code
+has.}
 
-\item{groups}{Integer vector or \code{NULL}. How many slots each group shows,
-adding up to \code{length}. Defaults to one group.}
+\item{groups}{an integer vector, default \code{NULL}. How many slots each group
+shows, adding up to \code{length}. When \code{NULL}, all slots are in one group.}
 
-\item{value}{String. The starting value. Defaults to \code{""}.}
+\item{value}{a character scalar, default \code{""}. The starting value.}
 
-\item{numeric}{Bool. Allow only digits. Defaults to \code{TRUE}.}
+\item{numeric}{a logical scalar, default \code{TRUE}. Allow only digits.}
 
-\item{pattern}{String or \code{NULL}. A regular expression each typed or pasted
-character must match, in place of the one \code{numeric} sets.}
+\item{pattern}{a character scalar, default \code{NULL}. A regular expression
+each typed or pasted character must match, in place of the one \code{numeric}
+sets.}
 }
 \value{
 An htmltools tag.

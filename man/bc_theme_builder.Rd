@@ -12,17 +12,18 @@ bc_theme_builder(
 )
 }
 \arguments{
-\item{style}{String or \code{NULL}. The style to start from, \code{"ricochet"} or one
-of \link{bc_styles}. \code{NULL} uses \code{"ricochet"}.}
+\item{style}{a character scalar, default \code{NULL}. The style to start from,
+\code{"ricochet"} or one of \link{bc_styles}. When \code{NULL}, \code{"ricochet"} is used.}
 
-\item{back}{String or \code{NULL}. URL for the back link in the sidebar. \code{NULL}
-hides it.}
+\item{back}{a character scalar, default
+\code{"https://github.com/ricochet-rs/basecoat"}. URL for the back link in the
+sidebar. Use \code{NULL} to hide it.}
 
-\item{file}{String. Path of the HTML file to write. Defaults to a temporary
-file.}
+\item{file}{a character scalar, default a temporary file. Path of the HTML
+file to write.}
 
-\item{browse}{Bool. Whether to open the page in a browser. Defaults to
-\code{interactive()}.}
+\item{browse}{a logical scalar, default \code{interactive()}. Whether to open the
+page in a browser.}
 }
 \value{
 The path, invisibly.

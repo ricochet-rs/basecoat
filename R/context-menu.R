@@ -2,12 +2,14 @@
 #'
 #' Create a menu that opens when an area is right-clicked.
 #'
-#' @param target Tag or string. The area that opens the menu.
-#' @param ... Menu items from [bc_dropdown_item()], [bc_dropdown_checkbox()],
+#' @param target an `htmltools::tag` or character scalar. The area that opens the menu.
+#' @param ... menu items from [bc_dropdown_item()], [bc_dropdown_checkbox()],
 #'   [bc_dropdown_radio()], [bc_dropdown_group()], and
 #'   [bc_dropdown_separator()]. A string becomes a [bc_dropdown_item()].
-#' @param id String. The ID. Defaults to a random ID.
-#' @param class Character vector. Extra CSS classes for the target.
+#' @param id a character scalar, default `NULL`. The ID. When `NULL`, a random
+#'   ID is used.
+#' @param class a character vector, default `NULL`. Extra CSS classes for the
+#'   target.
 #' @return An htmltools tag.
 #' @details
 #' Keyboard users open the menu by focusing the target and pressing Shift+F10

@@ -26,15 +26,19 @@ bc_button_sizes <- c(
 #'
 #' Create a button.
 #'
-#' @param ... Tag attributes and content, such as the label.
-#' @param id String or `NULL`. The button's ID. In a Shiny app, a button with
-#'   an `id` is an action button, so `input$id` counts its clicks.
-#' @param variant String. One of `r toString(bc_button_variants)`.
-#' @param size String. One of `r toString(bc_button_sizes)`.
-#' @param type String. The button type. Defaults to `"button"`. Use
+#' @param ... tag attributes and content, such as the label.
+#' @param id a character scalar, default `NULL`. The button's ID. In a Shiny
+#'   app, a button with an `id` is an action button, so `input$id` counts its
+#'   clicks.
+#' @param variant a character scalar, default `"primary"`. One of
+#'   `r toString(bc_button_variants)`.
+#' @param size a character scalar, default `"default"`. One of
+#'   `r toString(bc_button_sizes)`.
+#' @param type a character scalar, default `"button"`. The button type. Use
 #'   `"submit"` for a button that submits a form.
-#' @param aria_label String. Accessible name for the button. Set it when the
-#'   button has no visible text, such as an icon-only button.
+#' @param aria_label a character scalar, default `NULL`. Accessible name for
+#'   the button. Set it when the button has no visible text, such as an
+#'   icon-only button.
 #' @return An htmltools tag.
 #' @details
 #' To place an icon beside the label, give the icon

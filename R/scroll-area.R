@@ -6,12 +6,15 @@
 #'
 #' Create a scrollable area with a styled scrollbar.
 #'
-#' @param ... Tag attributes and content.
-#' @param size String. `"default"` or `"sm"` for a smaller scrollbar.
-#' @param overflow String. Which way the content scrolls. One of `"auto"`
-#'   (default), `"x"`, or `"y"`.
-#' @param class String. Extra CSS classes, such as a height (`h-72`).
-#' @param aria_label String. Accessible name for the scroll area.
+#' @param ... tag attributes and content.
+#' @param size a character scalar, default `"default"`. Use `"sm"` for a
+#'   smaller scrollbar.
+#' @param overflow a character scalar, default `"auto"`. Which way the content
+#'   scrolls. One of `"auto"`, `"x"`, or `"y"`.
+#' @param class a character scalar, default `NULL`. Extra CSS classes, such as
+#'   a height (`h-72`).
+#' @param aria_label a character scalar, default `NULL`. Accessible name for
+#'   the scroll area.
 #' @return An htmltools tag.
 #' @export
 #' @examples

@@ -16,21 +16,25 @@ bc_field_group(..., aria_label = NULL)
 bc_field_separator()
 }
 \arguments{
-\item{...}{Tag attributes and content.}
+\item{...}{tag attributes and content.}
 
-\item{orientation}{String. One of default, horizontal, responsive.}
+\item{orientation}{a character scalar, default \code{"default"}. One of
+default, horizontal, responsive.}
 
-\item{disabled}{Bool. Whether to show the field as disabled. Defaults to
-\code{FALSE}.}
+\item{disabled}{a logical scalar, default \code{FALSE}. Whether to show the field
+as disabled.}
 
-\item{invalid}{Bool. Whether to show the invalid state. Defaults to
-\code{FALSE}.}
+\item{invalid}{a logical scalar, default \code{FALSE}. Whether to show the
+invalid state.}
 
-\item{legend}{String or tag. The fieldset title.}
+\item{legend}{a character scalar or \code{htmltools::tag}, default \code{NULL}. The fieldset
+title.}
 
-\item{description}{String or tag. Text under the title.}
+\item{description}{a character scalar or \code{htmltools::tag}, default \code{NULL}. Text under
+the title.}
 
-\item{aria_label}{String. Accessible name for the group.}
+\item{aria_label}{a character scalar, default \code{NULL}. Accessible name for
+the group.}
 }
 \value{
 An htmltools tag.

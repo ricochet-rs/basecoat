@@ -2,24 +2,26 @@
 #'
 #' Create a searchable command menu, inline or in a modal.
 #'
-#' @param ... For `bc_command()` and `bc_command_group()`, items from
+#' @param ... for `bc_command()` and `bc_command_group()`, items from
 #'   [bc_command_item()], [bc_command_group()] and [bc_command_separator()]. A
 #'   string becomes an item, and a list is passed to [bc_command_item()] as its
 #'   arguments. For `bc_command_item()`, extra tag attributes.
-#' @param id String. The ID. Defaults to a random ID.
-#' @param placeholder String. Placeholder text for the search input.
-#' @param empty String. Message shown when nothing matches the search.
-#'   Defaults to `"No results found."`.
-#' @param label String. Accessible name for the command menu. Defaults to
-#'   `"Command menu"`.
-#' @param dialog Bool. Show the menu in a modal opened by a button. Defaults to
-#'   `FALSE`.
-#' @param trigger String. The button's label when `dialog = TRUE`. Defaults to
-#'   `"Open Menu"`.
-#' @param manual Bool. Turn off the built-in search so your app filters the
-#'   items itself. Defaults to `FALSE`.
-#' @param icon Tag. An icon to replace the search icon, such as one from the
-#'   phosphoricons package.
+#' @param id a character scalar, default `NULL`. The ID. When `NULL`, a random
+#'   ID is used.
+#' @param placeholder a character scalar, default
+#'   `"Type a command or search..."`. Placeholder text for the search input.
+#' @param empty a character scalar, default `"No results found."`. Message
+#'   shown when nothing matches the search.
+#' @param label a character scalar, default `"Command menu"`. Accessible name
+#'   for the command menu.
+#' @param dialog a logical scalar, default `FALSE`. Show the menu in a modal
+#'   opened by a button.
+#' @param trigger a character scalar, default `NULL`. The button's label when
+#'   `dialog = TRUE`. When `NULL`, the label is `"Open Menu"`.
+#' @param manual a logical scalar, default `FALSE`. Turn off the built-in
+#'   search so your app filters the items itself.
+#' @param icon an `htmltools::tag`, default `NULL`. An icon to replace the search icon, such as
+#'   one from [phosphoricons](https://dreamrs.github.io/phosphoricons/).
 #' @return An htmltools tag. With `dialog = TRUE`, a tag list of the button and
 #'   the dialog.
 #' @export
@@ -118,19 +120,23 @@ bc_command <- function(
 }
 
 #' @rdname bc_command
-#' @param label String. The item's label, also used as its search text.
-#' @param shortcut String. A shortcut hint shown at the end of the item.
-#' @param icon Tag. An icon before the label.
-#' @param disabled Bool. Whether the item is disabled. Defaults to `FALSE`.
-#' @param href String. A link URL. When set, the item is a link.
-#' @param filter String. Search text to use instead of `label`.
-#' @param keywords String. Extra search terms.
-#' @param force Bool. Keep the item visible whatever the search. Defaults to
-#'   `FALSE`.
-#' @param keep_open Bool. Keep the menu open when the item is chosen. Defaults
-#'   to `FALSE`.
-#' @param checked Bool. Show a check mark beside the item. Defaults to
-#'   `FALSE`.
+#' @param label a character scalar. The item's label, also used as its search text.
+#' @param shortcut a character scalar, default `NULL`. A shortcut hint shown at
+#'   the end of the item.
+#' @param icon an `htmltools::tag`, default `NULL`. An icon before the label.
+#' @param disabled a logical scalar, default `FALSE`. Whether the item is
+#'   disabled.
+#' @param href a character scalar, default `NULL`. A link URL. When set, the
+#'   item is a link.
+#' @param filter a character scalar, default `NULL`. Search text to use instead
+#'   of `label`.
+#' @param keywords a character scalar, default `NULL`. Extra search terms.
+#' @param force a logical scalar, default `FALSE`. Keep the item visible
+#'   whatever the search.
+#' @param keep_open a logical scalar, default `FALSE`. Keep the menu open when
+#'   the item is chosen.
+#' @param checked a logical scalar, default `FALSE`. Show a check mark beside
+#'   the item.
 #' @export
 bc_command_item <- function(
   label,
@@ -162,7 +168,7 @@ bc_command_item <- function(
   bc_tag(item_tag(
     role = "menuitem",
     href = href,
-    `data-filter` = if (is.null(filter)) label else filter,
+    `data-filter` = filter %||% label,
     `data-keywords` = keywords,
     `data-force` = if (force) NA,
     `data-keep-command-open` = if (keep_open) NA,
@@ -181,7 +187,7 @@ bc_command_item <- function(
 }
 
 #' @rdname bc_command
-#' @param title String. A group title shown above its items.
+#' @param title a character scalar. A group title shown above its items.
 #' @export
 bc_command_group <- function(title, ...) {
   check_string(title, allow_empty = FALSE)

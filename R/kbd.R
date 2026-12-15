@@ -7,8 +7,8 @@
 #'
 #' Create a keyboard key label.
 #'
-#' @param label String. Text on the key, such as `"\u2318K"`.
-#' @param ... Extra tag attributes.
+#' @param label a character scalar. Text on the key, such as `"\u2318K"`.
+#' @param ... extra tag attributes.
 #' @return An htmltools tag.
 #' @export
 #' @examples

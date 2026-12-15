@@ -12,7 +12,10 @@ test_that("updates send the value to the input", {
   session <- mock_session()
 
   bc_update_radio_group("plan", "yearly", session = session)
-  expect_identical(session$sent(), list(id = "plan", message = list(value = "yearly")))
+  expect_identical(
+    session$sent(),
+    list(id = "plan", message = list(value = "yearly"))
+  )
 
   bc_update_slider("volume", 40, session = session)
   expect_identical(session$sent()$message, list(value = 40))
@@ -90,7 +93,11 @@ test_that("dialogs open and close from the server", {
 
 test_that("only a dialog given an id is a Shiny input", {
   expect_match(format(bc_dialog("confirm")), "data-input", fixed = TRUE)
-  expect_match(format(bc_drawer("Body", id = "filters")), "data-input", fixed = TRUE)
+  expect_match(
+    format(bc_drawer("Body", id = "filters")),
+    "data-input",
+    fixed = TRUE
+  )
   expect_no_match(format(bc_drawer("Body")), "data-input", fixed = TRUE)
   expect_match(format(bc_alert_dialog(id = "sure")), "data-input", fixed = TRUE)
   expect_no_match(format(bc_alert_dialog()), "data-input", fixed = TRUE)

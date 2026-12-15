@@ -15,17 +15,18 @@ bc_input_group_aligns <- c(
 #'
 #' Create an input with addons such as icons, buttons, or text.
 #'
-#' @param ... For `bc_input_group()`, the input and its addons from
+#' @param ... for `bc_input_group()`, the input and its addons from
 #'   `bc_input_group_addon()`. For `bc_input_group_addon()`, the addon's
 #'   content.
-#' @param align String. Where the addon sits. One of
-#'   `r toString(bc_input_group_aligns)`.
-#' @param orientation String. `"default"` for addons beside the input, or
-#'   `"vertical"` for rows above and below it.
-#' @param aria_label String. Accessible name for the group.
-#' @param aria_hidden Bool. Hide the addon from screen readers. Defaults to
-#'   `FALSE`.
-#' @param class String. Extra CSS classes.
+#' @param align a character scalar, default `"start"`. Where the addon is
+#'   placed. One of `r toString(bc_input_group_aligns)`.
+#' @param orientation a character scalar, default `"default"`. Use `"default"`
+#'   for addons beside the input, or `"vertical"` for rows above and below it.
+#' @param aria_label a character scalar, default `NULL`. Accessible name for
+#'   the group.
+#' @param aria_hidden a logical scalar, default `FALSE`. Hide the addon from
+#'   screen readers.
+#' @param class a character scalar, default `NULL`. Extra CSS classes.
 #' @return An htmltools tag.
 #' @details
 #' Rows above and below the input, made with `tags$header()` and

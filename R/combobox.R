@@ -6,23 +6,26 @@
 #'
 #' Create a select you type into to filter its options.
 #'
-#' @param id String. The input ID. `NULL` uses a random ID.
-#' @param ... Options from [bc_combobox_option()] and [bc_combobox_group()],
+#' @param id a character scalar. The input ID. `NULL` uses a random ID.
+#' @param ... options from [bc_combobox_option()] and [bc_combobox_group()],
 #'   or a character vector of values.
-#' @param placeholder String. Text shown while empty.
-#' @param name String. The form field name. Defaults to `id`.
-#' @param selected Character vector. The starting value, or values when
-#'   `multiple = TRUE`.
-#' @param empty String. Text shown when no options match. Defaults to
-#'   `"No items found."`.
-#' @param multiple Bool. Whether the user can select several options. Defaults
-#'   to `FALSE`.
-#' @param auto_highlight Bool. Highlight the first matching option as the list
-#'   opens or filters. Defaults to `FALSE`.
-#' @param disabled Bool. Whether the input is disabled. Defaults to `FALSE`.
-#' @param class Character vector. Extra CSS classes.
-#' @param aria_label String. Accessible name for the combobox. Set it when
-#'   there is no visible label, since the placeholder doesn't count.
+#' @param placeholder a character scalar, default `""`. Text shown while
+#'   empty.
+#' @param name a character scalar, default `id`. The form field name.
+#' @param selected a character vector, default `""`. The starting value, or
+#'   values when `multiple = TRUE`.
+#' @param empty a character scalar, default `"No items found."`. Text shown
+#'   when no options match.
+#' @param multiple a logical scalar, default `FALSE`. Whether the user can
+#'   select several options.
+#' @param auto_highlight a logical scalar, default `FALSE`. Highlight the first
+#'   matching option as the list opens or filters.
+#' @param disabled a logical scalar, default `FALSE`. Whether the input is
+#'   disabled.
+#' @param class a character vector, default `NULL`. Extra CSS classes.
+#' @param aria_label a character scalar, default `NULL`. Accessible name for
+#'   the combobox. Set it when there is no visible label, since the
+#'   placeholder does not count.
 #' @return An htmltools tag.
 #' @details
 #' Submits a string, or a JSON array when `multiple = TRUE`.
@@ -133,12 +136,13 @@ bc_combobox <- function(
 #'
 #' Create one choice in a combobox.
 #'
-#' @param value String. The submitted value.
-#' @param ... Content of the option, such as an icon beside a name. Defaults
-#'   to `label`, then `value`.
-#' @param label String. Text shown in the input once the option is selected.
-#'   Defaults to `value`.
-#' @param filter String. Extra text searched beyond the label.
+#' @param value a character scalar. The submitted value.
+#' @param ... content of the option, such as an icon beside a name. When
+#'   empty, `label` is shown, then `value`.
+#' @param label a character scalar, default `NULL`. Text shown in the input
+#'   once the option is selected. When `NULL`, `value` is used.
+#' @param filter a character scalar, default `NULL`. Extra text searched beyond
+#'   the label.
 #' @return An htmltools tag.
 #' @details
 #' Set `label` when the input text should differ from the option's content.
@@ -180,8 +184,8 @@ bc_combobox_option <- function(value, ..., label = NULL, filter = NULL) {
 #'
 #' Create a titled group of combobox options.
 #'
-#' @param title String. The group title.
-#' @param ... Options from [bc_combobox_option()].
+#' @param title a character scalar. The group title.
+#' @param ... options from [bc_combobox_option()].
 #' @return An htmltools tag.
 #' @export
 #' @examples

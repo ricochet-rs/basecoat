@@ -17,6 +17,14 @@ check:
 test:
   Rscript -e 'devtools::test()'
 
+# Format every R file with air.
+fmt:
+  air format .
+
+lint: 
+  arity lint --exclude "import-standalone-*.R" .
+  jarl check R/*.R tests/testthat/*.R
+
 # Lint prose in DESCRIPTION and .md, .qmd, .Rmd and .R files with Vale.
 syntax:
   prek run --all-files
@@ -47,6 +55,6 @@ vendor:
   du -sh inst/basecoat
 
 # Build the website into _site/ and open it (needs the rd2qmd CLI on PATH).
-site: document readme
+site: document install readme
   R -q -e 'source("dev/site/build.R")'
   open _site/index.html

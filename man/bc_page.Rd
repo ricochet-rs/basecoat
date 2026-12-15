@@ -15,35 +15,50 @@ bc_page(
 )
 }
 \arguments{
-\item{...}{Page content.}
+\item{...}{htmltools tags included in the body of the page.}
 
-\item{title}{String. The page title.}
+\item{title}{a character scalar, default \code{NULL}. The page title.}
 
-\item{assets}{String. The URL the bundled Basecoat files are served from.
-Defaults to \code{"/basecoat/"}.}
+\item{assets}{a character scalar, default \code{"/basecoat/"}. The URL your
+server serves the bundled basecoat files from.}
 
-\item{style}{String or \code{NULL}. A style pack, as in \code{\link[=bc_deps]{bc_deps()}}.}
+\item{style}{a character scalar, default \code{NULL}. A style pack, as in
+\code{\link[=bc_deps]{bc_deps()}}.}
 
-\item{theme}{String or \code{NULL}. Path to a CSS file of your own. It loads
-after the style pack, so its tokens take precedence.}
+\item{theme}{a character scalar, default \code{NULL}. Path to a CSS file of your
+own.}
 
-\item{head}{Tag or \code{NULL}. Extra content for the page head, such as the
-htmx script.}
+\item{head}{an \code{htmltools::tag}, default \code{NULL}. Extra content for the page head, such as
+the htmx script.}
 
-\item{lang}{String. The page language. Defaults to \code{"en"}.}
+\item{lang}{a character scalar, default \code{"en"}. The page language.}
 }
 \value{
 A single string.
 }
 \description{
-Create a full HTML page as a string, for servers that send strings rather
-than tags, such as plumber2, ambiorix, or nanonext. The page loads the
-stylesheet and the scripts your components need.
+Render an HTML page as a string.
+This is intended to be used when returning raw HTML, such as when using
+\href{https://plumber2.posit.co/}{plumber2},
+\href{https://ambiorix.dev/}{ambiorix}, or
+\href{https://nanonext.r-lib.org/}{nanonext}.
+\code{bc_page()} includes the basecoat stylesheets in the rendered page.
 }
 \details{
-Serve \code{system.file("basecoat", package = "basecoat")} at the \code{assets} URL.
+\subsection{Serving the assets}{
 
-The \code{theme} file is written into the page, so you do not need to serve it.
+The rendered page links to the stylesheets and scripts at the \code{assets} URL.
+Your server needs to serve \code{system.file("basecoat", package = "basecoat")}
+at that URL.
+}
+
+\subsection{Customizing themes}{
+
+The \code{theme} file is a path on the machine that renders the page.
+It does not need to be relative to the \code{assets} URL.
+Themes are written directly into the rendered HTML, so you do not need to
+serve the theme yourself.
+}
 }
 \examples{
 cat(substr(bc_page(bc_button("Save"), title = "Demo"), 1, 80))

@@ -6,14 +6,16 @@
 #'
 #' Create a short message with an optional icon, title, body, and action.
 #'
-#' @param ... Tag attributes and extra content, placed after the other parts.
-#' @param title String or tag. The title.
-#' @param description String or tag. The body text.
-#' @param icon Tag or `NULL`. An icon before the title, such as one from the
-#'   phosphoricons package.
-#' @param action Tag or `NULL`. A button or link, aligned to the end of the
-#'   alert.
-#' @param variant String. `"default"` or `"destructive"` for an error alert.
+#' @param ... tag attributes and extra content, placed after the other parts.
+#' @param title a character scalar or `htmltools::tag`, default `NULL`. The title.
+#' @param description a character scalar or `htmltools::tag`, default `NULL`. The body
+#'   text.
+#' @param icon an `htmltools::tag`, default `NULL`. An icon before the title, such as one from
+#'   [phosphoricons](https://dreamrs.github.io/phosphoricons/).
+#' @param action an `htmltools::tag`, default `NULL`. A button or link, aligned to the end of
+#'   the alert.
+#' @param variant a character scalar, default `"default"`. Use
+#'   `"destructive"` for an error alert.
 #' @return An htmltools tag.
 #' @export
 #' @examples

@@ -17,24 +17,28 @@ bc_switch(
 )
 }
 \arguments{
-\item{id}{String. The input ID.}
+\item{id}{a character scalar. The input ID.}
 
-\item{label}{String or tag. The label.}
+\item{label}{a character scalar or \code{htmltools::tag}. The label.}
 
-\item{...}{Extra tag attributes for the switch.}
+\item{...}{extra tag attributes for the switch.}
 
-\item{size}{String. \code{"default"} or \code{"sm"}.}
+\item{size}{a character scalar, default \code{"default"}. Either \code{"default"} or
+\code{"sm"}.}
 
-\item{checked}{Bool. Whether the box starts checked. Defaults to \code{FALSE}.}
+\item{checked}{a logical scalar, default \code{FALSE}. Whether the box starts
+checked.}
 
-\item{disabled}{Bool. Whether the box is disabled. Defaults to \code{FALSE}.}
+\item{disabled}{a logical scalar, default \code{FALSE}. Whether the box is
+disabled.}
 
-\item{invalid}{Bool. Whether to show the invalid state. Defaults to
-\code{FALSE}.}
+\item{invalid}{a logical scalar, default \code{FALSE}. Whether to show the
+invalid state.}
 
-\item{description}{String or tag. Helper text shown under the label.}
+\item{description}{a character scalar or \code{htmltools::tag}, default \code{NULL}. Helper text
+shown under the label.}
 
-\item{name}{String. The input name. Defaults to \code{id}.}
+\item{name}{a character scalar, default \code{id}. The input name.}
 }
 \value{
 An htmltools tag.

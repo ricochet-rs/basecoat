@@ -7,15 +7,15 @@
 bc_progress(value, min = 0, max = 100, label = NULL, ...)
 }
 \arguments{
-\item{value}{Number. How far along the task is, between \code{min} and \code{max}.}
+\item{value}{a numeric scalar. How far along the task is, between \code{min} and \code{max}.}
 
-\item{min, max}{Number. The ends of the range. Default to \code{0} and \code{100}.}
+\item{min, max}{a numeric scalar, default \code{0} and \code{100}. The ends of the range.}
 
-\item{label}{String. Accessible name for the bar, such as
-\code{"Upload progress"}. To use visible text instead, pass \code{NULL} and set
-\code{`aria-labelledby`} in \code{...} to that text's ID.}
+\item{label}{a character scalar, default \code{NULL}. Accessible name for the
+bar, such as \code{"Upload progress"}. To use visible text instead, leave it
+\code{NULL} and set \code{`aria-labelledby`} in \code{...} to that text's ID.}
 
-\item{...}{Tag attributes and content. Set the size with classes, such as
+\item{...}{tag attributes and content. Set the size with classes, such as
 \verb{h-4 w-full}.}
 }
 \value{

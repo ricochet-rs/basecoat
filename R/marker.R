@@ -2,14 +2,15 @@
 #'
 #' Show a short inline note, a status line, or a labelled separator.
 #'
-#' @param label String or tag. The marker's text.
-#' @param icon Tag or `NULL`. An icon shown before the text.
-#' @param variant String. `"default"`, `"separator"` for a label between two
-#'   lines, or `"border"` for a row with a line above it.
-#' @param status Bool. Announce changes to the text to screen readers.
-#'   Defaults to `FALSE`.
-#' @param shimmer Bool. Animate a highlight across the text to show that work
-#'   is in progress. Defaults to `FALSE`.
+#' @param label a character scalar or `htmltools::tag`. The marker's text.
+#' @param icon an `htmltools::tag`, default `NULL`. An icon shown before the text.
+#' @param variant a character scalar, default `"default"`. Use `"separator"`
+#'   for a label between two lines, or `"border"` for a row with a line above
+#'   it.
+#' @param status a logical scalar, default `FALSE`. Announce changes to the
+#'   text to screen readers.
+#' @param shimmer a logical scalar, default `FALSE`. Animate a highlight across
+#'   the text to show that work is in progress.
 #' @return An htmltools tag.
 #' @export
 #' @examples

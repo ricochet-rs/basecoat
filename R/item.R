@@ -9,16 +9,20 @@ bc_item_sizes <- c("default", "sm", "xs")
 #'
 #' Create a row of content with an optional icon, text, and actions.
 #'
-#' @param ... Tag attributes and extra content, placed after the other parts.
-#' @param title String or tag. The title.
-#' @param description String or tag. Text under the title.
-#' @param media Tag or `NULL`. An icon or image shown before the text.
-#' @param actions Tag or `NULL`. A control or indicator shown at the end.
-#' @param href String. A link URL. When set, the item is a link.
-#' @param variant String. One of `r toString(bc_item_variants)`.
-#' @param size String. One of `r toString(bc_item_sizes)`.
-#' @param role String. The item's role. Use `"listitem"` inside
-#'   [bc_item_group()].
+#' @param ... tag attributes and extra content, placed after the other parts.
+#' @param title a character scalar or `htmltools::tag`, default `NULL`. The title.
+#' @param description a character scalar or `htmltools::tag`, default `NULL`. Text under
+#'   the title.
+#' @param media an `htmltools::tag`, default `NULL`. An icon or image shown before the text.
+#' @param actions an `htmltools::tag`, default `NULL`. A control or indicator shown at the end.
+#' @param href a character scalar, default `NULL`. A link URL. When set, the
+#'   item is a link.
+#' @param variant a character scalar, default `"default"`. One of
+#'   `r toString(bc_item_variants)`.
+#' @param size a character scalar, default `"default"`. One of
+#'   `r toString(bc_item_sizes)`.
+#' @param role a character scalar, default `NULL`. The item's role. Use
+#'   `"listitem"` inside [bc_item_group()].
 #' @return An htmltools tag.
 #' @details
 #' Use [bc_field()] for form controls. `bc_item()` is for content and
@@ -79,8 +83,10 @@ bc_item <- function(
 }
 
 #' @rdname bc_item
-#' @param class String. Extra CSS classes for the group.
-#' @param aria_label String. Accessible name for the group.
+#' @param class a character scalar, default `NULL`. Extra CSS classes for the
+#'   group.
+#' @param aria_label a character scalar, default `NULL`. Accessible name for
+#'   the group.
 #' @export
 bc_item_group <- function(..., class = NULL, aria_label = NULL) {
   check_string(class, allow_null = TRUE, allow_empty = TRUE)

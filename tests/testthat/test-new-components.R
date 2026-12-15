@@ -7,9 +7,17 @@ test_that("one-time code slots match the length", {
 })
 
 test_that("numbered code lines stay one per span", {
-  block <- bc_code_block(c("a", "", "b"), line_numbers = TRUE)
-  lines <- htmltools::tagQuery(block)$find("code > span")$selectedTags()
-  expect_length(lines, 3)
+  html <- as.character(bc_code_block(c("a", "", "b"), line_numbers = TRUE))
+  expect_match(
+    html,
+    "<code><span>a</span>\n<span></span>\n<span>b</span></code>",
+    fixed = TRUE
+  )
+})
+
+test_that("no whitespace is added inside the code", {
+  html <- as.character(bc_code_block("<b>x</b>", copy = FALSE))
+  expect_match(html, "><code>&lt;b&gt;x&lt;/b&gt;</code></pre>", fixed = TRUE)
 })
 
 test_that("a trace step is a link or has output, not both", {
@@ -52,7 +60,11 @@ test_that("a range calendar joins its dates the way Flatpickr does", {
 })
 
 test_that("a range date picker has a start and an end field", {
-  picker <- bc_date_picker("trip", value = c("2026-01-20", "2026-02-09"), range = TRUE)
+  picker <- bc_date_picker(
+    "trip",
+    value = c("2026-01-20", "2026-02-09"),
+    range = TRUE
+  )
   fields <- htmltools::tagQuery(picker)$find("input")$selectedTags()
   dates <- Filter(function(x) identical(x$attribs$type, "date"), fields)
   expect_identical(
@@ -78,5 +90,5 @@ test_that("the date picker loads Flatpickr before its own script", {
 test_that("the CDN serves Flatpickr from its own package", {
   deps <- bc_deps(source = "cdn", js = "date-picker")
   expect_identical(deps[[1]]$name, "flatpickr")
-  expect_false(any(grepl("flatpickr", unlist(deps[[2]]$script))))
+  expect_false(any(grepl("flatpickr", unlist(deps[[2]]$script), fixed = TRUE)))
 })

@@ -17,26 +17,26 @@ bc_message(
 bc_message_list(..., label = "Conversation", grouped = FALSE)
 }
 \arguments{
-\item{...}{Message content, usually one or more \code{\link[=bc_bubble]{bc_bubble()}}s.}
+\item{...}{message content, usually one or more \code{\link[=bc_bubble]{bc_bubble()}}s.}
 
-\item{sender}{String or \code{NULL}. Who sent the message.}
+\item{sender}{a character scalar, default \code{NULL}. Who sent the message.}
 
-\item{show_sender}{Bool. Show the sender above the message. When \code{FALSE},
-the sender is only read out by screen readers. Defaults to \code{TRUE}.}
+\item{show_sender}{a logical scalar, default \code{TRUE}. Show the sender above
+the message. When \code{FALSE}, the sender is only read out by screen readers.}
 
-\item{avatar}{Tag or \code{NULL}. A \code{\link[=bc_avatar]{bc_avatar()}} for the sender.}
+\item{avatar}{an \code{htmltools::tag}, default \code{NULL}. A \code{\link[=bc_avatar]{bc_avatar()}} for the sender.}
 
-\item{footer}{String, tag, or \code{NULL}. Details under the message, such as a
-timestamp or actions.}
+\item{footer}{a character scalar or \code{htmltools::tag}, default \code{NULL}. Details under the
+message, such as a timestamp or actions.}
 
-\item{align}{String. \code{"start"} (default) for an incoming message or
-\code{"end"} for an outgoing one.}
+\item{align}{a character scalar, default \code{"start"}. Use \code{"start"} for an
+incoming message or \code{"end"} for an outgoing one.}
 
-\item{label}{String. The conversation's accessible name. Defaults to
-\code{"Conversation"}.}
+\item{label}{a character scalar, default \code{"Conversation"}. The
+conversation's accessible name.}
 
-\item{grouped}{Bool. Stack consecutive messages from the same sender more
-closely. Defaults to \code{FALSE}.}
+\item{grouped}{a logical scalar, default \code{FALSE}. Stack consecutive messages
+from the same sender more closely.}
 }
 \value{
 An htmltools tag.

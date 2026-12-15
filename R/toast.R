@@ -2,20 +2,23 @@
 #'
 #' Create a short notification shown in a [bc_toaster()].
 #'
-#' @param title String. The toast's title.
-#' @param ... For `bc_toast()`, content shown under the title, before the
+#' @param title a character scalar. The toast's title.
+#' @param ... for `bc_toast()`, content shown under the title, before the
 #'   description. For `bc_toaster()`, toasts from `bc_toast()`. For
 #'   `bc_toast_trigger()`, extra tag attributes.
-#' @param description String. Text under the title.
-#' @param category String. One of `"info"` (default), `"success"`,
-#'   `"warning"` or `"error"`. Sets the color and the default icon.
-#' @param duration Whole number. Milliseconds before the toast closes, or `-1`
-#'   to keep it open. Defaults to `3000`, or `5000` for `"error"` toasts.
-#' @param action List. The main button, with `label` and either `href` or
-#'   `onclick`.
-#' @param cancel List. A second button, with `label` and an optional
-#'   `onclick`.
-#' @param icon Tag. An icon before the text, replacing the category default.
+#' @param description a character scalar, default `NULL`. Text under the
+#'   title.
+#' @param category a character scalar, default `"info"`. One of `"info"`,
+#'   `"success"`, `"warning"`, or `"error"`. Sets the color and the icon.
+#' @param duration a scalar integer, default `NULL`. Milliseconds before the toast
+#'   closes, or `-1` to keep it open. When `NULL`, the toast closes after
+#'   `3000`, or `5000` for `"error"` toasts.
+#' @param action a named list, default `NULL`. The main button, with `label` and
+#'   either `href` or `onclick`.
+#' @param cancel a named list, default `NULL`. A second button, with `label` and an
+#'   optional `onclick`.
+#' @param icon an `htmltools::tag`, default `NULL`. An icon before the text, replacing the
+#'   category's icon.
 #' @return An htmltools tag.
 #' @details
 #' Append to a [bc_toaster()].
@@ -67,7 +70,7 @@ bc_toast <- function(
     `data-duration` = duration,
     div(
       class = "toast-content",
-      if (is.null(icon)) toast_icon(category) else icon,
+      icon %||% toast_icon(category),
       tags$section(
         tags$h2(title),
         ...,
@@ -79,9 +82,9 @@ bc_toast <- function(
 }
 
 #' @rdname bc_toast
-#' @param id String. The toaster's ID. Defaults to `"toaster"`.
-#' @param align String. Where toasts stack. One of `"start"`, `"center"` or
-#'   `"end"` (default).
+#' @param id a character scalar, default `"toaster"`. The toaster's ID.
+#' @param align a character scalar, default `"end"`. Where toasts stack. One of
+#'   `"start"`, `"center"`, or `"end"`.
 #' @return An htmltools tag.
 #' @details
 #' Use one toaster per page, at the end of the page content.
@@ -102,14 +105,14 @@ bc_toaster <- function(..., id = "toaster", align = "end") {
 }
 
 #' @rdname bc_toast
-#' @param label String. The button's label.
-#' @param get String. A URL that returns a [bc_toast()].
-#' @param toaster String. CSS selector of the [bc_toaster()] to add the toast
-#'   to. Defaults to `"#toaster"`.
-#' @param variant String. The button variant, as in [bc_button()]. Defaults to
-#'   `"outline"`.
-#' @param size String. The button size, as in [bc_button()]. Defaults to
-#'   `"default"`.
+#' @param label a character scalar. The button's label.
+#' @param get a character scalar. A URL that returns a [bc_toast()].
+#' @param toaster a character scalar, default `"#toaster"`. CSS selector of the
+#'   [bc_toaster()] to add the toast to.
+#' @param variant a character scalar, default `"outline"`. The button variant,
+#'   as in [bc_button()].
+#' @param size a character scalar, default `"default"`. The button size, as in
+#'   [bc_button()].
 #' @return An htmltools tag.
 #' @details
 #' A click fetches `get` with htmx and adds the toast to `toaster`. The page
@@ -191,10 +194,11 @@ toast_icon <- function(category) {
 #' Show a toast from the server of a Shiny app.
 #' The page needs a [bc_toaster()] for the toast to appear in.
 #'
-#' @param toast A [bc_toast()].
-#' @param toaster String. The ID of the [bc_toaster()]. Defaults to
-#'   `"toaster"`.
-#' @param session The Shiny session. Defaults to the current session.
+#' @param toast a [bc_toast()].
+#' @param toaster a character scalar, default `"toaster"`. The ID of the
+#'   [bc_toaster()].
+#' @param session the Shiny session, default
+#'   `shiny::getDefaultReactiveDomain()`, which is the current session.
 #' @return `NULL`, invisibly.
 #' @export
 #' @examples

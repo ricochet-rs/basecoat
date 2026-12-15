@@ -17,31 +17,32 @@ bc_calendar(
 )
 }
 \arguments{
-\item{id}{String or \code{NULL}. The calendar's ID and form name. With
-\code{\link[=bc_shiny_deps]{bc_shiny_deps()}}, \code{input$id} is the selected date, or two dates for a
-range.}
+\item{id}{a character scalar, default \code{NULL}. The calendar's ID and form
+name. With \code{\link[=bc_shiny_deps]{bc_shiny_deps()}}, \code{input$id} is the selected date, or two
+dates for a range.}
 
-\item{value}{Date or string, or \code{NULL}. The selected date as a \code{Date} or a
-\code{"YYYY-MM-DD"} string. Give two for \code{mode = "range"}, or any number for
-\code{mode = "multiple"}.}
+\item{value}{a \code{Date} or character vector, default \code{NULL}. The selected date
+as a \code{Date} or a \code{"YYYY-MM-DD"} string. Give two for \code{mode = "range"}, or
+any number for \code{mode = "multiple"}.}
 
-\item{mode}{String. \code{"single"} (default), \code{"range"}, or \code{"multiple"}.}
+\item{mode}{a character scalar, default \code{"single"}. One of \code{"single"},
+\code{"range"}, or \code{"multiple"}.}
 
-\item{min, max}{Date or string, or \code{NULL}. The earliest and latest dates that
-can be chosen.}
+\item{min, max}{a \code{Date} or character scalar, default \code{NULL}. The earliest and
+latest dates that can be chosen.}
 
-\item{months}{Integer. How many months to show side by side. Defaults to
-\code{1}.}
+\item{months}{a scalar integer, default \code{1}. How many months to show side
+by side.}
 
-\item{dropdowns}{Bool. Choose the month from a dropdown and type the year,
-which makes it quicker to jump far away, as for a date of birth.
-Defaults to \code{FALSE}.}
+\item{dropdowns}{a logical scalar, default \code{FALSE}. Choose the month from a
+dropdown and type the year, which makes it quicker to jump far away, as
+for a date of birth.}
 
-\item{week_numbers}{Bool. Show the week number beside each week. Defaults
-to \code{FALSE}.}
+\item{week_numbers}{a logical scalar, default \code{FALSE}. Show the week number
+beside each week.}
 
-\item{class}{Character vector. Extra CSS classes. Defaults to a rounded
-border.}
+\item{class}{a character vector, default \code{"rounded-lg border"}. Extra CSS
+classes.}
 }
 \value{
 An htmltools tag.

@@ -7,9 +7,9 @@
 bc_combobox_group(title, ...)
 }
 \arguments{
-\item{title}{String. The group title.}
+\item{title}{a character scalar. The group title.}
 
-\item{...}{Options from \code{\link[=bc_combobox_option]{bc_combobox_option()}}.}
+\item{...}{options from \code{\link[=bc_combobox_option]{bc_combobox_option()}}.}
 }
 \value{
 An htmltools tag.

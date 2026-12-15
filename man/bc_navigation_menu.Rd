@@ -20,28 +20,30 @@ bc_navigation_menu_item(
 bc_navigation_menu_link(title, href, description = NULL)
 }
 \arguments{
-\item{...}{For \code{bc_navigation_menu()}, items from
+\item{...}{for \code{bc_navigation_menu()}, items from
 \code{bc_navigation_menu_item()}. For \code{bc_navigation_menu_item()}, links from
 \code{bc_navigation_menu_link()} shown in the item's panel.}
 
-\item{label}{String. The menu's accessible name. Defaults to
-\code{"Main navigation"}.}
+\item{label}{a character scalar, default \code{"Main navigation"}. The menu's
+accessible name.}
 
-\item{class}{Character vector. Extra CSS classes. For
+\item{class}{a character vector, default \code{NULL}. Extra CSS classes. For
 \code{bc_navigation_menu_item()}, classes for the list of links in the panel,
 such as a width or a grid.}
 
-\item{title}{String. The item's label.}
+\item{title}{a character scalar. The item's label.}
 
-\item{href}{String or \code{NULL}. Where the item links to. Give \code{href} for a
-plain link and \code{...} for a panel.}
+\item{href}{a character scalar, default \code{NULL}. Where the item links to.
+Give \code{href} for a plain link and \code{...} for a panel.}
 
-\item{align}{String. Alignment of the panel under the item. One of
-\code{"start"} (default), \code{"center"}, or \code{"end"}.}
+\item{align}{a character scalar, default \code{"start"}. Alignment of the panel
+under the item. One of \code{"start"}, \code{"center"}, or \code{"end"}.}
 
-\item{id}{String. The panel's ID. Defaults to a random ID.}
+\item{id}{a character scalar, default \code{NULL}. The panel's ID. When \code{NULL}, a
+random ID is used.}
 
-\item{description}{String or \code{NULL}. Text under the link's title.}
+\item{description}{a character scalar, default \code{NULL}. Text under the
+link's title.}
 }
 \value{
 An htmltools tag.

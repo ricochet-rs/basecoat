@@ -2,11 +2,13 @@
 #'
 #' Create a row of slides that scrolls one slide at a time.
 #'
-#' @param ... Slides. Each one becomes its own slide.
-#' @param label String. The carousel's accessible name.
-#' @param orientation String. `"horizontal"` (default) or `"vertical"`.
-#' @param buttons Bool. Show previous and next buttons. Defaults to `TRUE`.
-#' @param class Character vector. Extra CSS classes.
+#' @param ... slides. Each one becomes its own slide.
+#' @param label a character scalar. The carousel's accessible name.
+#' @param orientation a character scalar, default `"horizontal"`. Either
+#'   `"horizontal"` or `"vertical"`.
+#' @param buttons a logical scalar, default `TRUE`. Show previous and next
+#'   buttons.
+#' @param class a character vector, default `NULL`. Extra CSS classes.
 #' @return An htmltools tag.
 #' @details
 #' Scrolling, swiping, and snapping to each slide work without JavaScript.

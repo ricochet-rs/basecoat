@@ -35,7 +35,9 @@ native_inputs <- bc_card(
 basecoat_inputs <- bc_card(
   bc_card_header(
     "basecoat bindings",
-    tags$p("Read with bc_shiny_deps() and updated with the bc_update functions.")
+    tags$p(
+      "Read with bc_shiny_deps() and updated with the bc_update functions."
+    )
   ),
   bc_card_body(
     class = "flex flex-col gap-4",
@@ -194,7 +196,10 @@ server <- function(input, output, session) {
     bc_update_combobox("framework", "Remix")
     bc_update_accordion("faq", "refunds")
     updateTextInput(inputId = "palette-input", value = "set")
-    bc_update_theme_switcher("theme", if (input$theme == "dark") "light" else "dark")
+    bc_update_theme_switcher(
+      "theme",
+      if (input$theme == "dark") "light" else "dark"
+    )
     updateActionButton(inputId = "swap", label = "Swap the choices again")
     bc_show_toast(bc_toast("Every input updated", category = "success"))
   })
@@ -248,10 +253,16 @@ server <- function(input, output, session) {
     )
     paste(
       names(values),
-      vapply(values, function(x) {
-        if (inherits(x, "Date")) x <- format(x)
-        paste(deparse(x), collapse = "")
-      }, character(1)),
+      vapply(
+        values,
+        function(x) {
+          if (inherits(x, "Date")) {
+            x <- format(x)
+          }
+          paste(deparse(x), collapse = "")
+        },
+        character(1)
+      ),
       sep = ": ",
       collapse = "\n"
     )

@@ -2,18 +2,21 @@
 #'
 #' Display code or terminal output with an optional title and a copy button.
 #'
-#' @param code Character vector. The code, one element per line or a single
+#' @param code a character vector. The code, one element per line or a single
 #'   string with line breaks.
-#' @param title String or tag. A filename or title shown above the code.
-#' @param copy Bool. Show a button that copies the code. Defaults to `TRUE`.
-#' @param line_numbers Bool. Number each line. Defaults to `FALSE`.
-#' @param wrap Bool. Wrap long lines instead of scrolling. Defaults to
-#'   `FALSE`.
-#' @param label String. The accessible name of the code. Defaults to `title`
-#'   when it is a string, otherwise `"Code"`.
-#' @param size String. `"default"`, or `"sm"` for a more compact block, such as
-#'   output inside a [bc_trace_step()].
-#' @param class Character vector. Extra CSS classes.
+#' @param title a character scalar or `htmltools::tag`, default `NULL`. A filename or title
+#'   shown above the code.
+#' @param copy a logical scalar, default `TRUE`. Show a button that copies the
+#'   code.
+#' @param line_numbers a logical scalar, default `FALSE`. Number each line.
+#' @param wrap a logical scalar, default `FALSE`. Wrap long lines instead of
+#'   scrolling.
+#' @param label a character scalar, default `NULL`. The accessible name of the
+#'   code. When `NULL`, `title` is used when it is a string, otherwise
+#'   `"Code"`.
+#' @param size a character scalar, default `"default"`. Use `"sm"` for a more
+#'   compact block, such as output inside a [bc_trace_step()].
+#' @param class a character vector, default `NULL`. Extra CSS classes.
 #' @return An htmltools tag.
 #' @details
 #' Without a `title`, the copy button appears when the block is hovered or
@@ -53,20 +56,14 @@ bc_code_block <- function(
 
   lines <- unlist(strsplit(paste(code, collapse = "\n"), "\n", fixed = TRUE))
 
-  # Numbered lines are spans with a real newline between each, which keeps the
-  # numbers out of copied text.
-  body <- if (line_numbers) {
-    spans <- lapply(lines, span)
-    spans <- unlist(
-      lapply(seq_along(spans), function(i) {
-        if (i == 1) list(spans[[i]]) else list("\n", spans[[i]])
-      }),
-      recursive = FALSE
-    )
-    tags$code(spans)
-  } else {
-    tags$code(paste(lines, collapse = "\n"))
+  # Whitespace inside a <pre> is shown, so the code is written as one string
+  # rather than as tags htmltools would indent. Numbered lines are spans with a
+  # real newline between each, which keeps the numbers out of copied text.
+  lines <- htmltools::htmlEscape(lines)
+  if (line_numbers) {
+    lines <- paste0("<span>", lines, "</span>")
   }
+  body <- HTML(paste0("<code>", paste(lines, collapse = "\n"), "</code>"))
 
   copy_button <- if (copy) {
     tags$button(
@@ -88,7 +85,8 @@ bc_code_block <- function(
     `aria-label` = label,
     `data-line-numbers` = if (line_numbers) NA,
     `data-wrap` = if (wrap) NA,
-    body
+    body,
+    .noWS = "inside"
   )
 
   block <- div(

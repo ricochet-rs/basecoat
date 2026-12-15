@@ -6,15 +6,18 @@
 #'
 #' Create a checkbox with a label.
 #'
-#' @param id String. The input ID.
-#' @param label String or tag. The label.
-#' @param ... Extra tag attributes for the checkbox.
-#' @param checked Bool. Whether the box starts checked. Defaults to `FALSE`.
-#' @param disabled Bool. Whether the box is disabled. Defaults to `FALSE`.
-#' @param invalid Bool. Whether to show the invalid state. Defaults to
-#'   `FALSE`.
-#' @param description String or tag. Helper text shown under the label.
-#' @param name String. The input name. Defaults to `id`.
+#' @param id a character scalar. The input ID.
+#' @param label a character scalar or `htmltools::tag`. The label.
+#' @param ... extra tag attributes for the checkbox.
+#' @param checked a logical scalar, default `FALSE`. Whether the box starts
+#'   checked.
+#' @param disabled a logical scalar, default `FALSE`. Whether the box is
+#'   disabled.
+#' @param invalid a logical scalar, default `FALSE`. Whether to show the
+#'   invalid state.
+#' @param description a character scalar or `htmltools::tag`, default `NULL`. Helper text
+#'   shown under the label.
+#' @param name a character scalar, default `id`. The input name.
 #' @return An htmltools tag.
 #' @export
 #' @examples

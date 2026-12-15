@@ -3,15 +3,17 @@
 #' Create an input for a one-time code, shown as a row of single-character
 #' slots.
 #'
-#' @param id String. The input's ID and form name.
-#' @param label String. The input's accessible name.
-#' @param length Integer. How many characters the code has. Defaults to `6`.
-#' @param groups Integer vector or `NULL`. How many slots each group shows,
-#'   adding up to `length`. Defaults to one group.
-#' @param value String. The starting value. Defaults to `""`.
-#' @param numeric Bool. Allow only digits. Defaults to `TRUE`.
-#' @param pattern String or `NULL`. A regular expression each typed or pasted
-#'   character must match, in place of the one `numeric` sets.
+#' @param id a character scalar. The input's ID and form name.
+#' @param label a character scalar. The input's accessible name.
+#' @param length a scalar integer, default `6`. How many characters the code
+#'   has.
+#' @param groups an integer vector, default `NULL`. How many slots each group
+#'   shows, adding up to `length`. When `NULL`, all slots are in one group.
+#' @param value a character scalar, default `""`. The starting value.
+#' @param numeric a logical scalar, default `TRUE`. Allow only digits.
+#' @param pattern a character scalar, default `NULL`. A regular expression
+#'   each typed or pasted character must match, in place of the one `numeric`
+#'   sets.
 #' @return An htmltools tag.
 #' @details
 #' The slots are drawn over a single text input, so the form submits the whole

@@ -3,22 +3,24 @@
 #' Create a button that opens a calendar for choosing a date or a range of
 #' dates.
 #'
-#' @param id String. The date picker's ID and form name. With
+#' @param id a character scalar. The date picker's ID and form name. With
 #'   [bc_shiny_deps()], `input$id` is the selected date, or two dates for a
 #'   range.
-#' @param label String or `NULL`. A label shown above the button.
-#' @param value Date or string, or `NULL`. The selected date as a `Date` or a
-#'   `"YYYY-MM-DD"` string, or two for a range.
-#' @param range Bool. Choose a start and an end date. Defaults to `FALSE`.
-#' @param placeholder String. Text on the button before a date is chosen.
-#'   Defaults to `"Select a date"`.
-#' @param format String. How the chosen date is written on the button, in
-#'   Flatpickr's formatting tokens. Defaults to `"F j, Y"`, as in
-#'   "January 5, 2026".
-#' @param stay_open Bool. Keep the calendar open after a date is chosen.
-#'   Defaults to `FALSE`.
-#' @param align String. Alignment of the calendar under the button. One of
-#'   `"start"` (default), `"center"`, or `"end"`.
+#' @param label a character scalar, default `NULL`. A label shown above the
+#'   button.
+#' @param value a `Date` or character vector, default `NULL`. The selected date
+#'   as a `Date` or a `"YYYY-MM-DD"` string, or two for a range.
+#' @param range a logical scalar, default `FALSE`. Choose a start and an end
+#'   date.
+#' @param placeholder a character scalar, default `"Select a date"`. Text on
+#'   the button before a date is chosen.
+#' @param format a character scalar, default `"F j, Y"`. How the chosen date
+#'   is written on the button, in Flatpickr's formatting tokens. The default
+#'   writes "January 5, 2026".
+#' @param stay_open a logical scalar, default `FALSE`. Keep the calendar open
+#'   after a date is chosen.
+#' @param align a character scalar, default `"start"`. Alignment of the
+#'   calendar under the button. One of `"start"`, `"center"`, or `"end"`.
 #' @inheritParams bc_calendar
 #' @return An htmltools tag.
 #' @details

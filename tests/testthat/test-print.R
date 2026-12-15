@@ -60,7 +60,8 @@ test_that("a component still renders as the tag it was", {
 test_that("the class survives composition without duplicating", {
   nested <- bc_card(bc_card_body(bc_badge("stable")))
 
-  expect_identical(sum(class(nested) == "bc_tag"), 1L)
+  expect_true(inherits(nested, "bc_tag"))
+  expect_identical(anyDuplicated(class(nested)), 0L)
   expect_identical(class(bc_tag(bc_badge("stable"))), class(bc_badge("stable")))
 })
 

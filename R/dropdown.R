@@ -2,28 +2,30 @@
 #'
 #' Create a menu of actions that opens from a button.
 #'
-#' @param ... For `bc_dropdown_menu()` and `bc_dropdown_group()`, menu items
+#' @param ... for `bc_dropdown_menu()` and `bc_dropdown_group()`, menu items
 #'   from `bc_dropdown_item()`, `bc_dropdown_group()`,
 #'   `bc_dropdown_separator()`, `bc_dropdown_checkbox()` and
 #'   `bc_dropdown_radio()`. A string becomes an item, and a list is passed to
 #'   [bc_dropdown_item()] as its arguments. For the item functions, extra tag
 #'   attributes.
-#' @param id String. The ID. `bc_dropdown_menu()` uses a random ID by default.
-#'   With [bc_shiny_deps()], `input$id` is `TRUE` or `FALSE` for a
-#'   `bc_dropdown_checkbox()`, and the label of the checked
-#'   `bc_dropdown_radio()` for a `bc_dropdown_group()`.
-#' @param trigger_label String. The button's label. Defaults to `"Menu"`.
-#' @param trigger Tag, such as an avatar, that opens the menu in place of the
-#'   default button.
-#' @param variant String. For `bc_dropdown_menu()`, the button variant from
-#'   [bc_button()]. Defaults to `"outline"`. For `bc_dropdown_item()`,
-#'   `"destructive"` or `NULL`.
-#' @param side String. Where the menu opens next to the button. One of
-#'   `"top"`, `"right"`, `"bottom"`, `"left"`, `"inline-start"` or
-#'   `"inline-end"`.
-#' @param align String. Alignment of the menu along that side. One of
-#'   `"start"`, `"center"`, or `"end"`.
-#' @param class String. Extra CSS classes for the menu.
+#' @param id a character scalar, default `NULL`. The ID. When `NULL`,
+#'   `bc_dropdown_menu()` uses a random ID. With [bc_shiny_deps()], `input$id`
+#'   is `TRUE` or `FALSE` for a `bc_dropdown_checkbox()`, and the label of the
+#'   checked `bc_dropdown_radio()` for a `bc_dropdown_group()`.
+#' @param trigger_label a character scalar, default `"Menu"`. The button's
+#'   label.
+#' @param trigger an `htmltools::tag`, default `NULL`. A tag, such as an avatar, that opens the
+#'   menu in place of the default button.
+#' @param variant a character scalar. For `bc_dropdown_menu()`, default
+#'   `"outline"`, the button variant from [bc_button()]. For
+#'   `bc_dropdown_item()`, default `NULL`, or `"destructive"`.
+#' @param side a character scalar, default `NULL`. Where the menu opens next to
+#'   the button. One of `"top"`, `"right"`, `"bottom"`, `"left"`,
+#'   `"inline-start"`, or `"inline-end"`.
+#' @param align a character scalar, default `NULL`. Alignment of the menu
+#'   along that side. One of `"start"`, `"center"`, or `"end"`.
+#' @param class a character scalar, default `NULL`. Extra CSS classes for the
+#'   menu.
 #' @return An htmltools tag.
 #' @export
 #' @examples
@@ -120,10 +122,12 @@ bc_dropdown_menu <- function(
 }
 
 #' @rdname bc_dropdown_menu
-#' @param label String. The item's label.
-#' @param shortcut String. A shortcut hint shown at the end of the item.
-#' @param icon Tag. An icon before the label.
-#' @param disabled Bool. Whether the item is disabled. Defaults to `FALSE`.
+#' @param label a character scalar. The item's label.
+#' @param shortcut a character scalar, default `NULL`. A shortcut hint shown at
+#'   the end of the item.
+#' @param icon an `htmltools::tag`, default `NULL`. An icon before the label.
+#' @param disabled a logical scalar, default `FALSE`. Whether the item is
+#'   disabled.
 #' @export
 bc_dropdown_item <- function(
   label,
@@ -152,9 +156,10 @@ bc_dropdown_item <- function(
 }
 
 #' @rdname bc_dropdown_menu
-#' @param title String. A group title shown above its items.
-#' @param heading_id String. The ID of the group title. Defaults to a random
-#'   ID.
+#' @param title a character scalar, default `NULL`. A group title shown above
+#'   its items.
+#' @param heading_id a character scalar, default `NULL`. The ID of the group
+#'   title. When `NULL`, a random ID is used.
 #' @export
 bc_dropdown_group <- function(title = NULL, ..., heading_id = NULL, id = NULL) {
   check_string(id, allow_null = TRUE, allow_empty = FALSE)
@@ -193,7 +198,8 @@ bc_dropdown_separator <- function() {
 }
 
 #' @rdname bc_dropdown_menu
-#' @param checked Bool. Whether the item starts checked. Defaults to `FALSE`.
+#' @param checked a logical scalar, default `FALSE`. Whether the item starts
+#'   checked.
 #' @export
 bc_dropdown_checkbox <- function(
   label,

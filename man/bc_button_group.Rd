@@ -10,15 +10,16 @@ bc_button_group(..., orientation = "default", aria_label = NULL, class = NULL)
 bc_button_group_separator()
 }
 \arguments{
-\item{...}{Buttons and other controls, with \code{\link[=bc_button_group_separator]{bc_button_group_separator()}}
+\item{...}{buttons and other controls, with \code{\link[=bc_button_group_separator]{bc_button_group_separator()}}
 between them for a divider.}
 
-\item{orientation}{String. \code{"default"} for a row or \code{"vertical"} for a
-column.}
+\item{orientation}{a character scalar, default \code{"default"}. Use
+\code{"default"} for a row or \code{"vertical"} for a column.}
 
-\item{aria_label}{String. Accessible name for the group.}
+\item{aria_label}{a character scalar, default \code{NULL}. Accessible name for
+the group.}
 
-\item{class}{String. Extra CSS classes.}
+\item{class}{a character scalar, default \code{NULL}. Extra CSS classes.}
 }
 \value{
 An htmltools tag.

@@ -3,12 +3,12 @@
 #' Create a row of links for navigating a website, where an item can open a
 #' panel of further links.
 #'
-#' @param ... For `bc_navigation_menu()`, items from
+#' @param ... for `bc_navigation_menu()`, items from
 #'   `bc_navigation_menu_item()`. For `bc_navigation_menu_item()`, links from
 #'   `bc_navigation_menu_link()` shown in the item's panel.
-#' @param label String. The menu's accessible name. Defaults to
-#'   `"Main navigation"`.
-#' @param class Character vector. Extra CSS classes. For
+#' @param label a character scalar, default `"Main navigation"`. The menu's
+#'   accessible name.
+#' @param class a character vector, default `NULL`. Extra CSS classes. For
 #'   `bc_navigation_menu_item()`, classes for the list of links in the panel,
 #'   such as a width or a grid.
 #' @return An htmltools tag.
@@ -49,12 +49,13 @@ bc_navigation_menu <- function(..., label = "Main navigation", class = NULL) {
 }
 
 #' @rdname bc_navigation_menu
-#' @param title String. The item's label.
-#' @param href String or `NULL`. Where the item links to. Give `href` for a
-#'   plain link and `...` for a panel.
-#' @param align String. Alignment of the panel under the item. One of
-#'   `"start"` (default), `"center"`, or `"end"`.
-#' @param id String. The panel's ID. Defaults to a random ID.
+#' @param title a character scalar. The item's label.
+#' @param href a character scalar, default `NULL`. Where the item links to.
+#'   Give `href` for a plain link and `...` for a panel.
+#' @param align a character scalar, default `"start"`. Alignment of the panel
+#'   under the item. One of `"start"`, `"center"`, or `"end"`.
+#' @param id a character scalar, default `NULL`. The panel's ID. When `NULL`, a
+#'   random ID is used.
 #' @export
 bc_navigation_menu_item <- function(
   title,
@@ -102,7 +103,8 @@ bc_navigation_menu_item <- function(
 }
 
 #' @rdname bc_navigation_menu
-#' @param description String or `NULL`. Text under the link's title.
+#' @param description a character scalar, default `NULL`. Text under the
+#'   link's title.
 #' @export
 bc_navigation_menu_link <- function(title, href, description = NULL) {
   check_string(title, allow_empty = FALSE)

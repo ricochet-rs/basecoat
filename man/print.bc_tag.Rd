@@ -7,12 +7,12 @@
 \method{print}{bc_tag}(x, browse = interactive(), ...)
 }
 \arguments{
-\item{x}{A component.}
+\item{x}{a component.}
 
-\item{browse}{Bool. Show the rendered component rather than its HTML.
-Defaults to \code{interactive()}.}
+\item{browse}{a logical scalar, default \code{interactive()}. Show the rendered
+component rather than its HTML.}
 
-\item{...}{Ignored.}
+\item{...}{ignored.}
 }
 \value{
 \code{x}, invisibly.

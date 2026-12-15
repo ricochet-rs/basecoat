@@ -14,19 +14,21 @@ bc_alert(
 )
 }
 \arguments{
-\item{...}{Tag attributes and extra content, placed after the other parts.}
+\item{...}{tag attributes and extra content, placed after the other parts.}
 
-\item{title}{String or tag. The title.}
+\item{title}{a character scalar or \code{htmltools::tag}, default \code{NULL}. The title.}
 
-\item{description}{String or tag. The body text.}
+\item{description}{a character scalar or \code{htmltools::tag}, default \code{NULL}. The body
+text.}
 
-\item{icon}{Tag or \code{NULL}. An icon before the title, such as one from the
-phosphoricons package.}
+\item{icon}{an \code{htmltools::tag}, default \code{NULL}. An icon before the title, such as one from
+\href{https://dreamrs.github.io/phosphoricons/}{phosphoricons}.}
 
-\item{action}{Tag or \code{NULL}. A button or link, aligned to the end of the
-alert.}
+\item{action}{an \code{htmltools::tag}, default \code{NULL}. A button or link, aligned to the end of
+the alert.}
 
-\item{variant}{String. \code{"default"} or \code{"destructive"} for an error alert.}
+\item{variant}{a character scalar, default \code{"default"}. Use
+\code{"destructive"} for an error alert.}
 }
 \value{
 An htmltools tag.

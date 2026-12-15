@@ -7,19 +7,16 @@
 bc_init(force = FALSE)
 }
 \arguments{
-\item{force}{Bool. Rebuild components that are already set up. This closes
-open menus and clears focus. Defaults to \code{FALSE}.}
+\item{force}{a logical scalar, default \code{FALSE}. Rebuild components that are
+already set up. This closes open menus and clears focus.}
 }
 \value{
 An htmltools tag.
 }
 \description{
-Create a script that sets up Basecoat components again. Components set
-themselves up on page load and when new content is added. Use this when
-content comes back from a cache instead.
-}
-\details{
-Use it for htmx history restores, where content comes back already set up.
+Initialize basecoat components.
+This is useful when re-rendering UI elements that have been replaced, such
+as when using \code{{htmxr}}.
 }
 \examples{
 bc_init(force = TRUE)

@@ -6,11 +6,11 @@
 #'
 #' Create a bar that shows how far along a task is.
 #'
-#' @param value Number. How far along the task is, between `min` and `max`.
-#' @param min,max Number. The ends of the range. Default to `0` and `100`.
-#' @param label String. Accessible name for the bar, such as
-#'   `"Upload progress"`. To use visible text instead, pass `NULL` and set
-#'   `` `aria-labelledby` `` in `...` to that text's ID.
+#' @param value a numeric scalar. How far along the task is, between `min` and `max`.
+#' @param min,max a numeric scalar, default `0` and `100`. The ends of the range.
+#' @param label a character scalar, default `NULL`. Accessible name for the
+#'   bar, such as `"Upload progress"`. To use visible text instead, leave it
+#'   `NULL` and set `` `aria-labelledby` `` in `...` to that text's ID.
 #' @inheritParams bc_skeleton
 #' @return An htmltools tag.
 #' @export

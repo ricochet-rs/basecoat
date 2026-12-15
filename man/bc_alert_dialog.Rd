@@ -18,30 +18,33 @@ bc_alert_dialog(
 )
 }
 \arguments{
-\item{...}{Extra tag attributes for the dialog.}
+\item{...}{extra tag attributes for the dialog.}
 
-\item{id}{String. The dialog's ID. Defaults to a random ID. With
-\code{\link[=bc_shiny_deps]{bc_shiny_deps()}}, \code{input$id} is \code{TRUE} while the dialog is open when
-\code{bc_alert_dialog()} is given an \code{id}.}
+\item{id}{a character scalar, default \code{NULL}. The dialog's ID. When \code{NULL},
+a random ID is used. With \code{\link[=bc_shiny_deps]{bc_shiny_deps()}}, \code{input$id} is \code{TRUE} while
+the dialog is open when \code{bc_alert_dialog()} is given an \code{id}.}
 
-\item{title}{String. The title.}
+\item{title}{a character scalar, default \code{NULL}. The title.}
 
-\item{description}{String or tag. Text under the title.}
+\item{description}{a character scalar or \code{htmltools::tag}, default \code{NULL}. Text under
+the title.}
 
-\item{icon}{Tag. An icon shown above the title.}
+\item{icon}{an \code{htmltools::tag}, default \code{NULL}. An icon shown above the title.}
 
-\item{cancel}{String or list. The cancel button, as a label or a list with
-\code{label} and \code{variant}. Defaults to \code{"Cancel"}.}
+\item{cancel}{a character scalar or named list, default \code{"Cancel"}. The cancel
+button, as a label or a list with \code{label} and \code{variant}.}
 
-\item{confirm}{String or list. The confirm button, in the same form as
-\code{cancel}. Defaults to \code{"Continue"}.}
+\item{confirm}{a character scalar or named list, default \code{"Continue"}. The
+confirm button, in the same form as \code{cancel}.}
 
-\item{size}{String. \code{"default"} or \code{"sm"} for a narrower dialog.}
+\item{size}{a character scalar, default \code{"default"}. Use \code{"sm"} for a
+narrower dialog.}
 
-\item{open}{Bool. Whether the dialog starts open. Defaults to \code{FALSE}.}
+\item{open}{a logical scalar, default \code{FALSE}. Whether the dialog starts
+open.}
 
-\item{trigger}{String. Label for a button that opens the dialog, or \code{NULL}
-for no button.}
+\item{trigger}{a character scalar, default \code{NULL}. Label for a button that
+opens the dialog. When \code{NULL}, no button is shown.}
 }
 \value{
 An htmltools tag. With a \code{trigger}, a tag list of the button and

@@ -3,12 +3,13 @@
 #' Create a modal panel that slides in from the side of the page, for viewing
 #' or editing information next to the current page.
 #'
-#' @param ... Sheet content.
-#' @param side String. The edge the sheet slides from. One of `"right"`
-#'   (default), `"left"`, `"top"`, or `"bottom"`.
-#' @param trigger String. Label for a button that opens the sheet, or `NULL`
-#'   for no button. Defaults to `"Open Sheet"`.
-#' @param close Bool. Show a close button in the corner. Defaults to `TRUE`.
+#' @param ... sheet content.
+#' @param side a character scalar, default `"right"`. The edge the sheet slides
+#'   from. One of `"right"`, `"left"`, `"top"`, or `"bottom"`.
+#' @param trigger a character scalar, default `"Open Sheet"`. Label for a
+#'   button that opens the sheet. Use `NULL` for no button.
+#' @param close a logical scalar, default `TRUE`. Show a close button in the
+#'   corner.
 #' @inheritParams bc_drawer
 #' @return A tag list of the button and the sheet. With `trigger = NULL`, an
 #'   htmltools tag.

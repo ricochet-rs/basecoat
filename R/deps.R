@@ -59,24 +59,29 @@ bc_scripts <- c(
 
 #' Basecoat Assets
 #'
-#' Load the Basecoat stylesheet and scripts into a page. Files come from this
-#' package by default, or from jsDelivr.
+#' Include basecoat dependencies either vendored from the R package, or from
+#' jsDelivr.
+#' Note that this is not needed by default.
 #'
-#' @param style String or `NULL`. A style pack, one of `r toString(bc_styles)`,
-#'   or `"base"` for no visual style. `NULL` uses `"vega"`.
-#' @param js Bool or character vector. Scripts to load. Defaults to `FALSE`,
-#'   since components attach their own scripts. `TRUE` loads all of them
-#'   except `"date-picker"`, or name the ones to load.
-#' @param theme String or `NULL`. Path to a CSS file of your own, loaded after
-#'   the style pack so its tokens win. See [bc_theme()].
-#' @param source String. `"local"` (default) serves the bundled files. `"cdn"`
-#'   serves the upstream files from jsDelivr, where several components render
-#'   wrong. A URL prefix such as `"/basecoat/"` or `"./basecoat/"` points at a
-#'   copy of the bundled files you serve yourself.
-#' @param viewport Bool. Add the mobile viewport setting to the page. Defaults
-#'   to `TRUE`.
-#' @param version String. The `basecoat-css` release to serve. Only
-#'   `r bc_version` is bundled, so any other release needs `source = "cdn"`.
+#' @param style a character scalar, default `NULL`. A style pack, one of
+#'   `r toString(bc_styles)`, or `"base"` for no visual style. When `NULL`,
+#'   `"vega"` is used.
+#' @param js a logical scalar or character vector, default `FALSE`. Scripts to
+#'   load. `TRUE` loads all of them except `"date-picker"`, or give the names
+#'   of the ones to load.
+#' @param theme a character scalar, default `NULL`. Path to a CSS file of your
+#'   own. See
+#'   [bc_theme()].
+#' @param source a character scalar, default `"local"`. `"local"` serves the
+#'   bundled files. `"cdn"` serves the upstream files from jsDelivr, where
+#'   several components render incorrectly. A URL prefix such as
+#'   `"/basecoat/"` or `"./basecoat/"` points to a copy of the bundled files
+#'   you serve yourself.
+#' @param viewport a logical scalar, default `TRUE`. Add the mobile viewport
+#'   setting to the page.
+#' @param version a character scalar, default `bc_version`, which is
+#'   `r bc_version`. The `basecoat-css` release to serve. Only that release is
+#'   bundled, so any other release needs `source = "cdn"`.
 #' @return An [htmltools::htmlDependency()], or a list of two when `theme` is
 #'   given.
 #' @details
@@ -220,17 +225,12 @@ bc_deps <- function(
 
 #' Custom Theme Stylesheet
 #'
-#' Load a CSS file of your own as an [htmltools::htmlDependency()]. Prefer the
-#' `theme` argument of [bc_deps()], which loads it after the style pack for
-#' you.
+#' Intended for advanced use only.
+#' Use the `theme` argument in [bc_deps()] instead.
 #'
-#' @param path String. Path to a `.css` file defining Basecoat's tokens.
+#' @param path a character scalar. Path to a `.css` file defining Basecoat's
+#'   tokens.
 #' @return An [htmltools::htmlDependency()].
-#' @details
-#' Place it after [bc_deps()] on the page. The file needs only the tokens it
-#' changes, in `:root` and `.dark`.
-#'
-#' A tweakcn export works as is. Load any web fonts it names yourself.
 #' @seealso [bc_theme_builder()]
 #' @export
 #' @examples
@@ -333,15 +333,13 @@ bc_script_dep <- function(name = NULL, popover = FALSE) {
 
 #' Re-initialise Basecoat
 #'
-#' Create a script that sets up Basecoat components again. Components set
-#' themselves up on page load and when new content is added. Use this when
-#' content comes back from a cache instead.
+#' Initialize basecoat components.
+#' This is useful when re-rendering UI elements that have been replaced, such
+#' as when using `{htmxr}`.
 #'
-#' @param force Bool. Rebuild components that are already set up. This closes
-#'   open menus and clears focus. Defaults to `FALSE`.
+#' @param force a logical scalar, default `FALSE`. Rebuild components that are
+#'   already set up. This closes open menus and clears focus.
 #' @return An htmltools tag.
-#' @details
-#' Use it for htmx history restores, where content comes back already set up.
 #' @export
 #' @examples
 #' bc_init(force = TRUE)
@@ -357,12 +355,10 @@ bc_init <- function(force = FALSE) {
 
 #' Shiny Dependencies
 #'
-#' Load Basecoat in a Shiny app.
-#' This calls [bc_deps()] and additionally lets your Shiny app read and update
-#' [bc_radio_group()], [bc_slider()], [bc_select()], [bc_combobox()],
-#' [bc_date_picker()], [bc_calendar()], and [bc_accordion()].
+#' Configures basecoat to work with the [shiny](https://shiny.posit.co/)
+#' framework.
 #'
-#' @param ... Arguments passed on to [bc_deps()], such as `style` and `theme`.
+#' @param ... arguments passed on to [bc_deps()], such as `style` and `theme`.
 #' @return A list of [htmltools::htmlDependency()] objects.
 #' @details
 #' Use it in place of [bc_deps()] in a Shiny app.
@@ -377,12 +373,15 @@ bc_shiny_deps <- function(...) {
     deps <- list(deps)
   }
 
-  c(deps, list(htmltools::htmlDependency(
-    name = "basecoat-shiny",
-    version = bc_version,
-    src = c(file = "basecoat"),
-    package = "basecoat",
-    script = list(src = "js/shiny.js", defer = NA),
-    all_files = FALSE
-  )))
+  c(
+    deps,
+    list(htmltools::htmlDependency(
+      name = "basecoat-shiny",
+      version = bc_version,
+      src = c(file = "basecoat"),
+      package = "basecoat",
+      script = list(src = "js/shiny.js", defer = NA),
+      all_files = FALSE
+    ))
+  )
 }

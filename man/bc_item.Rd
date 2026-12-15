@@ -20,28 +20,34 @@ bc_item(
 bc_item_group(..., class = NULL, aria_label = NULL)
 }
 \arguments{
-\item{...}{Tag attributes and extra content, placed after the other parts.}
+\item{...}{tag attributes and extra content, placed after the other parts.}
 
-\item{title}{String or tag. The title.}
+\item{title}{a character scalar or \code{htmltools::tag}, default \code{NULL}. The title.}
 
-\item{description}{String or tag. Text under the title.}
+\item{description}{a character scalar or \code{htmltools::tag}, default \code{NULL}. Text under
+the title.}
 
-\item{media}{Tag or \code{NULL}. An icon or image shown before the text.}
+\item{media}{an \code{htmltools::tag}, default \code{NULL}. An icon or image shown before the text.}
 
-\item{actions}{Tag or \code{NULL}. A control or indicator shown at the end.}
+\item{actions}{an \code{htmltools::tag}, default \code{NULL}. A control or indicator shown at the end.}
 
-\item{href}{String. A link URL. When set, the item is a link.}
+\item{href}{a character scalar, default \code{NULL}. A link URL. When set, the
+item is a link.}
 
-\item{variant}{String. One of default, outline, muted.}
+\item{variant}{a character scalar, default \code{"default"}. One of
+default, outline, muted.}
 
-\item{size}{String. One of default, sm, xs.}
+\item{size}{a character scalar, default \code{"default"}. One of
+default, sm, xs.}
 
-\item{role}{String. The item's role. Use \code{"listitem"} inside
-\code{\link[=bc_item_group]{bc_item_group()}}.}
+\item{role}{a character scalar, default \code{NULL}. The item's role. Use
+\code{"listitem"} inside \code{\link[=bc_item_group]{bc_item_group()}}.}
 
-\item{class}{String. Extra CSS classes for the group.}
+\item{class}{a character scalar, default \code{NULL}. Extra CSS classes for the
+group.}
 
-\item{aria_label}{String. Accessible name for the group.}
+\item{aria_label}{a character scalar, default \code{NULL}. Accessible name for
+the group.}
 }
 \value{
 An htmltools tag.

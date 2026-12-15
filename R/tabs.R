@@ -2,14 +2,16 @@
 #'
 #' Create a set of tabbed panels. The first tab starts selected.
 #'
-#' @param ... Tabs from [bc_tab()].
-#' @param variant String. `"default"` or `"line"`.
-#' @param orientation String. `"horizontal"` (default) or `"vertical"`.
-#' @param id String. The ID. Defaults to a random ID. With [bc_shiny_deps()],
-#'   `input$id` is the label of the selected tab when `bc_tabs()` is given an
-#'   `id`.
-#' @param aria_label String. Accessible name for the tabs, useful when a page
-#'   has more than one set.
+#' @param ... tabs from [bc_tab()].
+#' @param variant a character scalar, default `"default"`. Either `"default"`
+#'   or `"line"`.
+#' @param orientation a character scalar, default `"horizontal"`. Either
+#'   `"horizontal"` or `"vertical"`.
+#' @param id a character scalar, default `NULL`. The ID. When `NULL`, a random
+#'   ID is used. With [bc_shiny_deps()], `input$id` is the label of the
+#'   selected tab when `bc_tabs()` is given an `id`.
+#' @param aria_label a character scalar, default `NULL`. Accessible name for
+#'   the tabs, useful when a page has more than one set.
 #' @return An htmltools tag.
 #' @export
 #' @examples
@@ -60,7 +62,6 @@ bc_tabs <- function(
     id <- paste0("tabs-", paste0(sample(1:9, 8, replace = TRUE), collapse = ""))
   }
 
-  tablist_id <- paste0(id, "-tablist")
   tab_ids <- lapply(seq_along(tabs_list), function(i) paste0(id, "-tab-", i))
   panel_ids <- lapply(seq_along(tabs_list), function(i) {
     paste0(id, "-panel-", i)
@@ -130,11 +131,12 @@ bc_tabs <- function(
 #'
 #' Create one tab and its panel, for [bc_tabs()].
 #'
-#' @param ... Panel content.
-#' @param id String. Not used. [bc_tabs()] sets the panel IDs from its own
-#'   `id`.
-#' @param label String. The tab's label.
-#' @param disabled Bool. Whether the tab is disabled. Defaults to `FALSE`.
+#' @param ... panel content.
+#' @param id a character scalar, default `NULL`. Not used. [bc_tabs()] sets the
+#'   panel IDs from its own `id`.
+#' @param label a character scalar. The tab's label.
+#' @param disabled a logical scalar, default `FALSE`. Whether the tab is
+#'   disabled.
 #' @return A list for [bc_tabs()].
 #' @export
 #' @examples

@@ -3,21 +3,23 @@
 #' Create two panels separated by a handle that can be dragged to resize
 #' them.
 #'
-#' @param primary Tag. The first panel's content. `size`, `min`, and `max`
+#' @param primary an `htmltools::tag`. The first panel's content. `size`, `min`, and `max`
 #'   apply to this panel.
-#' @param secondary Tag. The second panel's content. Another
+#' @param secondary an `htmltools::tag`. The second panel's content. Another
 #'   `bc_resizable()` nests a further split.
-#' @param label String. The accessible name of the handle, usually the
+#' @param label a character scalar. The accessible name of the handle, usually the
 #'   primary panel's title.
-#' @param orientation String. `"horizontal"` (default) places the panels side
-#'   by side and `"vertical"` stacks them.
-#' @param size Number. The primary panel's starting size, as a percentage.
-#'   Defaults to `50`.
-#' @param min,max Number. The smallest and largest size, as a percentage, the
-#'   primary panel can be resized to. Default to `0` and `100`.
-#' @param id String. The primary panel's ID. Defaults to a random ID.
-#' @param class Character vector. Extra CSS classes, such as a height for
-#'   stacked panels.
+#' @param orientation a character scalar, default `"horizontal"`.
+#'   `"horizontal"` places the panels side by side and `"vertical"` stacks
+#'   them.
+#' @param size a numeric scalar, default `50`. The primary panel's starting size, as a
+#'   percentage.
+#' @param min,max a numeric scalar, default `0` and `100`. The smallest and largest size,
+#'   as a percentage, the primary panel can be resized to.
+#' @param id a character scalar, default `NULL`. The primary panel's ID. When
+#'   `NULL`, a random ID is used.
+#' @param class a character vector, default `NULL`. Extra CSS classes, such as
+#'   a height for stacked panels.
 #' @return An htmltools tag.
 #' @details
 #' The handle also responds to the arrow keys, Home, and End. Panels hide
@@ -89,7 +91,10 @@ bc_resizable <- function(
         `aria-valuemax` = if (max != 100) max
       ),
       # A nested group is the second panel itself, so it fills the space.
-      if (inherits(secondary, "shiny.tag") && grepl("\\bresizable\\b", secondary$attribs$class %||% "")) {
+      if (
+        inherits(secondary, "shiny.tag") &&
+          grepl("\\bresizable\\b", secondary$attribs$class %||% "")
+      ) {
         secondary
       } else {
         div(secondary)

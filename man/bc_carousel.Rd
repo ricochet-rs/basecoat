@@ -13,15 +13,17 @@ bc_carousel(
 )
 }
 \arguments{
-\item{...}{Slides. Each one becomes its own slide.}
+\item{...}{slides. Each one becomes its own slide.}
 
-\item{label}{String. The carousel's accessible name.}
+\item{label}{a character scalar. The carousel's accessible name.}
 
-\item{orientation}{String. \code{"horizontal"} (default) or \code{"vertical"}.}
+\item{orientation}{a character scalar, default \code{"horizontal"}. Either
+\code{"horizontal"} or \code{"vertical"}.}
 
-\item{buttons}{Bool. Show previous and next buttons. Defaults to \code{TRUE}.}
+\item{buttons}{a logical scalar, default \code{TRUE}. Show previous and next
+buttons.}
 
-\item{class}{Character vector. Extra CSS classes.}
+\item{class}{a character vector, default \code{NULL}. Extra CSS classes.}
 }
 \value{
 An htmltools tag.

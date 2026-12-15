@@ -2,14 +2,16 @@
 #'
 #' Create a set of radio buttons where the user selects one.
 #'
-#' @param ... Radio buttons from [bc_radio()].
-#' @param name String. The form field name for the group.
-#' @param label String. Accessible name for the group. Defaults to `name`.
-#' @param id String. The group ID. Defaults to `name`. With
+#' @param ... radio buttons from [bc_radio()].
+#' @param name a character scalar. The form field name for the group.
+#' @param label a character scalar, default `name`. Accessible name for the
+#'   group.
+#' @param id a character scalar, default `name`. The group ID. With
 #'   [bc_shiny_deps()], the selected value is `input$id`.
-#' @param disabled Bool. Whether the group is disabled. Defaults to `FALSE`.
-#' @param invalid Bool. Whether to show the invalid state. Defaults to
-#'   `FALSE`.
+#' @param disabled a logical scalar, default `FALSE`. Whether the group is
+#'   disabled.
+#' @param invalid a logical scalar, default `FALSE`. Whether to show the
+#'   invalid state.
 #' @return An htmltools tag.
 #' @export
 #' @examples
@@ -82,7 +84,13 @@ radio_group_scope <- function(tag, name, prefix, ids) {
       ids = ids
     )
   } else if (is.list(tag)) {
-    tag <- lapply(tag, radio_group_scope, name = name, prefix = prefix, ids = ids)
+    tag <- lapply(
+      tag,
+      radio_group_scope,
+      name = name,
+      prefix = prefix,
+      ids = ids
+    )
   }
   tag
 }
@@ -91,15 +99,18 @@ radio_group_scope <- function(tag, name, prefix, ids) {
 #'
 #' Create a radio button with a label.
 #'
-#' @param id String. The input ID, also used as the radio's value.
-#' @param label String or tag. The label.
-#' @param ... Extra tag attributes for the radio.
-#' @param checked Bool. Whether the radio starts selected. Defaults to `FALSE`.
-#' @param disabled Bool. Whether the radio is disabled. Defaults to `FALSE`.
-#' @param invalid Bool. Whether to show the invalid state. Defaults to
-#'   `FALSE`.
-#' @param description String or tag. Helper text shown under the label.
-#' @param name String. The input name. Defaults to `id`.
+#' @param id a character scalar. The input ID, also used as the radio's value.
+#' @param label a character scalar or `htmltools::tag`. The label.
+#' @param ... extra tag attributes for the radio.
+#' @param checked a logical scalar, default `FALSE`. Whether the radio starts
+#'   selected.
+#' @param disabled a logical scalar, default `FALSE`. Whether the radio is
+#'   disabled.
+#' @param invalid a logical scalar, default `FALSE`. Whether to show the
+#'   invalid state.
+#' @param description a character scalar or `htmltools::tag`, default `NULL`. Helper text
+#'   shown under the label.
+#' @param name a character scalar, default `id`. The input name.
 #' @return An htmltools tag.
 #' @export
 #' @examples

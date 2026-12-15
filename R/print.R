@@ -17,10 +17,10 @@ bc_tag <- function(x) {
 #' Show a component in the viewer with the Basecoat stylesheet and scripts.
 #' Outside an interactive session, print its HTML instead.
 #'
-#' @param x A component.
-#' @param browse Bool. Show the rendered component rather than its HTML.
-#'   Defaults to `interactive()`.
-#' @param ... Ignored.
+#' @param x a component.
+#' @param browse a logical scalar, default `interactive()`. Show the rendered
+#'   component rather than its HTML.
+#' @param ... ignored.
 #' @return `x`, invisibly.
 #' @export
 #' @examples

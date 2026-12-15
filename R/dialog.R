@@ -2,16 +2,20 @@
 #'
 #' Create a modal dialog with a title, content, and actions.
 #'
-#' @param id String. The dialog's ID, which [bc_dialog_trigger()] targets.
+#' @param id a character scalar. The dialog's ID, which [bc_dialog_trigger()] targets.
 #'   With [bc_shiny_deps()], `input$id` is `TRUE` while the dialog is open.
-#' @param title String or tag. The dialog title.
-#' @param description String or tag. Text under the title.
-#' @param content Tag or tag list. The main content, which scrolls when tall.
-#' @param actions Tag or tag list. Buttons at the bottom of the dialog.
-#' @param ... Extra tag attributes.
-#' @param open Bool. Whether the dialog starts open. Defaults to `FALSE`.
-#' @param close_on_click Bool. Whether a click outside the dialog closes it.
-#'   Defaults to `TRUE`.
+#' @param title a character scalar or `htmltools::tag`, default `NULL`. The dialog title.
+#' @param description a character scalar or `htmltools::tag`, default `NULL`. Text under
+#'   the title.
+#' @param content an `htmltools::tag` or `htmltools::tagList`, default `NULL`. The main content, which
+#'   scrolls when tall.
+#' @param actions an `htmltools::tag` or `htmltools::tagList`, default `NULL`. Buttons at the bottom of
+#'   the dialog.
+#' @param ... extra tag attributes.
+#' @param open a logical scalar, default `FALSE`. Whether the dialog starts
+#'   open.
+#' @param close_on_click a logical scalar, default `TRUE`. Whether a click
+#'   outside the dialog closes it.
 #' @return An htmltools tag.
 #' @export
 #' @examples
@@ -95,10 +99,11 @@ bc_dialog <- function(
 #'
 #' Create a button that opens a dialog.
 #'
-#' @param dialog_id String. The ID of the dialog to open.
-#' @param ... Tag attributes and content, such as the label.
-#' @param aria_label String. Accessible name for the button. Set it when the
-#'   button has no visible text, such as an icon-only button.
+#' @param dialog_id a character scalar. The ID of the dialog to open.
+#' @param ... tag attributes and content, such as the label.
+#' @param aria_label a character scalar, default `NULL`. Accessible name for
+#'   the button. Set it when the button has no visible text, such as an
+#'   icon-only button.
 #' @return An htmltools tag.
 #' @export
 #' @examples
@@ -121,9 +126,10 @@ bc_dialog_trigger <- function(dialog_id, ..., aria_label = NULL) {
   ))
 }
 #' @rdname bc_dialog
-#' @param label String or tag. The button's label.
-#' @param variant String. The button variant, as in [bc_button()]. Defaults
-#'   to `"primary"`.
+#' @param label a character scalar or `htmltools::tag`, default `"Close"`. The button's
+#'   label.
+#' @param variant a character scalar, default `"primary"`. The button variant,
+#'   as in [bc_button()].
 #' @export
 #' @examples
 #'

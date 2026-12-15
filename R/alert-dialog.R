@@ -8,21 +8,24 @@ bc_alert_dialog_sizes <- c("default", "sm")
 #'
 #' Create a modal dialog that asks the user to confirm or cancel.
 #'
-#' @param ... Extra tag attributes for the dialog.
-#' @param id String. The dialog's ID. Defaults to a random ID. With
-#'   [bc_shiny_deps()], `input$id` is `TRUE` while the dialog is open when
-#'   `bc_alert_dialog()` is given an `id`.
-#' @param title String. The title.
-#' @param description String or tag. Text under the title.
-#' @param icon Tag. An icon shown above the title.
-#' @param cancel String or list. The cancel button, as a label or a list with
-#'   `label` and `variant`. Defaults to `"Cancel"`.
-#' @param confirm String or list. The confirm button, in the same form as
-#'   `cancel`. Defaults to `"Continue"`.
-#' @param size String. `"default"` or `"sm"` for a narrower dialog.
-#' @param open Bool. Whether the dialog starts open. Defaults to `FALSE`.
-#' @param trigger String. Label for a button that opens the dialog, or `NULL`
-#'   for no button.
+#' @param ... extra tag attributes for the dialog.
+#' @param id a character scalar, default `NULL`. The dialog's ID. When `NULL`,
+#'   a random ID is used. With [bc_shiny_deps()], `input$id` is `TRUE` while
+#'   the dialog is open when `bc_alert_dialog()` is given an `id`.
+#' @param title a character scalar, default `NULL`. The title.
+#' @param description a character scalar or `htmltools::tag`, default `NULL`. Text under
+#'   the title.
+#' @param icon an `htmltools::tag`, default `NULL`. An icon shown above the title.
+#' @param cancel a character scalar or named list, default `"Cancel"`. The cancel
+#'   button, as a label or a list with `label` and `variant`.
+#' @param confirm a character scalar or named list, default `"Continue"`. The
+#'   confirm button, in the same form as `cancel`.
+#' @param size a character scalar, default `"default"`. Use `"sm"` for a
+#'   narrower dialog.
+#' @param open a logical scalar, default `FALSE`. Whether the dialog starts
+#'   open.
+#' @param trigger a character scalar, default `NULL`. Label for a button that
+#'   opens the dialog. When `NULL`, no button is shown.
 #' @return An htmltools tag. With a `trigger`, a tag list of the button and
 #'   the dialog.
 #' @details

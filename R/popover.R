@@ -2,21 +2,23 @@
 #'
 #' Create a panel of content that opens from a button.
 #'
-#' @param ... Popover content.
-#' @param title String or tag. The title.
-#' @param description String or tag. Text under the title.
-#' @param id String. The ID. Defaults to a random ID.
-#' @param trigger_label String or tag. The button's label. Defaults to
-#'   `"Open popover"`.
-#' @param trigger Tag, usually a [bc_button()], that opens the popover in
-#'   place of the default button.
-#' @param side String. Where the popover opens next to the button. One of
-#'   `"top"`, `"right"`, `"bottom"` (default), `"left"`, `"inline-start"` or
-#'   `"inline-end"`.
-#' @param align String. Alignment of the popover along that side. One of
-#'   `"start"`, `"center"` (default), or `"end"`.
-#' @param class Character vector. CSS classes for the popover. Replaces the
-#'   default `w-72` width.
+#' @param ... popover content.
+#' @param title a character scalar or `htmltools::tag`, default `NULL`. The title.
+#' @param description a character scalar or `htmltools::tag`, default `NULL`. Text under
+#'   the title.
+#' @param id a character scalar, default `NULL`. The ID. When `NULL`, a random
+#'   ID is used.
+#' @param trigger_label a character scalar or `htmltools::tag`, default `"Open popover"`.
+#'   The button's label.
+#' @param trigger an `htmltools::tag`, default `NULL`. A tag, usually a [bc_button()], that
+#'   opens the popover in place of the default button.
+#' @param side a character scalar, default `"bottom"`. Where the popover opens
+#'   next to the button. One of `"top"`, `"right"`, `"bottom"`, `"left"`,
+#'   `"inline-start"`, or `"inline-end"`.
+#' @param align a character scalar, default `"center"`. Alignment of the
+#'   popover along that side. One of `"start"`, `"center"`, or `"end"`.
+#' @param class a character vector, default `NULL`. CSS classes for the
+#'   popover. When set, they replace the `w-72` width.
 #' @return An htmltools tag.
 #' @export
 #' @examples

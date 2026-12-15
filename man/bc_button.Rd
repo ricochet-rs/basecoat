@@ -14,20 +14,24 @@ bc_button(
 )
 }
 \arguments{
-\item{...}{Tag attributes and content, such as the label.}
+\item{...}{tag attributes and content, such as the label.}
 
-\item{id}{String or \code{NULL}. The button's ID. In a Shiny app, a button with
-an \code{id} is an action button, so \code{input$id} counts its clicks.}
+\item{id}{a character scalar, default \code{NULL}. The button's ID. In a Shiny
+app, a button with an \code{id} is an action button, so \code{input$id} counts its
+clicks.}
 
-\item{variant}{String. One of primary, secondary, outline, ghost, link, destructive.}
+\item{variant}{a character scalar, default \code{"primary"}. One of
+primary, secondary, outline, ghost, link, destructive.}
 
-\item{size}{String. One of default, xs, sm, lg, icon, icon-xs, icon-sm, icon-lg.}
+\item{size}{a character scalar, default \code{"default"}. One of
+default, xs, sm, lg, icon, icon-xs, icon-sm, icon-lg.}
 
-\item{type}{String. The button type. Defaults to \code{"button"}. Use
+\item{type}{a character scalar, default \code{"button"}. The button type. Use
 \code{"submit"} for a button that submits a form.}
 
-\item{aria_label}{String. Accessible name for the button. Set it when the
-button has no visible text, such as an icon-only button.}
+\item{aria_label}{a character scalar, default \code{NULL}. Accessible name for
+the button. Set it when the button has no visible text, such as an
+icon-only button.}
 }
 \value{
 An htmltools tag.

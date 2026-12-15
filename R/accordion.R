@@ -2,15 +2,16 @@
 #'
 #' Create a stack of collapsible sections.
 #'
-#' @param ... For `bc_accordion()`, items from [bc_accordion_item()]. A list
+#' @param ... for `bc_accordion()`, items from [bc_accordion_item()]. A list
 #'   is passed to [bc_accordion_item()] as its arguments. For
 #'   `bc_accordion_item()`, the item's content.
-#' @param id String. The ID. `bc_accordion()` uses a random ID by default.
-#'   With [bc_shiny_deps()], `input$id` is the IDs, or titles, of the open
-#'   items when `bc_accordion()` is given an `id`.
-#' @param multiple Bool. Allow more than one item open at a time. Defaults to
-#'   `FALSE`, so opening one item closes the others.
-#' @param class String. Extra CSS classes.
+#' @param id a character scalar, default `NULL`. The ID. When `NULL`,
+#'   `bc_accordion()` uses a random ID. With [bc_shiny_deps()], `input$id` is
+#'   the IDs, or titles, of the open items when `bc_accordion()` is given an
+#'   `id`.
+#' @param multiple a logical scalar, default `FALSE`. Allow more than one item
+#'   open at a time. When `FALSE`, opening one item closes the others.
+#' @param class a character scalar, default `NULL`. Extra CSS classes.
 #' @return An htmltools tag.
 #' @export
 #' @examples
@@ -43,11 +44,12 @@ bc_accordion <- function(..., id = NULL, multiple = FALSE, class = NULL) {
 }
 
 #' @rdname bc_accordion
-#' @param title String. The item's title, always visible.
-#' @param open Bool. Whether the item starts open. Defaults to `FALSE`.
-#' @param disabled Bool. Lock the item open or closed. Defaults to `FALSE`.
-#' @param icon Tag. An icon to replace the default caret, such as one from the
-#'   phosphoricons package.
+#' @param title a character scalar. The item's title, always visible.
+#' @param open a logical scalar, default `FALSE`. Whether the item starts open.
+#' @param disabled a logical scalar, default `FALSE`. Lock the item open or
+#'   closed.
+#' @param icon an `htmltools::tag`, default `NULL`. An icon to replace the default caret, such
+#'   as one from [phosphoricons](https://dreamrs.github.io/phosphoricons/).
 #' @export
 bc_accordion_item <- function(
   title,

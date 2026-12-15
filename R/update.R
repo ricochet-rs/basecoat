@@ -1,20 +1,33 @@
 #' Update Shiny Inputs
 #'
-#' Change the value of a basecoat input from the server of a Shiny app.
-#' The page needs [bc_shiny_deps()] for these to have any effect.
+#' Update basecoat components from the server function of a
+#' [shiny](https://shiny.posit.co/) application.
+#' Note that [bc_shiny_deps()] must be included in your UI in order for these
+#' to work.
 #'
-#' @param id String. The ID of the input to update.
-#' @param value The new value. A string for [bc_radio_group()], a number for
-#'   [bc_slider()], and a character vector for [bc_select()] and
-#'   [bc_combobox()]. For [bc_date_picker()] and [bc_calendar()], a `Date`
-#'   or `"YYYY-MM-DD"` string, two for a range, or `NULL` to clear it.
-#' @param open For `bc_update_accordion()`, a character vector of the IDs, or
-#'   titles, of the items to open. Every other item is closed. Use
-#'   `character(0)` to close them all. For `bc_update_dialog()`, a Bool:
-#'   whether the [bc_dialog()], [bc_alert_dialog()], or [bc_drawer()] is open.
-#'   For `bc_update_sidebar()`, a Bool: whether the [bc_sidebar()] is open.
-#' @param session The Shiny session. Defaults to the current session.
+#' @param id a character scalar. The ID of the component to update.
+#' @param value the new value. See Details for the type each function expects.
+#' @param open whether the component, or which of its items, should be open.
+#'   See Details for the type each function expects.
+#' @param session the Shiny session, default
+#'   `shiny::getDefaultReactiveDomain()`, which is the current session.
 #' @return `NULL`, invisibly.
+#' @details
+#' Each function expects a different type of `value` or `open`.
+#'
+#' - `bc_update_radio_group()`: a character scalar, the value of the radio to
+#'   select.
+#' - `bc_update_slider()`: a number.
+#' - `bc_update_select()` and `bc_update_combobox()`: a character vector.
+#' - `bc_update_date_picker()` and `bc_update_calendar()`: a `Date` or
+#'   `"YYYY-MM-DD"` string, two for a range, or `NULL` to clear it.
+#' - `bc_update_accordion()`: a character vector of the IDs, or titles, of the
+#'   items to open. Every other item is closed. Use `character(0)` to close
+#'   them all.
+#' - `bc_update_dialog()`: a logical scalar, whether the [bc_dialog()],
+#'   [bc_alert_dialog()], or [bc_drawer()] is open.
+#' - `bc_update_sidebar()`: a logical scalar, whether the [bc_sidebar()] is
+#'   open.
 #' @export
 #' @examples
 #' if (interactive()) {
@@ -137,7 +150,7 @@ bc_update_sidebar <- function(
 }
 
 #' @rdname bc_update_radio_group
-#' @param mode String. `"light"` or `"dark"`.
+#' @param mode a character scalar. `"light"` or `"dark"`.
 #' @export
 bc_update_theme_switcher <- function(
   id,

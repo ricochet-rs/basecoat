@@ -17,27 +17,29 @@ bc_accordion_item(
 )
 }
 \arguments{
-\item{...}{For \code{bc_accordion()}, items from \code{\link[=bc_accordion_item]{bc_accordion_item()}}. A list
+\item{...}{for \code{bc_accordion()}, items from \code{\link[=bc_accordion_item]{bc_accordion_item()}}. A list
 is passed to \code{\link[=bc_accordion_item]{bc_accordion_item()}} as its arguments. For
 \code{bc_accordion_item()}, the item's content.}
 
-\item{id}{String. The ID. \code{bc_accordion()} uses a random ID by default.
-With \code{\link[=bc_shiny_deps]{bc_shiny_deps()}}, \code{input$id} is the IDs, or titles, of the open
-items when \code{bc_accordion()} is given an \code{id}.}
+\item{id}{a character scalar, default \code{NULL}. The ID. When \code{NULL},
+\code{bc_accordion()} uses a random ID. With \code{\link[=bc_shiny_deps]{bc_shiny_deps()}}, \code{input$id} is
+the IDs, or titles, of the open items when \code{bc_accordion()} is given an
+\code{id}.}
 
-\item{multiple}{Bool. Allow more than one item open at a time. Defaults to
-\code{FALSE}, so opening one item closes the others.}
+\item{multiple}{a logical scalar, default \code{FALSE}. Allow more than one item
+open at a time. When \code{FALSE}, opening one item closes the others.}
 
-\item{class}{String. Extra CSS classes.}
+\item{class}{a character scalar, default \code{NULL}. Extra CSS classes.}
 
-\item{title}{String. The item's title, always visible.}
+\item{title}{a character scalar. The item's title, always visible.}
 
-\item{open}{Bool. Whether the item starts open. Defaults to \code{FALSE}.}
+\item{open}{a logical scalar, default \code{FALSE}. Whether the item starts open.}
 
-\item{disabled}{Bool. Lock the item open or closed. Defaults to \code{FALSE}.}
+\item{disabled}{a logical scalar, default \code{FALSE}. Lock the item open or
+closed.}
 
-\item{icon}{Tag. An icon to replace the default caret, such as one from the
-phosphoricons package.}
+\item{icon}{an \code{htmltools::tag}, default \code{NULL}. An icon to replace the default caret, such
+as one from \href{https://dreamrs.github.io/phosphoricons/}{phosphoricons}.}
 }
 \value{
 An htmltools tag.

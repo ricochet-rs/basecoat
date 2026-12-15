@@ -7,9 +7,10 @@
 bc_select_option(value, label = NULL)
 }
 \arguments{
-\item{value}{String. The option's value.}
+\item{value}{a character scalar. The option's value.}
 
-\item{label}{String. The text shown. Defaults to \code{value}.}
+\item{label}{a character scalar, default \code{NULL}. The text shown. When
+\code{NULL}, \code{value} is used.}
 }
 \value{
 A list with \code{value} and \code{label}.

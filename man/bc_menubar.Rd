@@ -10,21 +10,22 @@ bc_menubar(..., label, class = NULL)
 bc_menubar_menu(title, ..., align = "start", id = NULL)
 }
 \arguments{
-\item{...}{For \code{bc_menubar()}, menus from \code{bc_menubar_menu()}. For
+\item{...}{for \code{bc_menubar()}, menus from \code{bc_menubar_menu()}. For
 \code{bc_menubar_menu()}, menu items from \code{\link[=bc_dropdown_item]{bc_dropdown_item()}},
 \code{\link[=bc_dropdown_checkbox]{bc_dropdown_checkbox()}}, \code{\link[=bc_dropdown_radio]{bc_dropdown_radio()}}, \code{\link[=bc_dropdown_group]{bc_dropdown_group()}},
 and \code{\link[=bc_dropdown_separator]{bc_dropdown_separator()}}. A string becomes a \code{\link[=bc_dropdown_item]{bc_dropdown_item()}}.}
 
-\item{label}{String. The menu bar's accessible name.}
+\item{label}{a character scalar. The menu bar's accessible name.}
 
-\item{class}{Character vector. Extra CSS classes.}
+\item{class}{a character vector, default \code{NULL}. Extra CSS classes.}
 
-\item{title}{String. The label of the menu's button.}
+\item{title}{a character scalar. The label of the menu's button.}
 
-\item{align}{String. \code{"start"} (default) or \code{"end"}. Use \code{"end"} for a menu
+\item{align}{a character scalar, default \code{"start"}. Use \code{"end"} for a menu
 near the right edge of the page.}
 
-\item{id}{String. The menu's ID. Defaults to a random ID.}
+\item{id}{a character scalar, default \code{NULL}. The menu's ID. When \code{NULL}, a
+random ID is used.}
 }
 \value{
 An htmltools tag.

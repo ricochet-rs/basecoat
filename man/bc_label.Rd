@@ -7,7 +7,7 @@
 bc_label(...)
 }
 \arguments{
-\item{...}{Tag attributes and content. Set \code{`for`} to the ID of the
+\item{...}{tag attributes and content. Set \code{`for`} to the ID of the
 control the label names.}
 }
 \value{

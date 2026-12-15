@@ -6,19 +6,24 @@
 #'
 #' Create a text input with an optional label and helper text.
 #'
-#' @param ... Extra tag attributes for the input.
+#' @param ... extra tag attributes for the input.
 #' @inheritParams bc_checkbox
-#' @param id String. The input ID. Required when `label` is set.
-#' @param type String. The input type, such as `"email"` or `"password"`.
-#'   Defaults to `"text"`.
-#' @param placeholder String. Placeholder text.
-#' @param description String or tag. Helper text shown under the input. Needs
-#'   a `label`.
-#' @param value String. The starting value.
-#' @param required Bool. Whether the input is required. Defaults to `FALSE`.
-#' @param disabled Bool. Whether the input is disabled. Defaults to `FALSE`.
-#' @param aria_label String. Accessible name for the input. Set it when there
-#'   is no `label`, since a placeholder doesn't count.
+#' @param label a character scalar or `htmltools::tag`, default `NULL`. The label.
+#' @param id a character scalar, default `NULL`. The input ID. Required when
+#'   `label` is set.
+#' @param type a character scalar, default `"text"`. The input type, such as
+#'   `"email"` or `"password"`.
+#' @param placeholder a character scalar, default `NULL`. Placeholder text.
+#' @param description a character scalar or `htmltools::tag`, default `NULL`. Helper text
+#'   shown under the input. Needs a `label`.
+#' @param value a character scalar, default `NULL`. The starting value.
+#' @param required a logical scalar, default `FALSE`. Whether the input is
+#'   required.
+#' @param disabled a logical scalar, default `FALSE`. Whether the input is
+#'   disabled.
+#' @param aria_label a character scalar, default `NULL`. Accessible name for
+#'   the input. Set it when there is no `label`, since a placeholder does not
+#'   count.
 #' @return An htmltools tag.
 #' @export
 #' @examples

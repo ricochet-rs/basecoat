@@ -29,45 +29,48 @@ bc_toast_trigger(
 )
 }
 \arguments{
-\item{title}{String. The toast's title.}
+\item{title}{a character scalar. The toast's title.}
 
-\item{...}{For \code{bc_toast()}, content shown under the title, before the
+\item{...}{for \code{bc_toast()}, content shown under the title, before the
 description. For \code{bc_toaster()}, toasts from \code{bc_toast()}. For
 \code{bc_toast_trigger()}, extra tag attributes.}
 
-\item{description}{String. Text under the title.}
+\item{description}{a character scalar, default \code{NULL}. Text under the
+title.}
 
-\item{category}{String. One of \code{"info"} (default), \code{"success"},
-\code{"warning"} or \code{"error"}. Sets the color and the default icon.}
+\item{category}{a character scalar, default \code{"info"}. One of \code{"info"},
+\code{"success"}, \code{"warning"}, or \code{"error"}. Sets the color and the icon.}
 
-\item{duration}{Whole number. Milliseconds before the toast closes, or \code{-1}
-to keep it open. Defaults to \code{3000}, or \code{5000} for \code{"error"} toasts.}
+\item{duration}{a scalar integer, default \code{NULL}. Milliseconds before the toast
+closes, or \code{-1} to keep it open. When \code{NULL}, the toast closes after
+\code{3000}, or \code{5000} for \code{"error"} toasts.}
 
-\item{action}{List. The main button, with \code{label} and either \code{href} or
-\code{onclick}.}
+\item{action}{a named list, default \code{NULL}. The main button, with \code{label} and
+either \code{href} or \code{onclick}.}
 
-\item{cancel}{List. A second button, with \code{label} and an optional
-\code{onclick}.}
+\item{cancel}{a named list, default \code{NULL}. A second button, with \code{label} and an
+optional \code{onclick}.}
 
-\item{icon}{Tag. An icon before the text, replacing the category default.}
+\item{icon}{an \code{htmltools::tag}, default \code{NULL}. An icon before the text, replacing the
+category's icon.}
 
-\item{id}{String. The toaster's ID. Defaults to \code{"toaster"}.}
+\item{id}{a character scalar, default \code{"toaster"}. The toaster's ID.}
 
-\item{align}{String. Where toasts stack. One of \code{"start"}, \code{"center"} or
-\code{"end"} (default).}
+\item{align}{a character scalar, default \code{"end"}. Where toasts stack. One of
+\code{"start"}, \code{"center"}, or \code{"end"}.}
 
-\item{label}{String. The button's label.}
+\item{label}{a character scalar. The button's label.}
 
-\item{get}{String. A URL that returns a \code{\link[=bc_toast]{bc_toast()}}.}
+\item{get}{a character scalar. A URL that returns a \code{\link[=bc_toast]{bc_toast()}}.}
 
-\item{toaster}{String. CSS selector of the \code{\link[=bc_toaster]{bc_toaster()}} to add the toast
-to. Defaults to \code{"#toaster"}.}
+\item{toaster}{a character scalar, default \code{"#toaster"}. CSS selector of the
+\code{\link[=bc_toaster]{bc_toaster()}} to add the toast to.}
 
-\item{variant}{String. The button variant, as in \code{\link[=bc_button]{bc_button()}}. Defaults to
-\code{"outline"}.}
+\item{variant}{a character scalar, default \code{"outline"}. The button variant,
+as in \code{\link[=bc_button]{bc_button()}}.}
 
-\item{size}{String. The button size, as in \code{\link[=bc_button]{bc_button()}}. Defaults to
-\code{"default"}.}
+\item{size}{a character scalar, default \code{"default"}. The button size, as in
+\code{\link[=bc_button]{bc_button()}}.}
 }
 \value{
 An htmltools tag.

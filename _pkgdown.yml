@@ -3,13 +3,11 @@ template:
   bootstrap: 5
 reference:
   - title: Page layouts
-    desc: The shape a whole page takes.
     contents:
       - bc_page_sidebar
       - bc_page_navbar
       - bc_page
   - title: Serving Basecoat
-    desc: The stylesheet and scripts a page needs.
     contents:
       - bc_deps
       - bc_styles

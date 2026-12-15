@@ -24,34 +24,38 @@ bc_native_select_option(value, ..., label = NULL)
 bc_native_select_group(label, ...)
 }
 \arguments{
-\item{...}{For \code{bc_native_select()}, options from
+\item{...}{for \code{bc_native_select()}, options from
 \code{\link[=bc_native_select_option]{bc_native_select_option()}} and \code{\link[=bc_native_select_group]{bc_native_select_group()}}. For the other
 functions, extra tag attributes or content.}
 
-\item{label}{String or tag. The field label for \code{bc_native_select()}, the
-option text for \code{bc_native_select_option()}, or the group title for
-\code{bc_native_select_group()}.}
+\item{label}{a character scalar or \code{htmltools::tag}. For \code{bc_native_select()}, default
+\code{NULL}, the field label. For \code{bc_native_select_option()}, default \code{NULL},
+the option text. For \code{bc_native_select_group()}, the group title.}
 
-\item{id}{String. The select ID. Required when \code{label} is set.}
+\item{id}{a character scalar, default \code{NULL}. The select ID. Required when
+\code{label} is set.}
 
-\item{aria_label}{String. Accessible name for the select when there is no
-\code{label}.}
+\item{aria_label}{a character scalar, default \code{NULL}. Accessible name for
+the select when there is no \code{label}.}
 
-\item{placeholder}{String. Text of a blank first option, such as
-\code{"Select a fruit"}.}
+\item{placeholder}{a character scalar, default \code{NULL}. Text of a blank first
+option, such as \code{"Select a fruit"}.}
 
-\item{size}{String. \code{"default"} or \code{"sm"}.}
+\item{size}{a character scalar, default \code{"default"}. Either \code{"default"} or
+\code{"sm"}.}
 
-\item{description}{String or tag. Helper text shown under the select.}
+\item{description}{a character scalar or \code{htmltools::tag}, default \code{NULL}. Helper text
+shown under the select.}
 
-\item{name}{String. The input name. Defaults to \code{id}.}
+\item{name}{a character scalar, default \code{id}. The input name.}
 
-\item{disabled}{Bool. Whether the input is disabled. Defaults to \code{FALSE}.}
+\item{disabled}{a logical scalar, default \code{FALSE}. Whether the input is
+disabled.}
 
-\item{invalid}{Bool. Whether to show the invalid state. Defaults to
-\code{FALSE}.}
+\item{invalid}{a logical scalar, default \code{FALSE}. Whether to show the
+invalid state.}
 
-\item{value}{String. The option's value.}
+\item{value}{a character scalar. The option's value.}
 }
 \value{
 An htmltools tag.

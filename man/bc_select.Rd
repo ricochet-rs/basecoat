@@ -19,35 +19,40 @@ bc_select(
 )
 }
 \arguments{
-\item{...}{Options from \code{\link[=bc_select_option]{bc_select_option()}}, or a character vector of
+\item{...}{options from \code{\link[=bc_select_option]{bc_select_option()}}, or a character vector of
 values. For custom content, pass a tag with \code{role = "option"}.}
 
-\item{placeholder}{String. Text shown while nothing is chosen.}
+\item{placeholder}{a character scalar, default \code{NULL}. Text shown while
+nothing is chosen.}
 
-\item{name}{String. The form field name. Defaults to \code{id}.}
+\item{name}{a character scalar, default \code{NULL}. The form field name. When
+\code{NULL}, \code{id} is used.}
 
-\item{id}{String. The select's ID. Defaults to a random ID.}
+\item{id}{a character scalar, default \code{NULL}. The select's ID. When \code{NULL},
+a random ID is used.}
 
-\item{selected}{Character vector. The starting value, or values when
-\code{multiple = TRUE}. Without it, a single select with no \code{placeholder}
-starts on its first option.}
+\item{selected}{a character vector, default \code{NULL}. The starting value, or
+values when \code{multiple = TRUE}. When \code{NULL}, a single select with no
+\code{placeholder} starts on its first option.}
 
-\item{disabled}{Bool. Whether the select is disabled. Defaults to \code{FALSE}.}
+\item{disabled}{a logical scalar, default \code{FALSE}. Whether the select is
+disabled.}
 
-\item{invalid}{Bool. Whether to show the invalid state. Defaults to
-\code{FALSE}.}
+\item{invalid}{a logical scalar, default \code{FALSE}. Whether to show the
+invalid state.}
 
-\item{multiple}{Bool. Whether the user can select several options. Defaults
-to \code{FALSE}.}
+\item{multiple}{a logical scalar, default \code{FALSE}. Whether the user can
+select several options.}
 
-\item{close_on_select}{Bool. Whether selecting an option closes the list.
-Defaults to \code{TRUE} for a single select and \code{FALSE} for a multiple one.}
+\item{close_on_select}{a logical scalar, default \code{!multiple}. Whether
+selecting an option closes the list.}
 
-\item{class}{Character vector. CSS classes for the select button. Set the
-width here, such as \code{w-full}. Defaults to \verb{w-[180px]}.}
+\item{class}{a character vector, default \code{NULL}. CSS classes for the select
+button. Set the width here, such as \code{w-full}. When \code{NULL}, the width is
+\verb{w-[180px]}.}
 
-\item{aria_label}{String. Accessible name for the select. Set it when there
-is no visible label.}
+\item{aria_label}{a character scalar, default \code{NULL}. Accessible name for
+the select. Set it when there is no visible label.}
 }
 \value{
 An htmltools tag.

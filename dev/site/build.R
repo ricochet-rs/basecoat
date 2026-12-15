@@ -46,7 +46,8 @@ icon <- function(name, size = "1.15rem", weight = "regular") {
   svg <- sub(
     "<svg ",
     sprintf('<svg width="%s" height="%s" aria-hidden="true" ', size, size),
-    svg
+    svg,
+    fixed = TRUE
   )
   HTML(svg)
 }
@@ -191,9 +192,6 @@ anchor_headings <- function(html) {
   toc <- list()
   seen <- character()
 
-  out <- gsub("<h([23])>(.*?)</h\\1>", "\\1\x01\\2\x01", html, perl = TRUE)
-  parts <- strsplit(out, "\x01", fixed = TRUE)[[1]]
-
   rebuilt <- html
   m <- gregexpr("<h([23])>(.*?)</h\\1>", html, perl = TRUE)
   hits <- regmatches(html, m)[[1]]
@@ -267,7 +265,7 @@ strip_frontmatter <- function(lines) {
   if (!length(lines) || !grepl("^---\\s*$", lines[1])) {
     return(lines)
   }
-  close <- which(grepl("^---\\s*$", lines))[2]
+  close <- grep("^---\\s*$", lines)[2]
   if (is.na(close)) lines else lines[-seq_len(close)]
 }
 
@@ -276,7 +274,7 @@ frontmatter <- function(path) {
   if (!length(lines) || !grepl("^---\\s*$", lines[1])) {
     return(list())
   }
-  close <- which(grepl("^---\\s*$", lines))[2]
+  close <- grep("^---\\s*$", lines)[2]
   if (is.na(close)) {
     return(list())
   }
@@ -293,7 +291,7 @@ description_of <- function(md, html = TRUE) {
   }
   rest <- lines[(at[1] + 1):length(lines)]
   rest <- rest[cumsum(nzchar(rest)) > 0]
-  stop_at <- which(grepl("^## ", rest))
+  stop_at <- which(startsWith(rest, "## "))
   if (length(stop_at)) {
     rest <- rest[seq_len(stop_at[1] - 1)]
   }
@@ -607,8 +605,11 @@ write_page <- function(
   # knit_print.bc_tag attaches bc_deps() to every component, so a page with
   # rendered examples carries that dependency and would pin the default pack
   # on top of whatever the switcher chose. Only the scripts are wanted here.
+  # An example's own theme would recolor the whole page, so those go too.
   deps <- Filter(
-    function(d) !identical(d$name, "basecoat"),
+    function(d) {
+      !identical(d$name, "basecoat") && !startsWith(d$name, "basecoat-theme-")
+    },
     resolveDependencies(findDependencies(page))
   )
   deps <- lapply(deps, copyDependencyToDir, file.path(OUT, "deps"), FALSE)
@@ -752,7 +753,11 @@ build_articles <- function(articles) {
     parsed <- render_md(knit$md)
     body <- attachDependencies(parsed$html, knit$deps)
 
-    write_md(file.path(OUT, "articles", paste0(a$slug, ".md")), a$title, knit$md)
+    write_md(
+      file.path(OUT, "articles", paste0(a$slug, ".md")),
+      a$title,
+      knit$md
+    )
     write_page(
       file.path(OUT, "articles", paste0(a$slug, ".html")),
       title = paste0(a$title, " — basecoat"),
@@ -865,28 +870,38 @@ reference_md <- function(cfg, topics, prefix = "") {
   }
 
   unlist(lapply(cfg$reference, function(sec) {
-    slugs <- unique(unlist(lapply(sec$contents, function(n) find_topic(n)$slug)))
+    slugs <- unique(unlist(lapply(sec$contents, function(n) {
+      find_topic(n)$slug
+    })))
     c(
       "",
       paste("###", sec$title),
       "",
-      vapply(slugs, function(s) {
-        t <- by_slug[[s]]
-        summary <- gsub(
-          "\\]\\(([^):#/]+)\\.qmd\\)",
-          paste0("](", prefix, "\\1.md)"),
-          t$summary
-        )
-        sprintf("- [%s](%s%s.md): %s", t$title, prefix, s, summary)
-      }, character(1))
+      vapply(
+        slugs,
+        function(s) {
+          t <- by_slug[[s]]
+          summary <- gsub(
+            "\\]\\(([^):#/]+)\\.qmd\\)",
+            paste0("](", prefix, "\\1.md)"),
+            t$summary
+          )
+          sprintf("- [%s](%s%s.md): %s", t$title, prefix, s, summary)
+        },
+        character(1)
+      )
     )
   }))
 }
 
 articles_md <- function(articles, prefix = "") {
-  vapply(articles, function(a) {
-    sprintf("- [%s](%s%s.md)", a$title, prefix, a$slug)
-  }, character(1))
+  vapply(
+    articles,
+    function(a) {
+      sprintf("- [%s](%s%s.md)", a$title, prefix, a$slug)
+    },
+    character(1)
+  )
 }
 
 build_llms <- function(cfg, topics, articles) {

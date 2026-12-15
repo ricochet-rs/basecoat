@@ -1,7 +1,11 @@
 test_that("a single select with no placeholder starts on its first option", {
   html <- format(bc_select("apple", "pear", id = "fruit"))
 
-  expect_match(html, '<input type="hidden" name="fruit" value="apple"/>', fixed = TRUE)
+  expect_match(
+    html,
+    '<input type="hidden" name="fruit" value="apple"/>',
+    fixed = TRUE
+  )
   expect_match(html, 'data-value="apple" aria-selected="true"', fixed = TRUE)
 })
 

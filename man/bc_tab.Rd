@@ -7,14 +7,15 @@
 bc_tab(..., id = NULL, label, disabled = FALSE)
 }
 \arguments{
-\item{...}{Panel content.}
+\item{...}{panel content.}
 
-\item{id}{String. Not used. \code{\link[=bc_tabs]{bc_tabs()}} sets the panel IDs from its own
-\code{id}.}
+\item{id}{a character scalar, default \code{NULL}. Not used. \code{\link[=bc_tabs]{bc_tabs()}} sets the
+panel IDs from its own \code{id}.}
 
-\item{label}{String. The tab's label.}
+\item{label}{a character scalar. The tab's label.}
 
-\item{disabled}{Bool. Whether the tab is disabled. Defaults to \code{FALSE}.}
+\item{disabled}{a logical scalar, default \code{FALSE}. Whether the tab is
+disabled.}
 }
 \value{
 A list for \code{\link[=bc_tabs]{bc_tabs()}}.

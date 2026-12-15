@@ -13,8 +13,9 @@ bc_badge_variants <- c(
 #'
 #' Create a small inline status label.
 #'
-#' @param ... Tag attributes and content, such as the label text.
-#' @param variant String. One of `r toString(bc_badge_variants)`.
+#' @param ... tag attributes and content, such as the label text.
+#' @param variant a character scalar, default `"default"`. One of
+#'   `r toString(bc_badge_variants)`.
 #' @return An htmltools tag.
 #' @export
 #' @examples

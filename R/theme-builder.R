@@ -38,14 +38,15 @@ bc_scalar_tokens <- c("font-sans", "font-mono", "radius")
 #' Create an HTML page where you build a light and dark theme and download
 #' it as CSS.
 #'
-#' @param style String or `NULL`. The style to start from, `"ricochet"` or one
-#'   of [bc_styles]. `NULL` uses `"ricochet"`.
-#' @param back String or `NULL`. URL for the back link in the sidebar. `NULL`
-#'   hides it.
-#' @param file String. Path of the HTML file to write. Defaults to a temporary
-#'   file.
-#' @param browse Bool. Whether to open the page in a browser. Defaults to
-#'   `interactive()`.
+#' @param style a character scalar, default `NULL`. The style to start from,
+#'   `"ricochet"` or one of [bc_styles]. When `NULL`, `"ricochet"` is used.
+#' @param back a character scalar, default
+#'   `"https://github.com/ricochet-rs/basecoat"`. URL for the back link in the
+#'   sidebar. Use `NULL` to hide it.
+#' @param file a character scalar, default a temporary file. Path of the HTML
+#'   file to write.
+#' @param browse a logical scalar, default `interactive()`. Whether to open the
+#'   page in a browser.
 #' @return The path, invisibly.
 #' @seealso [bc_theme()]
 #' @export
@@ -665,15 +666,15 @@ theme_builder_preview <- function() {
 theme_builder_script <- function() {
   # Pasted in rather than interpolated: the body is past sprintf's format
   # length.
-  array <- function(x) paste0("[", toString(paste0('"', x, '"')), "]")
+  js_array <- function(x) paste0("[", toString(paste0('"', x, '"')), "]")
 
   HTML(paste0(
     "
 const TOKENS = ",
-    array(unlist(bc_token_groups, use.names = FALSE)),
+    js_array(unlist(bc_token_groups, use.names = FALSE)),
     ";
 const SCALARS = ",
-    array(bc_scalar_tokens),
+    js_array(bc_scalar_tokens),
     ";",
     '
 const ALL = TOKENS.concat(SCALARS);

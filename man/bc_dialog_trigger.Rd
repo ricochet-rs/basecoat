@@ -7,12 +7,13 @@
 bc_dialog_trigger(dialog_id, ..., aria_label = NULL)
 }
 \arguments{
-\item{dialog_id}{String. The ID of the dialog to open.}
+\item{dialog_id}{a character scalar. The ID of the dialog to open.}
 
-\item{...}{Tag attributes and content, such as the label.}
+\item{...}{tag attributes and content, such as the label.}
 
-\item{aria_label}{String. Accessible name for the button. Set it when the
-button has no visible text, such as an icon-only button.}
+\item{aria_label}{a character scalar, default \code{NULL}. Accessible name for
+the button. Set it when the button has no visible text, such as an
+icon-only button.}
 }
 \value{
 An htmltools tag.

@@ -7,9 +7,10 @@
 bc_badge(..., variant = "default")
 }
 \arguments{
-\item{...}{Tag attributes and content, such as the label text.}
+\item{...}{tag attributes and content, such as the label text.}
 
-\item{variant}{String. One of default, secondary, destructive, outline, ghost.}
+\item{variant}{a character scalar, default \code{"default"}. One of
+default, secondary, destructive, outline, ghost.}
 }
 \value{
 An htmltools tag.

@@ -16,25 +16,28 @@ bc_code_block(
 )
 }
 \arguments{
-\item{code}{Character vector. The code, one element per line or a single
+\item{code}{a character vector. The code, one element per line or a single
 string with line breaks.}
 
-\item{title}{String or tag. A filename or title shown above the code.}
+\item{title}{a character scalar or \code{htmltools::tag}, default \code{NULL}. A filename or title
+shown above the code.}
 
-\item{copy}{Bool. Show a button that copies the code. Defaults to \code{TRUE}.}
+\item{copy}{a logical scalar, default \code{TRUE}. Show a button that copies the
+code.}
 
-\item{line_numbers}{Bool. Number each line. Defaults to \code{FALSE}.}
+\item{line_numbers}{a logical scalar, default \code{FALSE}. Number each line.}
 
-\item{wrap}{Bool. Wrap long lines instead of scrolling. Defaults to
-\code{FALSE}.}
+\item{wrap}{a logical scalar, default \code{FALSE}. Wrap long lines instead of
+scrolling.}
 
-\item{label}{String. The accessible name of the code. Defaults to \code{title}
-when it is a string, otherwise \code{"Code"}.}
+\item{label}{a character scalar, default \code{NULL}. The accessible name of the
+code. When \code{NULL}, \code{title} is used when it is a string, otherwise
+\code{"Code"}.}
 
-\item{size}{String. \code{"default"}, or \code{"sm"} for a more compact block, such as
-output inside a \code{\link[=bc_trace_step]{bc_trace_step()}}.}
+\item{size}{a character scalar, default \code{"default"}. Use \code{"sm"} for a more
+compact block, such as output inside a \code{\link[=bc_trace_step]{bc_trace_step()}}.}
 
-\item{class}{Character vector. Extra CSS classes.}
+\item{class}{a character vector, default \code{NULL}. Extra CSS classes.}
 }
 \value{
 An htmltools tag.

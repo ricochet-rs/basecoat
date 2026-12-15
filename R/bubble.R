@@ -12,15 +12,17 @@ bc_bubble_variants <- c(
 #'
 #' Show a piece of conversation in a message bubble, with optional reactions.
 #'
-#' @param ... Bubble content. A string becomes a paragraph.
-#' @param variant String. One of `r toString(bc_bubble_variants)`. The default
-#'   uses the theme's primary color.
-#' @param align String. `"start"` (default) for an incoming bubble or `"end"`
-#'   for an outgoing one.
-#' @param reactions Character vector or `NULL`. Reactions shown on the edge of
-#'   the bubble, such as emoji.
-#' @param reactions_label String or `NULL`. A description of the reactions for
-#'   screen readers. Defaults to the reactions themselves.
+#' @param ... bubble content. A string becomes a paragraph.
+#' @param variant a character scalar, default `"default"`. One of
+#'   `r toString(bc_bubble_variants)`. `"default"` uses the theme's primary
+#'   color.
+#' @param align a character scalar, default `"start"`. Use `"start"` for an
+#'   incoming bubble or `"end"` for an outgoing one.
+#' @param reactions a character vector, default `NULL`. Reactions shown on the
+#'   edge of the bubble, such as emoji.
+#' @param reactions_label a character scalar, default `NULL`. A description of
+#'   the reactions for screen readers. When `NULL`, the reactions themselves
+#'   are used.
 #' @return An htmltools tag.
 #' @details
 #' Use `bc_bubble()` on its own or inside a [bc_message()], which adds the

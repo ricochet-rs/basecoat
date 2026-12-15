@@ -2,12 +2,12 @@
 #'
 #' Create a row of application menus, such as File, Edit, and View.
 #'
-#' @param ... For `bc_menubar()`, menus from `bc_menubar_menu()`. For
+#' @param ... for `bc_menubar()`, menus from `bc_menubar_menu()`. For
 #'   `bc_menubar_menu()`, menu items from [bc_dropdown_item()],
 #'   [bc_dropdown_checkbox()], [bc_dropdown_radio()], [bc_dropdown_group()],
 #'   and [bc_dropdown_separator()]. A string becomes a [bc_dropdown_item()].
-#' @param label String. The menu bar's accessible name.
-#' @param class Character vector. Extra CSS classes.
+#' @param label a character scalar. The menu bar's accessible name.
+#' @param class a character vector, default `NULL`. Extra CSS classes.
 #' @return An htmltools tag.
 #' @details
 #' Use [bc_navigation_menu()] for links around a website. A menu bar is for
@@ -45,10 +45,11 @@ bc_menubar <- function(..., label, class = NULL) {
 }
 
 #' @rdname bc_menubar
-#' @param title String. The label of the menu's button.
-#' @param align String. `"start"` (default) or `"end"`. Use `"end"` for a menu
+#' @param title a character scalar. The label of the menu's button.
+#' @param align a character scalar, default `"start"`. Use `"end"` for a menu
 #'   near the right edge of the page.
-#' @param id String. The menu's ID. Defaults to a random ID.
+#' @param id a character scalar, default `NULL`. The menu's ID. When `NULL`, a
+#'   random ID is used.
 #' @export
 bc_menubar_menu <- function(title, ..., align = "start", id = NULL) {
   check_string(title, allow_empty = FALSE)

@@ -8,19 +8,22 @@ bc_native_select_sizes <- c("default", "sm")
 #'
 #' Create a browser-native select with an optional label and helper text.
 #'
-#' @param ... For `bc_native_select()`, options from
+#' @param ... for `bc_native_select()`, options from
 #'   [bc_native_select_option()] and [bc_native_select_group()]. For the other
 #'   functions, extra tag attributes or content.
-#' @param label String or tag. The field label for `bc_native_select()`, the
-#'   option text for `bc_native_select_option()`, or the group title for
-#'   `bc_native_select_group()`.
-#' @param id String. The select ID. Required when `label` is set.
-#' @param aria_label String. Accessible name for the select when there is no
-#'   `label`.
-#' @param placeholder String. Text of a blank first option, such as
-#'   `"Select a fruit"`.
-#' @param size String. `"default"` or `"sm"`.
-#' @param description String or tag. Helper text shown under the select.
+#' @param label a character scalar or `htmltools::tag`. For `bc_native_select()`, default
+#'   `NULL`, the field label. For `bc_native_select_option()`, default `NULL`,
+#'   the option text. For `bc_native_select_group()`, the group title.
+#' @param id a character scalar, default `NULL`. The select ID. Required when
+#'   `label` is set.
+#' @param aria_label a character scalar, default `NULL`. Accessible name for
+#'   the select when there is no `label`.
+#' @param placeholder a character scalar, default `NULL`. Text of a blank first
+#'   option, such as `"Select a fruit"`.
+#' @param size a character scalar, default `"default"`. Either `"default"` or
+#'   `"sm"`.
+#' @param description a character scalar or `htmltools::tag`, default `NULL`. Helper text
+#'   shown under the select.
 #' @return An htmltools tag.
 #' @details
 #' Needs a `label` or an `aria_label`, not both.
@@ -113,7 +116,7 @@ bc_native_select <- function(
 }
 
 #' @rdname bc_native_select
-#' @param value String. The option's value.
+#' @param value a character scalar. The option's value.
 #' @export
 bc_native_select_option <- function(value, ..., label = NULL) {
   check_string(value, allow_empty = TRUE)

@@ -13,16 +13,19 @@ bc_scroll_area(
 )
 }
 \arguments{
-\item{...}{Tag attributes and content.}
+\item{...}{tag attributes and content.}
 
-\item{size}{String. \code{"default"} or \code{"sm"} for a smaller scrollbar.}
+\item{size}{a character scalar, default \code{"default"}. Use \code{"sm"} for a
+smaller scrollbar.}
 
-\item{overflow}{String. Which way the content scrolls. One of \code{"auto"}
-(default), \code{"x"}, or \code{"y"}.}
+\item{overflow}{a character scalar, default \code{"auto"}. Which way the content
+scrolls. One of \code{"auto"}, \code{"x"}, or \code{"y"}.}
 
-\item{class}{String. Extra CSS classes, such as a height (\code{h-72}).}
+\item{class}{a character scalar, default \code{NULL}. Extra CSS classes, such as
+a height (\code{h-72}).}
 
-\item{aria_label}{String. Accessible name for the scroll area.}
+\item{aria_label}{a character scalar, default \code{NULL}. Accessible name for
+the scroll area.}
 }
 \value{
 An htmltools tag.

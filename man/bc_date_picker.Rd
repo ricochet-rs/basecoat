@@ -20,39 +20,41 @@ bc_date_picker(
 )
 }
 \arguments{
-\item{id}{String. The date picker's ID and form name. With
+\item{id}{a character scalar. The date picker's ID and form name. With
 \code{\link[=bc_shiny_deps]{bc_shiny_deps()}}, \code{input$id} is the selected date, or two dates for a
 range.}
 
-\item{label}{String or \code{NULL}. A label shown above the button.}
+\item{label}{a character scalar, default \code{NULL}. A label shown above the
+button.}
 
-\item{value}{Date or string, or \code{NULL}. The selected date as a \code{Date} or a
-\code{"YYYY-MM-DD"} string, or two for a range.}
+\item{value}{a \code{Date} or character vector, default \code{NULL}. The selected date
+as a \code{Date} or a \code{"YYYY-MM-DD"} string, or two for a range.}
 
-\item{range}{Bool. Choose a start and an end date. Defaults to \code{FALSE}.}
+\item{range}{a logical scalar, default \code{FALSE}. Choose a start and an end
+date.}
 
-\item{placeholder}{String. Text on the button before a date is chosen.
-Defaults to \code{"Select a date"}.}
+\item{placeholder}{a character scalar, default \code{"Select a date"}. Text on
+the button before a date is chosen.}
 
-\item{format}{String. How the chosen date is written on the button, in
-Flatpickr's formatting tokens. Defaults to \code{"F j, Y"}, as in
-"January 5, 2026".}
+\item{format}{a character scalar, default \code{"F j, Y"}. How the chosen date
+is written on the button, in Flatpickr's formatting tokens. The default
+writes "January 5, 2026".}
 
-\item{min, max}{Date or string, or \code{NULL}. The earliest and latest dates that
-can be chosen.}
+\item{min, max}{a \code{Date} or character scalar, default \code{NULL}. The earliest and
+latest dates that can be chosen.}
 
-\item{months}{Integer. How many months to show side by side. Defaults to
-\code{1}.}
+\item{months}{a scalar integer, default \code{1}. How many months to show side
+by side.}
 
-\item{dropdowns}{Bool. Choose the month from a dropdown and type the year,
-which makes it quicker to jump far away, as for a date of birth.
-Defaults to \code{FALSE}.}
+\item{dropdowns}{a logical scalar, default \code{FALSE}. Choose the month from a
+dropdown and type the year, which makes it quicker to jump far away, as
+for a date of birth.}
 
-\item{stay_open}{Bool. Keep the calendar open after a date is chosen.
-Defaults to \code{FALSE}.}
+\item{stay_open}{a logical scalar, default \code{FALSE}. Keep the calendar open
+after a date is chosen.}
 
-\item{align}{String. Alignment of the calendar under the button. One of
-\code{"start"} (default), \code{"center"}, or \code{"end"}.}
+\item{align}{a character scalar, default \code{"start"}. Alignment of the
+calendar under the button. One of \code{"start"}, \code{"center"}, or \code{"end"}.}
 }
 \value{
 An htmltools tag.

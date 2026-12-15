@@ -9,13 +9,15 @@ bc_avatar_sizes <- c("default", "sm", "lg")
 #'
 #' Create a small round image with an initials fallback.
 #'
-#' @param ... Tag attributes and content.
-#' @param src String. The image URL, or `NULL` for initials only.
-#' @param alt String. Alt text for the image.
-#' @param fallback String. Initials or short text shown when the image is
-#'   missing.
-#' @param size String. One of `r toString(bc_avatar_sizes)`.
-#' @param badge A [bc_avatar_badge()], or `NULL`.
+#' @param ... tag attributes and content.
+#' @param src a character scalar, default `NULL`. The image URL. When `NULL`,
+#'   only the initials are shown.
+#' @param alt a character scalar, default `NULL`. Alt text for the image.
+#' @param fallback a character scalar, default `NULL`. Initials or short text
+#'   shown when the image is missing.
+#' @param size a character scalar, default `"default"`. One of
+#'   `r toString(bc_avatar_sizes)`.
+#' @param badge a [bc_avatar_badge()], default `NULL`.
 #' @return An htmltools tag.
 #' @export
 #' @examples
@@ -46,7 +48,8 @@ bc_avatar <- function(
 }
 
 #' @rdname bc_avatar
-#' @param count Text or an icon shown after the last avatar, or `NULL`.
+#' @param count a character scalar or `htmltools::tag`, default `NULL`. Text or an icon
+#'   shown after the last avatar.
 #' @export
 #' @examples
 #'

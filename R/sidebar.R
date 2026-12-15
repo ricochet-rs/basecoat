@@ -16,21 +16,22 @@ bc_sidebar_id <- function(prefix) {
 #'
 #' Create a collapsible sidebar for navigation.
 #'
-#' @param ... For `bc_sidebar()`, sidebar content such as
+#' @param ... for `bc_sidebar()`, sidebar content such as
 #'   [bc_sidebar_group()] and [bc_sidebar_separator()]. It scrolls when tall.
-#' @param side String. The side of the page, `"left"` (default) or `"right"`.
-#' @param header Tag or `NULL`. Content for the top of the sidebar, such as a
-#'   logo or workspace picker.
-#' @param footer Tag or `NULL`. Content for the bottom of the sidebar, such as
-#'   an account menu.
-#' @param aria_label String. Accessible name for the sidebar. Defaults to
-#'   `"Sidebar navigation"`.
-#' @param initial_open Bool or `NULL`. Whether the sidebar starts open on wide
-#'   screens.
-#' @param initial_mobile_open Bool or `NULL`. Whether the sidebar starts open
-#'   on small screens.
-#' @param breakpoint String or `NULL`. The screen width below which the
-#'   sidebar switches to its mobile layout, such as `"48rem"`.
+#' @param side a character scalar, default `"left"`. The side of the page,
+#'   `"left"` or `"right"`.
+#' @param header an `htmltools::tag`, default `NULL`. Content for the top of the sidebar, such
+#'   as a logo or workspace picker.
+#' @param footer an `htmltools::tag`, default `NULL`. Content for the bottom of the sidebar,
+#'   such as an account menu.
+#' @param aria_label a character scalar, default `"Sidebar navigation"`.
+#'   Accessible name for the sidebar.
+#' @param initial_open a logical scalar, default `NULL`. Whether the sidebar
+#'   starts open on wide screens.
+#' @param initial_mobile_open a logical scalar, default `NULL`. Whether the
+#'   sidebar starts open on small screens.
+#' @param breakpoint a character scalar, default `NULL`. The screen width below
+#'   which the sidebar switches to its mobile layout, such as `"48rem"`.
 #' @return An htmltools tag.
 #' @export
 #' @examples
@@ -92,11 +93,11 @@ bc_sidebar <- function(
 }
 
 #' @rdname bc_sidebar
-#' @param title String. The group title, also used as its accessible name.
-#' @param id String or `NULL`. The ID. `bc_sidebar_group()` and
-#'   `bc_sidebar_submenu()` use a random ID when `NULL`. With [bc_shiny_deps()],
+#' @param title a character scalar. The group title, also used as its accessible name.
+#' @param id a character scalar, default `NULL`. The ID. `bc_sidebar_group()`
+#'   and `bc_sidebar_submenu()` use a random ID when `NULL`. With [bc_shiny_deps()],
 #'   `input$id` is `TRUE` while a `bc_sidebar()` given an `id` is open.
-#' @param ... For `bc_sidebar_group()` and `bc_sidebar_submenu()`, items such
+#' @param ... for `bc_sidebar_group()` and `bc_sidebar_submenu()`, items such
 #'   as [bc_sidebar_item()]. For `bc_sidebar_item()`, extra tag attributes.
 #' @export
 #' @examples
@@ -122,18 +123,23 @@ bc_sidebar_group <- function(title, ..., id = NULL) {
 }
 
 #' @rdname bc_sidebar
-#' @param label String. Text shown on the item or submenu.
-#' @param href String or `NULL`. A link URL. `NULL` makes a button.
-#' @param icon Tag or `NULL`. An icon shown before the label, such as one from
-#'   the phosphoricons package.
-#' @param variant String. One of `r toString(bc_sidebar_variants)`.
-#' @param size String. One of `r toString(bc_sidebar_sizes)`.
-#' @param active Bool. Highlight the item as active. Defaults to `FALSE`.
-#' @param disabled Bool. Whether the item is disabled. Defaults to `FALSE`.
-#' @param aria_current Bool. Mark the item as the current page for screen
-#'   readers. Defaults to `FALSE`.
-#' @param keep_mobile_open Bool. Keep the mobile sidebar open when the item is
-#'   clicked. Defaults to `FALSE`.
+#' @param label a character scalar. Text shown on the item or submenu.
+#' @param href a character scalar, default `NULL`. A link URL. When `NULL`, the
+#'   item is a button.
+#' @param icon an `htmltools::tag`, default `NULL`. An icon shown before the label, such as one
+#'   from [phosphoricons](https://dreamrs.github.io/phosphoricons/).
+#' @param variant a character scalar, default `"default"`. One of
+#'   `r toString(bc_sidebar_variants)`.
+#' @param size a character scalar, default `"default"`. One of
+#'   `r toString(bc_sidebar_sizes)`.
+#' @param active a logical scalar, default `FALSE`. Highlight the item as
+#'   active.
+#' @param disabled a logical scalar, default `FALSE`. Whether the item is
+#'   disabled.
+#' @param aria_current a logical scalar, default `FALSE`. Mark the item as the
+#'   current page for screen readers.
+#' @param keep_mobile_open a logical scalar, default `FALSE`. Keep the mobile
+#'   sidebar open when the item is clicked.
 #' @export
 #' @examples
 #'

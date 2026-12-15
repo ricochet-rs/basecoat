@@ -19,10 +19,10 @@ bc_card_footer(...)
 bc_card_action(...)
 }
 \arguments{
-\item{...}{Tag attributes and content. Pass \code{data-size = "sm"} to
+\item{...}{tag attributes and content. Pass \code{data-size = "sm"} to
 \code{\link[=bc_card]{bc_card()}} for a denser card.}
 
-\item{title}{String or tag. The card title, shown as a heading.}
+\item{title}{a character scalar or \code{htmltools::tag}. The card title, shown as a heading.}
 }
 \value{
 An htmltools tag.

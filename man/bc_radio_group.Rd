@@ -14,19 +14,21 @@ bc_radio_group(
 )
 }
 \arguments{
-\item{...}{Radio buttons from \code{\link[=bc_radio]{bc_radio()}}.}
+\item{...}{radio buttons from \code{\link[=bc_radio]{bc_radio()}}.}
 
-\item{name}{String. The form field name for the group.}
+\item{name}{a character scalar. The form field name for the group.}
 
-\item{label}{String. Accessible name for the group. Defaults to \code{name}.}
+\item{label}{a character scalar, default \code{name}. Accessible name for the
+group.}
 
-\item{id}{String. The group ID. Defaults to \code{name}. With
+\item{id}{a character scalar, default \code{name}. The group ID. With
 \code{\link[=bc_shiny_deps]{bc_shiny_deps()}}, the selected value is \code{input$id}.}
 
-\item{disabled}{Bool. Whether the group is disabled. Defaults to \code{FALSE}.}
+\item{disabled}{a logical scalar, default \code{FALSE}. Whether the group is
+disabled.}
 
-\item{invalid}{Bool. Whether to show the invalid state. Defaults to
-\code{FALSE}.}
+\item{invalid}{a logical scalar, default \code{FALSE}. Whether to show the
+invalid state.}
 }
 \value{
 An htmltools tag.

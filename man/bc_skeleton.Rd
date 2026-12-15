@@ -7,7 +7,7 @@
 bc_skeleton(...)
 }
 \arguments{
-\item{...}{Tag attributes and content. Set the size with classes, such as
+\item{...}{tag attributes and content. Set the size with classes, such as
 \verb{h-4 w-full}.}
 }
 \value{

@@ -38,51 +38,57 @@ bc_command_group(title, ...)
 bc_command_separator()
 }
 \arguments{
-\item{...}{For \code{bc_command()} and \code{bc_command_group()}, items from
+\item{...}{for \code{bc_command()} and \code{bc_command_group()}, items from
 \code{\link[=bc_command_item]{bc_command_item()}}, \code{\link[=bc_command_group]{bc_command_group()}} and \code{\link[=bc_command_separator]{bc_command_separator()}}. A
 string becomes an item, and a list is passed to \code{\link[=bc_command_item]{bc_command_item()}} as its
 arguments. For \code{bc_command_item()}, extra tag attributes.}
 
-\item{id}{String. The ID. Defaults to a random ID.}
+\item{id}{a character scalar, default \code{NULL}. The ID. When \code{NULL}, a random
+ID is used.}
 
-\item{placeholder}{String. Placeholder text for the search input.}
+\item{placeholder}{a character scalar, default
+\code{"Type a command or search..."}. Placeholder text for the search input.}
 
-\item{empty}{String. Message shown when nothing matches the search.
-Defaults to \code{"No results found."}.}
+\item{empty}{a character scalar, default \code{"No results found."}. Message
+shown when nothing matches the search.}
 
-\item{label}{String. The item's label, also used as its search text.}
+\item{label}{a character scalar. The item's label, also used as its search text.}
 
-\item{dialog}{Bool. Show the menu in a modal opened by a button. Defaults to
-\code{FALSE}.}
+\item{dialog}{a logical scalar, default \code{FALSE}. Show the menu in a modal
+opened by a button.}
 
-\item{trigger}{String. The button's label when \code{dialog = TRUE}. Defaults to
-\code{"Open Menu"}.}
+\item{trigger}{a character scalar, default \code{NULL}. The button's label when
+\code{dialog = TRUE}. When \code{NULL}, the label is \code{"Open Menu"}.}
 
-\item{manual}{Bool. Turn off the built-in search so your app filters the
-items itself. Defaults to \code{FALSE}.}
+\item{manual}{a logical scalar, default \code{FALSE}. Turn off the built-in
+search so your app filters the items itself.}
 
-\item{icon}{Tag. An icon before the label.}
+\item{icon}{an \code{htmltools::tag}, default \code{NULL}. An icon before the label.}
 
-\item{shortcut}{String. A shortcut hint shown at the end of the item.}
+\item{shortcut}{a character scalar, default \code{NULL}. A shortcut hint shown at
+the end of the item.}
 
-\item{disabled}{Bool. Whether the item is disabled. Defaults to \code{FALSE}.}
+\item{disabled}{a logical scalar, default \code{FALSE}. Whether the item is
+disabled.}
 
-\item{href}{String. A link URL. When set, the item is a link.}
+\item{href}{a character scalar, default \code{NULL}. A link URL. When set, the
+item is a link.}
 
-\item{filter}{String. Search text to use instead of \code{label}.}
+\item{filter}{a character scalar, default \code{NULL}. Search text to use instead
+of \code{label}.}
 
-\item{keywords}{String. Extra search terms.}
+\item{keywords}{a character scalar, default \code{NULL}. Extra search terms.}
 
-\item{force}{Bool. Keep the item visible whatever the search. Defaults to
-\code{FALSE}.}
+\item{force}{a logical scalar, default \code{FALSE}. Keep the item visible
+whatever the search.}
 
-\item{keep_open}{Bool. Keep the menu open when the item is chosen. Defaults
-to \code{FALSE}.}
+\item{keep_open}{a logical scalar, default \code{FALSE}. Keep the menu open when
+the item is chosen.}
 
-\item{checked}{Bool. Show a check mark beside the item. Defaults to
-\code{FALSE}.}
+\item{checked}{a logical scalar, default \code{FALSE}. Show a check mark beside
+the item.}
 
-\item{title}{String. A group title shown above its items.}
+\item{title}{a character scalar. A group title shown above its items.}
 }
 \value{
 An htmltools tag. With \code{dialog = TRUE}, a tag list of the button and

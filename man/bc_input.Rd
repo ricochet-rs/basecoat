@@ -20,33 +20,37 @@ bc_input(
 )
 }
 \arguments{
-\item{...}{Extra tag attributes for the input.}
+\item{...}{extra tag attributes for the input.}
 
-\item{label}{String or tag. The label.}
+\item{label}{a character scalar or \code{htmltools::tag}, default \code{NULL}. The label.}
 
-\item{id}{String. The input ID. Required when \code{label} is set.}
+\item{id}{a character scalar, default \code{NULL}. The input ID. Required when
+\code{label} is set.}
 
-\item{type}{String. The input type, such as \code{"email"} or \code{"password"}.
-Defaults to \code{"text"}.}
+\item{type}{a character scalar, default \code{"text"}. The input type, such as
+\code{"email"} or \code{"password"}.}
 
-\item{placeholder}{String. Placeholder text.}
+\item{placeholder}{a character scalar, default \code{NULL}. Placeholder text.}
 
-\item{description}{String or tag. Helper text shown under the input. Needs
-a \code{label}.}
+\item{description}{a character scalar or \code{htmltools::tag}, default \code{NULL}. Helper text
+shown under the input. Needs a \code{label}.}
 
-\item{value}{String. The starting value.}
+\item{value}{a character scalar, default \code{NULL}. The starting value.}
 
-\item{name}{String. The input name. Defaults to \code{id}.}
+\item{name}{a character scalar, default \code{id}. The input name.}
 
-\item{required}{Bool. Whether the input is required. Defaults to \code{FALSE}.}
+\item{required}{a logical scalar, default \code{FALSE}. Whether the input is
+required.}
 
-\item{disabled}{Bool. Whether the input is disabled. Defaults to \code{FALSE}.}
+\item{disabled}{a logical scalar, default \code{FALSE}. Whether the input is
+disabled.}
 
-\item{invalid}{Bool. Whether to show the invalid state. Defaults to
-\code{FALSE}.}
+\item{invalid}{a logical scalar, default \code{FALSE}. Whether to show the
+invalid state.}
 
-\item{aria_label}{String. Accessible name for the input. Set it when there
-is no \code{label}, since a placeholder doesn't count.}
+\item{aria_label}{a character scalar, default \code{NULL}. Accessible name for
+the input. Set it when there is no \code{label}, since a placeholder does not
+count.}
 }
 \value{
 An htmltools tag.

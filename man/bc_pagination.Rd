@@ -19,21 +19,21 @@ bc_pagination_previous(label = "Previous", href = "#")
 bc_pagination_next(label = "Next", href = "#")
 }
 \arguments{
-\item{...}{For \code{bc_pagination()}, items from \code{bc_pagination_item()},
+\item{...}{for \code{bc_pagination()}, items from \code{bc_pagination_item()},
 \code{bc_pagination_previous()}, \code{bc_pagination_next()} and
 \code{bc_pagination_ellipsis()}. For \code{bc_pagination_item()}, extra tag
 attributes for the link.}
 
-\item{label}{String. For \code{bc_pagination()}, the accessible name, which
-defaults to \code{"pagination"}. For \code{bc_pagination_previous()} and
-\code{bc_pagination_next()}, the link text.}
+\item{label}{a character scalar. For \code{bc_pagination()}, default
+\code{"pagination"}, the accessible name. For \code{bc_pagination_previous()} and
+\code{bc_pagination_next()}, default \code{"Previous"} and \code{"Next"}, the link text.}
 
-\item{item}{String. The page label.}
+\item{item}{a character scalar. The page label.}
 
-\item{href}{String. The link URL. Defaults to \code{"#"}.}
+\item{href}{a character scalar, default \code{"#"}. The link URL.}
 
-\item{current}{Bool. Whether this is the current page, shown with the
-outline style. Defaults to \code{FALSE}.}
+\item{current}{a logical scalar, default \code{FALSE}. Whether this is the
+current page, shown with the outline style.}
 }
 \value{
 An htmltools tag.

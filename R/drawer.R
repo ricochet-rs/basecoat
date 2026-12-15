@@ -2,19 +2,21 @@
 #'
 #' Create a modal panel that slides in from the edge of the screen.
 #'
-#' @param ... Drawer content.
-#' @param id String. The drawer's ID. Defaults to a random ID. With
-#'   [bc_shiny_deps()], `input$id` is `TRUE` while the drawer is open when
-#'   `bc_drawer()` is given an `id`.
-#' @param side String. The edge the drawer slides from. One of `"bottom"`
-#'   (default), `"top"`, `"right"`, or `"left"`.
-#' @param trigger String. Label for a button that opens the drawer, or `NULL`
-#'   for no button. Defaults to `"Open Drawer"`.
-#' @param title String. A title shown above the content.
-#' @param description String. Text under the title, shown only with a
-#'   `title`.
-#' @param actions Tag or tag list. Buttons pinned below the content.
-#' @param class String. Extra CSS classes.
+#' @param ... drawer content.
+#' @param id a character scalar, default `NULL`. The drawer's ID. When `NULL`,
+#'   a random ID is used. With [bc_shiny_deps()], `input$id` is `TRUE` while
+#'   the drawer is open when `bc_drawer()` is given an `id`.
+#' @param side a character scalar, default `"bottom"`. The edge the drawer
+#'   slides from. One of `"bottom"`, `"top"`, `"right"`, or `"left"`.
+#' @param trigger a character scalar, default `"Open Drawer"`. Label for a
+#'   button that opens the drawer. Use `NULL` for no button.
+#' @param title a character scalar, default `NULL`. A title shown above the
+#'   content.
+#' @param description a character scalar, default `NULL`. Text under the
+#'   title, shown only with a `title`.
+#' @param actions an `htmltools::tag` or `htmltools::tagList`, default `NULL`. Buttons pinned below the
+#'   content.
+#' @param class a character scalar, default `NULL`. Extra CSS classes.
 #' @return A tag list of the button and the drawer. With `trigger = NULL`, an
 #'   htmltools tag.
 #' @export

@@ -2,12 +2,13 @@
 #'
 #' Create text that shows when you hover over or focus an element.
 #'
-#' @param ... The content the tooltip belongs to, and tag attributes.
-#' @param text String. The tooltip text.
-#' @param side String. Where the tooltip opens. One of `"top"` (default),
-#'   `"bottom"`, `"left"`, `"right"`, `"inline-start"`, or `"inline-end"`.
-#' @param align String. Alignment of the tooltip along that side. One of
-#'   `"start"`, `"center"` (default), or `"end"`.
+#' @param ... the content the tooltip belongs to, and tag attributes.
+#' @param text a character scalar. The tooltip text.
+#' @param side a character scalar, default `"top"`. Where the tooltip opens.
+#'   One of `"top"`, `"bottom"`, `"left"`, `"right"`, `"inline-start"`, or
+#'   `"inline-end"`.
+#' @param align a character scalar, default `"center"`. Alignment of the
+#'   tooltip along that side. One of `"start"`, `"center"`, or `"end"`.
 #' @return An htmltools tag.
 #' @export
 #' @examples

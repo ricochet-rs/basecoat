@@ -6,13 +6,13 @@
 #'
 #' Create a row of page links.
 #'
-#' @param ... For `bc_pagination()`, items from `bc_pagination_item()`,
+#' @param ... for `bc_pagination()`, items from `bc_pagination_item()`,
 #'   `bc_pagination_previous()`, `bc_pagination_next()` and
 #'   `bc_pagination_ellipsis()`. For `bc_pagination_item()`, extra tag
 #'   attributes for the link.
-#' @param label String. For `bc_pagination()`, the accessible name, which
-#'   defaults to `"pagination"`. For `bc_pagination_previous()` and
-#'   `bc_pagination_next()`, the link text.
+#' @param label a character scalar. For `bc_pagination()`, default
+#'   `"pagination"`, the accessible name. For `bc_pagination_previous()` and
+#'   `bc_pagination_next()`, default `"Previous"` and `"Next"`, the link text.
 #' @return An htmltools tag.
 #' @export
 #' @examples
@@ -39,10 +39,10 @@ bc_pagination <- function(..., label = "pagination") {
 }
 
 #' @rdname bc_pagination
-#' @param item String. The page label.
-#' @param href String. The link URL. Defaults to `"#"`.
-#' @param current Bool. Whether this is the current page, shown with the
-#'   outline style. Defaults to `FALSE`.
+#' @param item a character scalar. The page label.
+#' @param href a character scalar, default `"#"`. The link URL.
+#' @param current a logical scalar, default `FALSE`. Whether this is the
+#'   current page, shown with the outline style.
 #' @export
 bc_pagination_item <- function(item, href = "#", current = FALSE, ...) {
   check_string(item, allow_empty = FALSE)

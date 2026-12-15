@@ -2,17 +2,21 @@
 #'
 #' Create a slider for selecting a number.
 #'
-#' @param min Whole number. The smallest value.
-#' @param max Whole number. The largest value.
-#' @param value Whole number. The starting value.
-#' @param ... Extra tag attributes for the slider.
-#' @param disabled Bool. Whether the slider is disabled. Defaults to `FALSE`.
-#' @param id String. The input ID. Defaults to a random ID.
-#' @param label String or tag. A visible label.
-#' @param description String or tag. Helper text shown under the label.
-#' @param oninput String. JavaScript to run when the value changes.
-#' @param aria_label String. Accessible name for the slider. Set it when there
-#'   is no `label`.
+#' @param min a scalar integer. The smallest value.
+#' @param max a scalar integer. The largest value.
+#' @param value a scalar integer. The starting value.
+#' @param ... extra tag attributes for the slider.
+#' @param disabled a logical scalar, default `FALSE`. Whether the slider is
+#'   disabled.
+#' @param id a character scalar, default `NULL`. The input ID. When `NULL`, a
+#'   random ID is used.
+#' @param label a character scalar or `htmltools::tag`, default `NULL`. A visible label.
+#' @param description a character scalar or `htmltools::tag`, default `NULL`. Helper text
+#'   shown under the label.
+#' @param oninput a character scalar, default `NULL`. JavaScript to run when
+#'   the value changes.
+#' @param aria_label a character scalar, default `NULL`. Accessible name for
+#'   the slider. Set it when there is no `label`.
 #' @return An htmltools tag.
 #' @export
 #' @examples

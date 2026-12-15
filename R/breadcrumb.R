@@ -6,12 +6,12 @@
 #'
 #' Create a trail of links from the top of the site to the current page.
 #'
-#' @param ... Items from [bc_breadcrumb_item()]. Separators are added between
+#' @param ... items from [bc_breadcrumb_item()]. Separators are added between
 #'   items for you.
-#' @param label String. Accessible name for the breadcrumb. Defaults to
-#'   `"Breadcrumb"`.
-#' @param separator String. The separator icon, `"chevron-right"` (default) or
-#'   `"dot"`.
+#' @param label a character scalar, default `"Breadcrumb"`. Accessible name
+#'   for the breadcrumb.
+#' @param separator a character scalar, default `"chevron-right"`. The
+#'   separator icon, `"chevron-right"` or `"dot"`.
 #' @return An htmltools tag.
 #' @export
 #' @examples
@@ -57,10 +57,10 @@ bc_breadcrumb <- function(
 }
 
 #' @rdname bc_breadcrumb
-#' @param item String. The item's label.
-#' @param href String. The link URL.
-#' @param current Bool. Whether this is the current page, shown as text
-#'   instead of a link. Defaults to `FALSE`.
+#' @param item a character scalar. The item's label.
+#' @param href a character scalar, default `NULL`. The link URL.
+#' @param current a logical scalar, default `FALSE`. Whether this is the
+#'   current page, shown as text instead of a link.
 #' @export
 bc_breadcrumb_item <- function(item, href = NULL, current = FALSE) {
   check_string(item, allow_empty = FALSE)
@@ -75,8 +75,8 @@ bc_breadcrumb_item <- function(item, href = NULL, current = FALSE) {
 }
 
 #' @rdname bc_breadcrumb
-#' @param icon String. The separator icon, `"chevron-right"` (default) or
-#'   `"dot"`.
+#' @param icon a character scalar, default `"chevron-right"`. The separator
+#'   icon, `"chevron-right"` or `"dot"`.
 #' @export
 bc_breadcrumb_separator <- function(icon = "chevron-right") {
   icon <- arg_match(icon, c("chevron-right", "dot"))

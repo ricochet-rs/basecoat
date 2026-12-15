@@ -16,19 +16,21 @@ bc_bubble(
 bc_bubble_group(...)
 }
 \arguments{
-\item{...}{Bubble content. A string becomes a paragraph.}
+\item{...}{bubble content. A string becomes a paragraph.}
 
-\item{variant}{String. One of default, secondary, muted, tinted, outline, ghost, destructive. The default
-uses the theme's primary color.}
+\item{variant}{a character scalar, default \code{"default"}. One of
+default, secondary, muted, tinted, outline, ghost, destructive. \code{"default"} uses the theme's primary
+color.}
 
-\item{align}{String. \code{"start"} (default) for an incoming bubble or \code{"end"}
-for an outgoing one.}
+\item{align}{a character scalar, default \code{"start"}. Use \code{"start"} for an
+incoming bubble or \code{"end"} for an outgoing one.}
 
-\item{reactions}{Character vector or \code{NULL}. Reactions shown on the edge of
-the bubble, such as emoji.}
+\item{reactions}{a character vector, default \code{NULL}. Reactions shown on the
+edge of the bubble, such as emoji.}
 
-\item{reactions_label}{String or \code{NULL}. A description of the reactions for
-screen readers. Defaults to the reactions themselves.}
+\item{reactions_label}{a character scalar, default \code{NULL}. A description of
+the reactions for screen readers. When \code{NULL}, the reactions themselves
+are used.}
 }
 \value{
 An htmltools tag.

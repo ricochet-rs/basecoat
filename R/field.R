@@ -9,11 +9,12 @@ bc_field_orientations <- c("default", "horizontal", "responsive")
 #'
 #' Create a form field that groups a control with its label and helper text.
 #'
-#' @param ... Tag attributes and content.
+#' @param ... tag attributes and content.
 #' @inheritParams bc_checkbox
-#' @param orientation String. One of `r toString(bc_field_orientations)`.
-#' @param disabled Bool. Whether to show the field as disabled. Defaults to
-#'   `FALSE`.
+#' @param orientation a character scalar, default `"default"`. One of
+#'   `r toString(bc_field_orientations)`.
+#' @param disabled a logical scalar, default `FALSE`. Whether to show the field
+#'   as disabled.
 #' @return An htmltools tag.
 #' @details
 #' Pass the label, control, and helper text in that order. In a horizontal
@@ -52,8 +53,10 @@ bc_field <- function(
 }
 
 #' @rdname bc_field
-#' @param legend String or tag. The fieldset title.
-#' @param description String or tag. Text under the title.
+#' @param legend a character scalar or `htmltools::tag`, default `NULL`. The fieldset
+#'   title.
+#' @param description a character scalar or `htmltools::tag`, default `NULL`. Text under
+#'   the title.
 #' @export
 #' @examples
 #'
@@ -75,7 +78,8 @@ bc_fieldset <- function(..., legend = NULL, description = NULL) {
 }
 
 #' @rdname bc_field
-#' @param aria_label String. Accessible name for the group.
+#' @param aria_label a character scalar, default `NULL`. Accessible name for
+#'   the group.
 #' @export
 #' @examples
 #'

@@ -5,11 +5,11 @@
 #'
 #' Create a spinning icon that shows something is loading.
 #'
-#' @param label String. Accessible name for the spinner. Defaults to
-#'   `"Loading"`.
-#' @param size String. A Tailwind size, such as `"4"` for `size-4`. `NULL`
-#'   keeps the default of 24 pixels.
-#' @param ... Extra tag attributes.
+#' @param label a character scalar, default `"Loading"`. Accessible name for
+#'   the spinner.
+#' @param size a character scalar, default `NULL`. A Tailwind size, such as
+#'   `"4"` for `size-4`. When `NULL`, the spinner is 24 pixels.
+#' @param ... extra tag attributes.
 #' @return An htmltools tag.
 #' @export
 #' @examples

@@ -34,29 +34,44 @@ bc_update_sidebar(id, open, session = shiny::getDefaultReactiveDomain())
 bc_update_theme_switcher(id, mode, session = shiny::getDefaultReactiveDomain())
 }
 \arguments{
-\item{id}{String. The ID of the input to update.}
+\item{id}{a character scalar. The ID of the component to update.}
 
-\item{value}{The new value. A string for \code{\link[=bc_radio_group]{bc_radio_group()}}, a number for
-\code{\link[=bc_slider]{bc_slider()}}, and a character vector for \code{\link[=bc_select]{bc_select()}} and
-\code{\link[=bc_combobox]{bc_combobox()}}. For \code{\link[=bc_date_picker]{bc_date_picker()}} and \code{\link[=bc_calendar]{bc_calendar()}}, a \code{Date}
-or \code{"YYYY-MM-DD"} string, two for a range, or \code{NULL} to clear it.}
+\item{value}{the new value. See Details for the type each function expects.}
 
-\item{session}{The Shiny session. Defaults to the current session.}
+\item{session}{the Shiny session, default
+\code{shiny::getDefaultReactiveDomain()}, which is the current session.}
 
-\item{open}{For \code{bc_update_accordion()}, a character vector of the IDs, or
-titles, of the items to open. Every other item is closed. Use
-\code{character(0)} to close them all. For \code{bc_update_dialog()}, a Bool:
-whether the \code{\link[=bc_dialog]{bc_dialog()}}, \code{\link[=bc_alert_dialog]{bc_alert_dialog()}}, or \code{\link[=bc_drawer]{bc_drawer()}} is open.
-For \code{bc_update_sidebar()}, a Bool: whether the \code{\link[=bc_sidebar]{bc_sidebar()}} is open.}
+\item{open}{whether the component, or which of its items, should be open.
+See Details for the type each function expects.}
 
-\item{mode}{String. \code{"light"} or \code{"dark"}.}
+\item{mode}{a character scalar. \code{"light"} or \code{"dark"}.}
 }
 \value{
 \code{NULL}, invisibly.
 }
 \description{
-Change the value of a basecoat input from the server of a Shiny app.
-The page needs \code{\link[=bc_shiny_deps]{bc_shiny_deps()}} for these to have any effect.
+Update basecoat components from the server function of a
+\href{https://shiny.posit.co/}{shiny} application.
+Note that \code{\link[=bc_shiny_deps]{bc_shiny_deps()}} must be included in your UI in order for these
+to work.
+}
+\details{
+Each function expects a different type of \code{value} or \code{open}.
+\itemize{
+\item \code{bc_update_radio_group()}: a character scalar, the value of the radio to
+select.
+\item \code{bc_update_slider()}: a number.
+\item \code{bc_update_select()} and \code{bc_update_combobox()}: a character vector.
+\item \code{bc_update_date_picker()} and \code{bc_update_calendar()}: a \code{Date} or
+\code{"YYYY-MM-DD"} string, two for a range, or \code{NULL} to clear it.
+\item \code{bc_update_accordion()}: a character vector of the IDs, or titles, of the
+items to open. Every other item is closed. Use \code{character(0)} to close
+them all.
+\item \code{bc_update_dialog()}: a logical scalar, whether the \code{\link[=bc_dialog]{bc_dialog()}},
+\code{\link[=bc_alert_dialog]{bc_alert_dialog()}}, or \code{\link[=bc_drawer]{bc_drawer()}} is open.
+\item \code{bc_update_sidebar()}: a logical scalar, whether the \code{\link[=bc_sidebar]{bc_sidebar()}} is
+open.
+}
 }
 \examples{
 if (interactive()) {

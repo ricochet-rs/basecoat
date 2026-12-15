@@ -10,22 +10,23 @@ bc_input_group(..., orientation = "default", aria_label = NULL, class = NULL)
 bc_input_group_addon(..., align = "start", aria_hidden = FALSE)
 }
 \arguments{
-\item{...}{For \code{bc_input_group()}, the input and its addons from
+\item{...}{for \code{bc_input_group()}, the input and its addons from
 \code{bc_input_group_addon()}. For \code{bc_input_group_addon()}, the addon's
 content.}
 
-\item{orientation}{String. \code{"default"} for addons beside the input, or
-\code{"vertical"} for rows above and below it.}
+\item{orientation}{a character scalar, default \code{"default"}. Use \code{"default"}
+for addons beside the input, or \code{"vertical"} for rows above and below it.}
 
-\item{aria_label}{String. Accessible name for the group.}
+\item{aria_label}{a character scalar, default \code{NULL}. Accessible name for
+the group.}
 
-\item{class}{String. Extra CSS classes.}
+\item{class}{a character scalar, default \code{NULL}. Extra CSS classes.}
 
-\item{align}{String. Where the addon sits. One of
-start, end, inline-start, inline-end, block-start, block-end.}
+\item{align}{a character scalar, default \code{"start"}. Where the addon is
+placed. One of start, end, inline-start, inline-end, block-start, block-end.}
 
-\item{aria_hidden}{Bool. Hide the addon from screen readers. Defaults to
-\code{FALSE}.}
+\item{aria_hidden}{a logical scalar, default \code{FALSE}. Hide the addon from
+screen readers.}
 }
 \value{
 An htmltools tag.

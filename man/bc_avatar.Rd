@@ -20,20 +20,23 @@ bc_avatar_group(..., count = NULL)
 bc_avatar_badge(...)
 }
 \arguments{
-\item{...}{Tag attributes and content.}
+\item{...}{tag attributes and content.}
 
-\item{src}{String. The image URL, or \code{NULL} for initials only.}
+\item{src}{a character scalar, default \code{NULL}. The image URL. When \code{NULL},
+only the initials are shown.}
 
-\item{alt}{String. Alt text for the image.}
+\item{alt}{a character scalar, default \code{NULL}. Alt text for the image.}
 
-\item{fallback}{String. Initials or short text shown when the image is
-missing.}
+\item{fallback}{a character scalar, default \code{NULL}. Initials or short text
+shown when the image is missing.}
 
-\item{size}{String. One of default, sm, lg.}
+\item{size}{a character scalar, default \code{"default"}. One of
+default, sm, lg.}
 
-\item{badge}{A \code{\link[=bc_avatar_badge]{bc_avatar_badge()}}, or \code{NULL}.}
+\item{badge}{a \code{\link[=bc_avatar_badge]{bc_avatar_badge()}}, default \code{NULL}.}
 
-\item{count}{Text or an icon shown after the last avatar, or \code{NULL}.}
+\item{count}{a character scalar or \code{htmltools::tag}, default \code{NULL}. Text or an icon
+shown after the last avatar.}
 }
 \value{
 An htmltools tag.

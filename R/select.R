@@ -2,25 +2,30 @@
 #'
 #' Create a dropdown for selecting one or more options.
 #'
-#' @param ... Options from [bc_select_option()], or a character vector of
+#' @param ... options from [bc_select_option()], or a character vector of
 #'   values. For custom content, pass a tag with `role = "option"`.
-#' @param placeholder String. Text shown while nothing is chosen.
-#' @param name String. The form field name. Defaults to `id`.
-#' @param id String. The select's ID. Defaults to a random ID.
-#' @param selected Character vector. The starting value, or values when
-#'   `multiple = TRUE`. Without it, a single select with no `placeholder`
-#'   starts on its first option.
-#' @param disabled Bool. Whether the select is disabled. Defaults to `FALSE`.
-#' @param invalid Bool. Whether to show the invalid state. Defaults to
-#'   `FALSE`.
-#' @param multiple Bool. Whether the user can select several options. Defaults
-#'   to `FALSE`.
-#' @param close_on_select Bool. Whether selecting an option closes the list.
-#'   Defaults to `TRUE` for a single select and `FALSE` for a multiple one.
-#' @param class Character vector. CSS classes for the select button. Set the
-#'   width here, such as `w-full`. Defaults to `w-[180px]`.
-#' @param aria_label String. Accessible name for the select. Set it when there
-#'   is no visible label.
+#' @param placeholder a character scalar, default `NULL`. Text shown while
+#'   nothing is chosen.
+#' @param name a character scalar, default `NULL`. The form field name. When
+#'   `NULL`, `id` is used.
+#' @param id a character scalar, default `NULL`. The select's ID. When `NULL`,
+#'   a random ID is used.
+#' @param selected a character vector, default `NULL`. The starting value, or
+#'   values when `multiple = TRUE`. When `NULL`, a single select with no
+#'   `placeholder` starts on its first option.
+#' @param disabled a logical scalar, default `FALSE`. Whether the select is
+#'   disabled.
+#' @param invalid a logical scalar, default `FALSE`. Whether to show the
+#'   invalid state.
+#' @param multiple a logical scalar, default `FALSE`. Whether the user can
+#'   select several options.
+#' @param close_on_select a logical scalar, default `!multiple`. Whether
+#'   selecting an option closes the list.
+#' @param class a character vector, default `NULL`. CSS classes for the select
+#'   button. Set the width here, such as `w-full`. When `NULL`, the width is
+#'   `w-[180px]`.
+#' @param aria_label a character scalar, default `NULL`. Accessible name for
+#'   the select. Set it when there is no visible label.
 #' @return An htmltools tag.
 #' @details
 #' Submits a string, or a JSON array when `multiple = TRUE`.
@@ -218,8 +223,9 @@ select_value <- function(chosen, multiple) {
 #'
 #' Create one option for [bc_select()].
 #'
-#' @param value String. The option's value.
-#' @param label String. The text shown. Defaults to `value`.
+#' @param value a character scalar. The option's value.
+#' @param label a character scalar, default `NULL`. The text shown. When
+#'   `NULL`, `value` is used.
 #' @return A list with `value` and `label`.
 #' @export
 #' @examples
@@ -235,6 +241,6 @@ bc_select_option <- function(value, label = NULL) {
 
   list(
     value = value,
-    label = if (is.null(label)) value else label
+    label = label %||% value
   )
 }

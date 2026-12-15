@@ -11,7 +11,7 @@
 #'
 #' Create a placeholder block shown while content loads.
 #'
-#' @param ... Tag attributes and content. Set the size with classes, such as
+#' @param ... tag attributes and content. Set the size with classes, such as
 #'   `h-4 w-full`.
 #' @return An htmltools tag.
 #' @export

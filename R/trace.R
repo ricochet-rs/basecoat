@@ -3,11 +3,11 @@
 #' Show the steps of a task in order, such as the commands an agent ran, with
 #' optional timing and expandable output.
 #'
-#' @param ... For `bc_trace()`, steps from `bc_trace_step()`. For
+#' @param ... for `bc_trace()`, steps from `bc_trace_step()`. For
 #'   `bc_trace_step()`, output shown when the step is expanded.
-#' @param label String. The trace's accessible name. Defaults to
-#'   `"Activity"`.
-#' @param class Character vector. Extra CSS classes.
+#' @param label a character scalar, default `"Activity"`. The trace's
+#'   accessible name.
+#' @param class a character vector, default `NULL`. Extra CSS classes.
 #' @return An htmltools tag.
 #' @export
 #' @examples
@@ -34,16 +34,17 @@ bc_trace <- function(..., label = "Activity", class = NULL) {
 }
 
 #' @rdname bc_trace
-#' @param title String. What happened in the step.
-#' @param meta String or `NULL`. A short detail shown beside the title, such
-#'   as a duration.
-#' @param icon Tag or `NULL`. An icon shown before the title.
-#' @param href String or `NULL`. Where the step links to.
-#' @param open Bool. Show the output from the start. Defaults to `FALSE`.
-#' @param shimmer Bool. Animate the title to show the step is still running.
-#'   Defaults to `FALSE`.
-#' @param class Character vector. Extra CSS classes for the step's line, such
-#'   as `"text-destructive"` for a step that failed.
+#' @param title a character scalar. What happened in the step.
+#' @param meta a character scalar, default `NULL`. A short detail shown beside
+#'   the title, such as a duration.
+#' @param icon an `htmltools::tag`, default `NULL`. An icon shown before the title.
+#' @param href a character scalar, default `NULL`. Where the step links to.
+#' @param open a logical scalar, default `FALSE`. Show the output from the
+#'   start.
+#' @param shimmer a logical scalar, default `FALSE`. Animate the title to show
+#'   the step is still running.
+#' @param class a character vector, default `NULL`. Extra CSS classes for the
+#'   step's line, such as `"text-destructive"` for a step that failed.
 #' @export
 bc_trace_step <- function(
   title,

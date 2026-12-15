@@ -9,8 +9,9 @@ bc_switch_sizes <- c("default", "sm")
 #' Create an on and off toggle with a label. It submits like a checkbox.
 #'
 #' @inheritParams bc_checkbox id label checked disabled invalid description name
-#' @param ... Extra tag attributes for the switch.
-#' @param size String. `"default"` or `"sm"`.
+#' @param ... extra tag attributes for the switch.
+#' @param size a character scalar, default `"default"`. Either `"default"` or
+#'   `"sm"`.
 #' @return An htmltools tag.
 #' @export
 #' @examples

@@ -7,16 +7,17 @@
 bc_empty(title = NULL, description = NULL, icon = NULL, actions = NULL, ...)
 }
 \arguments{
-\item{title}{String. The title.}
+\item{title}{a character scalar, default \code{NULL}. The title.}
 
-\item{description}{String. Helper text under the title.}
+\item{description}{a character scalar, default \code{NULL}. Helper text under
+the title.}
 
-\item{icon}{Tag. An icon shown above the title.}
+\item{icon}{an \code{htmltools::tag}, default \code{NULL}. An icon shown above the title.}
 
-\item{actions}{Tag or tag list. Buttons or other actions shown below the
-text.}
+\item{actions}{an \code{htmltools::tag} or \code{htmltools::tagList}, default \code{NULL}. Buttons or other actions
+shown below the text.}
 
-\item{...}{Tag attributes, such as \code{class}.}
+\item{...}{tag attributes, such as \code{class}.}
 }
 \value{
 An htmltools tag.

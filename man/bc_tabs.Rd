@@ -13,18 +13,20 @@ bc_tabs(
 )
 }
 \arguments{
-\item{...}{Tabs from \code{\link[=bc_tab]{bc_tab()}}.}
+\item{...}{tabs from \code{\link[=bc_tab]{bc_tab()}}.}
 
-\item{variant}{String. \code{"default"} or \code{"line"}.}
+\item{variant}{a character scalar, default \code{"default"}. Either \code{"default"}
+or \code{"line"}.}
 
-\item{orientation}{String. \code{"horizontal"} (default) or \code{"vertical"}.}
+\item{orientation}{a character scalar, default \code{"horizontal"}. Either
+\code{"horizontal"} or \code{"vertical"}.}
 
-\item{id}{String. The ID. Defaults to a random ID. With \code{\link[=bc_shiny_deps]{bc_shiny_deps()}},
-\code{input$id} is the label of the selected tab when \code{bc_tabs()} is given an
-\code{id}.}
+\item{id}{a character scalar, default \code{NULL}. The ID. When \code{NULL}, a random
+ID is used. With \code{\link[=bc_shiny_deps]{bc_shiny_deps()}}, \code{input$id} is the label of the
+selected tab when \code{bc_tabs()} is given an \code{id}.}
 
-\item{aria_label}{String. Accessible name for the tabs, useful when a page
-has more than one set.}
+\item{aria_label}{a character scalar, default \code{NULL}. Accessible name for
+the tabs, useful when a page has more than one set.}
 }
 \value{
 An htmltools tag.

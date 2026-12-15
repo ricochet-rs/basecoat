@@ -17,28 +17,32 @@ bc_page_navbar(
 bc_nav_item(label, href = NULL, ..., current = FALSE, disabled = FALSE)
 }
 \arguments{
-\item{...}{For \code{bc_page_navbar()}, page content. For \code{bc_nav_item()}, extra
-tag attributes.}
+\item{...}{for \code{bc_page_navbar()}, htmltools tags included in the main area
+of the page, below the navbar. For \code{bc_nav_item()}, extra tag attributes.}
 
-\item{title}{String or tag. The app name, shown first in the navbar.}
+\item{title}{a character scalar or \code{htmltools::tag}, default \code{NULL}. The app name, shown
+first in the navbar.}
 
-\item{nav}{Tag or list. Links for the navbar, usually from \code{\link[=bc_nav_item]{bc_nav_item()}}.}
+\item{nav}{an \code{htmltools::tag} or list, default \code{NULL}. Links for the navbar, usually from
+\code{\link[=bc_nav_item]{bc_nav_item()}}.}
 
-\item{end}{Tag or \code{NULL}. Content aligned to the end of the navbar, such as
-\code{\link[=bc_theme_switcher]{bc_theme_switcher()}} or a \code{\link[=bc_dropdown_menu]{bc_dropdown_menu()}}.}
+\item{end}{an \code{htmltools::tag}, default \code{NULL}. Content aligned to the end of the navbar,
+such as \code{\link[=bc_theme_switcher]{bc_theme_switcher()}} or a \code{\link[=bc_dropdown_menu]{bc_dropdown_menu()}}.}
 
-\item{href}{String or \code{NULL}. A link URL. For \code{bc_page_navbar()}, it makes
-the app name a link. For \code{bc_nav_item()}, \code{NULL} makes a button.}
+\item{href}{a character scalar, default \code{NULL}. A link URL. For
+\code{bc_page_navbar()}, it makes the app name a link. For \code{bc_nav_item()},
+\code{NULL} makes a button.}
 
-\item{aria_label}{String. Accessible name for the navbar. Defaults to
-\code{"Main navigation"}.}
+\item{aria_label}{a character scalar, default \code{"Main navigation"}.
+Accessible name for the navbar.}
 
-\item{label}{String or tag. The item's text.}
+\item{label}{a character scalar or \code{htmltools::tag}. The item's text.}
 
-\item{current}{Bool. Whether the item is the current page. Defaults to
-\code{FALSE}.}
+\item{current}{a logical scalar, default \code{FALSE}. Whether the item is the
+current page.}
 
-\item{disabled}{Bool. Whether the item is disabled. Defaults to \code{FALSE}.}
+\item{disabled}{a logical scalar, default \code{FALSE}. Whether the item is
+disabled.}
 }
 \value{
 An \code{\link[htmltools:tagList]{htmltools::tagList()}}.

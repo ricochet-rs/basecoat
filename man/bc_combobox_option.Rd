@@ -7,15 +7,16 @@
 bc_combobox_option(value, ..., label = NULL, filter = NULL)
 }
 \arguments{
-\item{value}{String. The submitted value.}
+\item{value}{a character scalar. The submitted value.}
 
-\item{...}{Content of the option, such as an icon beside a name. Defaults
-to \code{label}, then \code{value}.}
+\item{...}{content of the option, such as an icon beside a name. When
+empty, \code{label} is shown, then \code{value}.}
 
-\item{label}{String. Text shown in the input once the option is selected.
-Defaults to \code{value}.}
+\item{label}{a character scalar, default \code{NULL}. Text shown in the input
+once the option is selected. When \code{NULL}, \code{value} is used.}
 
-\item{filter}{String. Extra text searched beyond the label.}
+\item{filter}{a character scalar, default \code{NULL}. Extra text searched beyond
+the label.}
 }
 \value{
 An htmltools tag.

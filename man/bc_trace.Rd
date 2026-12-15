@@ -19,28 +19,29 @@ bc_trace_step(
 )
 }
 \arguments{
-\item{...}{For \code{bc_trace()}, steps from \code{bc_trace_step()}. For
+\item{...}{for \code{bc_trace()}, steps from \code{bc_trace_step()}. For
 \code{bc_trace_step()}, output shown when the step is expanded.}
 
-\item{label}{String. The trace's accessible name. Defaults to
-\code{"Activity"}.}
+\item{label}{a character scalar, default \code{"Activity"}. The trace's
+accessible name.}
 
-\item{class}{Character vector. Extra CSS classes for the step's line, such
-as \code{"text-destructive"} for a step that failed.}
+\item{class}{a character vector, default \code{NULL}. Extra CSS classes for the
+step's line, such as \code{"text-destructive"} for a step that failed.}
 
-\item{title}{String. What happened in the step.}
+\item{title}{a character scalar. What happened in the step.}
 
-\item{meta}{String or \code{NULL}. A short detail shown beside the title, such
-as a duration.}
+\item{meta}{a character scalar, default \code{NULL}. A short detail shown beside
+the title, such as a duration.}
 
-\item{icon}{Tag or \code{NULL}. An icon shown before the title.}
+\item{icon}{an \code{htmltools::tag}, default \code{NULL}. An icon shown before the title.}
 
-\item{href}{String or \code{NULL}. Where the step links to.}
+\item{href}{a character scalar, default \code{NULL}. Where the step links to.}
 
-\item{open}{Bool. Show the output from the start. Defaults to \code{FALSE}.}
+\item{open}{a logical scalar, default \code{FALSE}. Show the output from the
+start.}
 
-\item{shimmer}{Bool. Animate the title to show the step is still running.
-Defaults to \code{FALSE}.}
+\item{shimmer}{a logical scalar, default \code{FALSE}. Animate the title to show
+the step is still running.}
 }
 \value{
 An htmltools tag.

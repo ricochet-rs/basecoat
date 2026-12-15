@@ -8,12 +8,13 @@ bc_button_group_orientations <- c("default", "vertical")
 #'
 #' Create a group of related buttons joined into one control.
 #'
-#' @param ... Buttons and other controls, with [bc_button_group_separator()]
+#' @param ... buttons and other controls, with [bc_button_group_separator()]
 #'   between them for a divider.
-#' @param orientation String. `"default"` for a row or `"vertical"` for a
-#'   column.
-#' @param aria_label String. Accessible name for the group.
-#' @param class String. Extra CSS classes.
+#' @param orientation a character scalar, default `"default"`. Use
+#'   `"default"` for a row or `"vertical"` for a column.
+#' @param aria_label a character scalar, default `NULL`. Accessible name for
+#'   the group.
+#' @param class a character scalar, default `NULL`. Extra CSS classes.
 #' @return An htmltools tag.
 #' @details
 #' Wrap plain text in [htmltools::span()] to show it as a static segment.

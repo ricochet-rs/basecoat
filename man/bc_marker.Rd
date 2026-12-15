@@ -13,18 +13,19 @@ bc_marker(
 )
 }
 \arguments{
-\item{label}{String or tag. The marker's text.}
+\item{label}{a character scalar or \code{htmltools::tag}. The marker's text.}
 
-\item{icon}{Tag or \code{NULL}. An icon shown before the text.}
+\item{icon}{an \code{htmltools::tag}, default \code{NULL}. An icon shown before the text.}
 
-\item{variant}{String. \code{"default"}, \code{"separator"} for a label between two
-lines, or \code{"border"} for a row with a line above it.}
+\item{variant}{a character scalar, default \code{"default"}. Use \code{"separator"}
+for a label between two lines, or \code{"border"} for a row with a line above
+it.}
 
-\item{status}{Bool. Announce changes to the text to screen readers.
-Defaults to \code{FALSE}.}
+\item{status}{a logical scalar, default \code{FALSE}. Announce changes to the
+text to screen readers.}
 
-\item{shimmer}{Bool. Animate a highlight across the text to show that work
-is in progress. Defaults to \code{FALSE}.}
+\item{shimmer}{a logical scalar, default \code{FALSE}. Animate a highlight across
+the text to show that work is in progress.}
 }
 \value{
 An htmltools tag.

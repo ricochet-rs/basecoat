@@ -8,7 +8,7 @@
 #'
 #' Create a card with a header, a body, and a footer.
 #'
-#' @param ... Tag attributes and content. Pass `data-size = "sm"` to
+#' @param ... tag attributes and content. Pass `data-size = "sm"` to
 #'   [bc_card()] for a denser card.
 #' @return An htmltools tag.
 #' @details
@@ -30,7 +30,7 @@ bc_card <- function(...) {
 }
 
 #' @rdname bc_card
-#' @param title String or tag. The card title, shown as a heading.
+#' @param title a character scalar or `htmltools::tag`. The card title, shown as a heading.
 #' @export
 bc_card_header <- function(title, ...) {
   bc_tag(tags$header(tags$h2(title), ...))

@@ -11,12 +11,13 @@ bc_show_toast(
 )
 }
 \arguments{
-\item{toast}{A \code{\link[=bc_toast]{bc_toast()}}.}
+\item{toast}{a \code{\link[=bc_toast]{bc_toast()}}.}
 
-\item{toaster}{String. The ID of the \code{\link[=bc_toaster]{bc_toaster()}}. Defaults to
-\code{"toaster"}.}
+\item{toaster}{a character scalar, default \code{"toaster"}. The ID of the
+\code{\link[=bc_toaster]{bc_toaster()}}.}
 
-\item{session}{The Shiny session. Defaults to the current session.}
+\item{session}{the Shiny session, default
+\code{shiny::getDefaultReactiveDomain()}, which is the current session.}
 }
 \value{
 \code{NULL}, invisibly.

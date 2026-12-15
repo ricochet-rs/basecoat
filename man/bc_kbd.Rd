@@ -7,9 +7,9 @@
 bc_kbd(label, ...)
 }
 \arguments{
-\item{label}{String. Text on the key, such as \code{"\\u2318K"}.}
+\item{label}{a character scalar. Text on the key, such as \code{"\\u2318K"}.}
 
-\item{...}{Extra tag attributes.}
+\item{...}{extra tag attributes.}
 }
 \value{
 An htmltools tag.

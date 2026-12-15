@@ -5,7 +5,7 @@
 #'
 #' Create a label for a form control.
 #'
-#' @param ... Tag attributes and content. Set `` `for` `` to the ID of the
+#' @param ... tag attributes and content. Set `` `for` `` to the ID of the
 #'   control the label names.
 #' @return An htmltools tag.
 #' @details

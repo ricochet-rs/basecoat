@@ -7,15 +7,16 @@
 bc_tooltip(..., text, side = "top", align = "center")
 }
 \arguments{
-\item{...}{The content the tooltip belongs to, and tag attributes.}
+\item{...}{the content the tooltip belongs to, and tag attributes.}
 
-\item{text}{String. The tooltip text.}
+\item{text}{a character scalar. The tooltip text.}
 
-\item{side}{String. Where the tooltip opens. One of \code{"top"} (default),
-\code{"bottom"}, \code{"left"}, \code{"right"}, \code{"inline-start"}, or \code{"inline-end"}.}
+\item{side}{a character scalar, default \code{"top"}. Where the tooltip opens.
+One of \code{"top"}, \code{"bottom"}, \code{"left"}, \code{"right"}, \code{"inline-start"}, or
+\code{"inline-end"}.}
 
-\item{align}{String. Alignment of the tooltip along that side. One of
-\code{"start"}, \code{"center"} (default), or \code{"end"}.}
+\item{align}{a character scalar, default \code{"center"}. Alignment of the
+tooltip along that side. One of \code{"start"}, \code{"center"}, or \code{"end"}.}
 }
 \value{
 An htmltools tag.

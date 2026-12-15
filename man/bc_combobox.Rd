@@ -19,33 +19,36 @@ bc_combobox(
 )
 }
 \arguments{
-\item{id}{String. The input ID. \code{NULL} uses a random ID.}
+\item{id}{a character scalar. The input ID. \code{NULL} uses a random ID.}
 
-\item{...}{Options from \code{\link[=bc_combobox_option]{bc_combobox_option()}} and \code{\link[=bc_combobox_group]{bc_combobox_group()}},
+\item{...}{options from \code{\link[=bc_combobox_option]{bc_combobox_option()}} and \code{\link[=bc_combobox_group]{bc_combobox_group()}},
 or a character vector of values.}
 
-\item{placeholder}{String. Text shown while empty.}
+\item{placeholder}{a character scalar, default \code{""}. Text shown while
+empty.}
 
-\item{name}{String. The form field name. Defaults to \code{id}.}
+\item{name}{a character scalar, default \code{id}. The form field name.}
 
-\item{selected}{Character vector. The starting value, or values when
-\code{multiple = TRUE}.}
+\item{selected}{a character vector, default \code{""}. The starting value, or
+values when \code{multiple = TRUE}.}
 
-\item{empty}{String. Text shown when no options match. Defaults to
-\code{"No items found."}.}
+\item{empty}{a character scalar, default \code{"No items found."}. Text shown
+when no options match.}
 
-\item{multiple}{Bool. Whether the user can select several options. Defaults
-to \code{FALSE}.}
+\item{multiple}{a logical scalar, default \code{FALSE}. Whether the user can
+select several options.}
 
-\item{auto_highlight}{Bool. Highlight the first matching option as the list
-opens or filters. Defaults to \code{FALSE}.}
+\item{auto_highlight}{a logical scalar, default \code{FALSE}. Highlight the first
+matching option as the list opens or filters.}
 
-\item{disabled}{Bool. Whether the input is disabled. Defaults to \code{FALSE}.}
+\item{disabled}{a logical scalar, default \code{FALSE}. Whether the input is
+disabled.}
 
-\item{class}{Character vector. Extra CSS classes.}
+\item{class}{a character vector, default \code{NULL}. Extra CSS classes.}
 
-\item{aria_label}{String. Accessible name for the combobox. Set it when
-there is no visible label, since the placeholder doesn't count.}
+\item{aria_label}{a character scalar, default \code{NULL}. Accessible name for
+the combobox. Set it when there is no visible label, since the
+placeholder does not count.}
 }
 \value{
 An htmltools tag.

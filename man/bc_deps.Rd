@@ -14,34 +14,39 @@ bc_deps(
 )
 }
 \arguments{
-\item{style}{String or \code{NULL}. A style pack, one of vega, nova, maia, lyra, mira, luma, sera, rhea,
-or \code{"base"} for no visual style. \code{NULL} uses \code{"vega"}.}
+\item{style}{a character scalar, default \code{NULL}. A style pack, one of
+vega, nova, maia, lyra, mira, luma, sera, rhea, or \code{"base"} for no visual style. When \code{NULL},
+\code{"vega"} is used.}
 
-\item{js}{Bool or character vector. Scripts to load. Defaults to \code{FALSE},
-since components attach their own scripts. \code{TRUE} loads all of them
-except \code{"date-picker"}, or name the ones to load.}
+\item{js}{a logical scalar or character vector, default \code{FALSE}. Scripts to
+load. \code{TRUE} loads all of them except \code{"date-picker"}, or give the names
+of the ones to load.}
 
-\item{theme}{String or \code{NULL}. Path to a CSS file of your own, loaded after
-the style pack so its tokens win. See \code{\link[=bc_theme]{bc_theme()}}.}
+\item{theme}{a character scalar, default \code{NULL}. Path to a CSS file of your
+own. See
+\code{\link[=bc_theme]{bc_theme()}}.}
 
-\item{source}{String. \code{"local"} (default) serves the bundled files. \code{"cdn"}
-serves the upstream files from jsDelivr, where several components render
-wrong. A URL prefix such as \code{"/basecoat/"} or \code{"./basecoat/"} points at a
-copy of the bundled files you serve yourself.}
+\item{source}{a character scalar, default \code{"local"}. \code{"local"} serves the
+bundled files. \code{"cdn"} serves the upstream files from jsDelivr, where
+several components render incorrectly. A URL prefix such as
+\code{"/basecoat/"} or \code{"./basecoat/"} points to a copy of the bundled files
+you serve yourself.}
 
-\item{viewport}{Bool. Add the mobile viewport setting to the page. Defaults
-to \code{TRUE}.}
+\item{viewport}{a logical scalar, default \code{TRUE}. Add the mobile viewport
+setting to the page.}
 
-\item{version}{String. The \code{basecoat-css} release to serve. Only
-1.4.6 is bundled, so any other release needs \code{source = "cdn"}.}
+\item{version}{a character scalar, default \code{bc_version}, which is
+1.4.6. The \code{basecoat-css} release to serve. Only that release is
+bundled, so any other release needs \code{source = "cdn"}.}
 }
 \value{
 An \code{\link[htmltools:htmlDependency]{htmltools::htmlDependency()}}, or a list of two when \code{theme} is
 given.
 }
 \description{
-Load the Basecoat stylesheet and scripts into a page. Files come from this
-package by default, or from jsDelivr.
+Include basecoat dependencies either vendored from the R package, or from
+jsDelivr.
+Note that this is not needed by default.
 }
 \details{
 Call once per page. Components attach their own scripts, so you need \code{js}

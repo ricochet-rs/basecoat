@@ -49,55 +49,61 @@ bc_sidebar_submenu(
 bc_sidebar_separator()
 }
 \arguments{
-\item{id}{String or \code{NULL}. The ID. \code{bc_sidebar_group()} and
-\code{bc_sidebar_submenu()} use a random ID when \code{NULL}. With \code{\link[=bc_shiny_deps]{bc_shiny_deps()}},
+\item{id}{a character scalar, default \code{NULL}. The ID. \code{bc_sidebar_group()}
+and \code{bc_sidebar_submenu()} use a random ID when \code{NULL}. With \code{\link[=bc_shiny_deps]{bc_shiny_deps()}},
 \code{input$id} is \code{TRUE} while a \code{bc_sidebar()} given an \code{id} is open.}
 
-\item{...}{For \code{bc_sidebar_group()} and \code{bc_sidebar_submenu()}, items such
+\item{...}{for \code{bc_sidebar_group()} and \code{bc_sidebar_submenu()}, items such
 as \code{\link[=bc_sidebar_item]{bc_sidebar_item()}}. For \code{bc_sidebar_item()}, extra tag attributes.}
 
-\item{side}{String. The side of the page, \code{"left"} (default) or \code{"right"}.}
+\item{side}{a character scalar, default \code{"left"}. The side of the page,
+\code{"left"} or \code{"right"}.}
 
-\item{header}{Tag or \code{NULL}. Content for the top of the sidebar, such as a
-logo or workspace picker.}
+\item{header}{an \code{htmltools::tag}, default \code{NULL}. Content for the top of the sidebar, such
+as a logo or workspace picker.}
 
-\item{footer}{Tag or \code{NULL}. Content for the bottom of the sidebar, such as
-an account menu.}
+\item{footer}{an \code{htmltools::tag}, default \code{NULL}. Content for the bottom of the sidebar,
+such as an account menu.}
 
-\item{aria_label}{String. Accessible name for the sidebar. Defaults to
-\code{"Sidebar navigation"}.}
+\item{aria_label}{a character scalar, default \code{"Sidebar navigation"}.
+Accessible name for the sidebar.}
 
-\item{initial_open}{Bool or \code{NULL}. Whether the sidebar starts open on wide
-screens.}
+\item{initial_open}{a logical scalar, default \code{NULL}. Whether the sidebar
+starts open on wide screens.}
 
-\item{initial_mobile_open}{Bool or \code{NULL}. Whether the sidebar starts open
-on small screens.}
+\item{initial_mobile_open}{a logical scalar, default \code{NULL}. Whether the
+sidebar starts open on small screens.}
 
-\item{breakpoint}{String or \code{NULL}. The screen width below which the
-sidebar switches to its mobile layout, such as \code{"48rem"}.}
+\item{breakpoint}{a character scalar, default \code{NULL}. The screen width below
+which the sidebar switches to its mobile layout, such as \code{"48rem"}.}
 
-\item{title}{String. The group title, also used as its accessible name.}
+\item{title}{a character scalar. The group title, also used as its accessible name.}
 
-\item{label}{String. Text shown on the item or submenu.}
+\item{label}{a character scalar. Text shown on the item or submenu.}
 
-\item{href}{String or \code{NULL}. A link URL. \code{NULL} makes a button.}
+\item{href}{a character scalar, default \code{NULL}. A link URL. When \code{NULL}, the
+item is a button.}
 
-\item{icon}{Tag or \code{NULL}. An icon shown before the label, such as one from
-the phosphoricons package.}
+\item{icon}{an \code{htmltools::tag}, default \code{NULL}. An icon shown before the label, such as one
+from \href{https://dreamrs.github.io/phosphoricons/}{phosphoricons}.}
 
-\item{variant}{String. One of default, outline.}
+\item{variant}{a character scalar, default \code{"default"}. One of
+default, outline.}
 
-\item{size}{String. One of default, sm, lg.}
+\item{size}{a character scalar, default \code{"default"}. One of
+default, sm, lg.}
 
-\item{active}{Bool. Highlight the item as active. Defaults to \code{FALSE}.}
+\item{active}{a logical scalar, default \code{FALSE}. Highlight the item as
+active.}
 
-\item{disabled}{Bool. Whether the item is disabled. Defaults to \code{FALSE}.}
+\item{disabled}{a logical scalar, default \code{FALSE}. Whether the item is
+disabled.}
 
-\item{aria_current}{Bool. Mark the item as the current page for screen
-readers. Defaults to \code{FALSE}.}
+\item{aria_current}{a logical scalar, default \code{FALSE}. Mark the item as the
+current page for screen readers.}
 
-\item{keep_mobile_open}{Bool. Keep the mobile sidebar open when the item is
-clicked. Defaults to \code{FALSE}.}
+\item{keep_mobile_open}{a logical scalar, default \code{FALSE}. Keep the mobile
+sidebar open when the item is clicked.}
 }
 \value{
 An htmltools tag.

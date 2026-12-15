@@ -4,20 +4,23 @@ bc_attachment_states <- c("done", "idle", "uploading", "processing", "error")
 #'
 #' Show a file with its name, details, a preview, and actions.
 #'
-#' @param name String. The file name.
-#' @param ... Details shown under the name, such as the file type and size.
-#' @param icon Tag or `NULL`. An icon for the file. Defaults to a file icon.
-#' @param image String or `NULL`. URL of an image preview, shown in place of
-#'   the icon.
-#' @param href String or `NULL`. Where the attachment links to when it is
-#'   clicked.
-#' @param actions Tag or tag list. Buttons, such as remove or cancel, shown at
-#'   the end. Use ghost icon buttons from [bc_button()].
-#' @param state String. One of `r toString(bc_attachment_states)` (default).
-#'   Uploading and processing animate the file name.
-#' @param size String. One of `"default"`, `"sm"`, or `"xs"`.
-#' @param orientation String. `"horizontal"` (default), or `"vertical"` to
-#'   show an image preview above the name.
+#' @param name a character scalar. The file name.
+#' @param ... details shown under the name, such as the file type and size.
+#' @param icon an `htmltools::tag`, default `NULL`. An icon for the file. When `NULL`, a file
+#'   icon is used.
+#' @param image a character scalar, default `NULL`. URL of an image preview,
+#'   shown in place of the icon.
+#' @param href a character scalar, default `NULL`. Where the attachment links
+#'   to when it is clicked.
+#' @param actions an `htmltools::tag` or `htmltools::tagList`, default `NULL`. Buttons, such as remove or
+#'   cancel, shown at the end. Use ghost icon buttons from [bc_button()].
+#' @param state a character scalar, default `"done"`. One of
+#'   `r toString(bc_attachment_states)`. Uploading and processing animate the
+#'   file name.
+#' @param size a character scalar, default `"default"`. One of `"default"`,
+#'   `"sm"`, or `"xs"`.
+#' @param orientation a character scalar, default `"horizontal"`. Use
+#'   `"vertical"` to show an image preview above the name.
 #' @return An htmltools tag.
 #' @details
 #' Your app handles the upload itself. Update `state` as it progresses, and
@@ -75,14 +78,16 @@ bc_attachment <- function(
 }
 
 #' @rdname bc_attachment
-#' @param label String. The group's accessible name. Defaults to
-#'   `"Attachments"`.
+#' @param label a character scalar, default `"Attachments"`. The group's
+#'   accessible name.
 #' @export
 bc_attachment_group <- function(..., label = "Attachments") {
   check_string(label, allow_empty = FALSE)
 
   items <- lapply(list(...), function(item) {
-    if (inherits(item, "shiny.tag")) item$name <- "li"
+    if (inherits(item, "shiny.tag")) {
+      item$name <- "li"
+    }
     item
   })
 

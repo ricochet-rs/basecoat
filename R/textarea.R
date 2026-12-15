@@ -6,8 +6,8 @@
 #'
 #' Create a multiline text input with an optional label.
 #'
-#' @param ... Extra tag attributes for the text area.
-#' @param rows Whole number or `NULL`. The number of visible rows.
+#' @param ... extra tag attributes for the text area.
+#' @param rows a scalar integer, default `NULL`. The number of visible rows.
 #' @inheritParams bc_input id label placeholder value description required disabled invalid name aria_label
 #' @return An htmltools tag.
 #' @export

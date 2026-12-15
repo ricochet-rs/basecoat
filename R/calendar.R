@@ -2,24 +2,25 @@
 #'
 #' Create a calendar for choosing a day, a range of days, or several days.
 #'
-#' @param id String or `NULL`. The calendar's ID and form name. With
-#'   [bc_shiny_deps()], `input$id` is the selected date, or two dates for a
-#'   range.
-#' @param value Date or string, or `NULL`. The selected date as a `Date` or a
-#'   `"YYYY-MM-DD"` string. Give two for `mode = "range"`, or any number for
-#'   `mode = "multiple"`.
-#' @param mode String. `"single"` (default), `"range"`, or `"multiple"`.
-#' @param min,max Date or string, or `NULL`. The earliest and latest dates that
-#'   can be chosen.
-#' @param months Integer. How many months to show side by side. Defaults to
-#'   `1`.
-#' @param dropdowns Bool. Choose the month from a dropdown and type the year,
-#'   which makes it quicker to jump far away, as for a date of birth.
-#'   Defaults to `FALSE`.
-#' @param week_numbers Bool. Show the week number beside each week. Defaults
-#'   to `FALSE`.
-#' @param class Character vector. Extra CSS classes. Defaults to a rounded
-#'   border.
+#' @param id a character scalar, default `NULL`. The calendar's ID and form
+#'   name. With [bc_shiny_deps()], `input$id` is the selected date, or two
+#'   dates for a range.
+#' @param value a `Date` or character vector, default `NULL`. The selected date
+#'   as a `Date` or a `"YYYY-MM-DD"` string. Give two for `mode = "range"`, or
+#'   any number for `mode = "multiple"`.
+#' @param mode a character scalar, default `"single"`. One of `"single"`,
+#'   `"range"`, or `"multiple"`.
+#' @param min,max a `Date` or character scalar, default `NULL`. The earliest and
+#'   latest dates that can be chosen.
+#' @param months a scalar integer, default `1`. How many months to show side
+#'   by side.
+#' @param dropdowns a logical scalar, default `FALSE`. Choose the month from a
+#'   dropdown and type the year, which makes it quicker to jump far away, as
+#'   for a date of birth.
+#' @param week_numbers a logical scalar, default `FALSE`. Show the week number
+#'   beside each week.
+#' @param class a character vector, default `"rounded-lg border"`. Extra CSS
+#'   classes.
 #' @return An htmltools tag.
 #' @details
 #' The calendar is drawn by the bundled Flatpickr library. A form submits a
