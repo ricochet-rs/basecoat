@@ -75,7 +75,9 @@ function() {
 
 #* @post /signup
 #* @serializer html
-function(name = "", email = "") {
+function(body) {
+  name <- body$name
+  email <- body$name
   if (!nzchar(name) || !nzchar(email)) {
     return(as.character(bc_alert(
       title = "Missing details",
