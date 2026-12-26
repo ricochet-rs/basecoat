@@ -42,8 +42,8 @@ function() {
 
 #* @post /signup
 #* @serializer html
-function(name = "") {
-  as.character(bc_alert(title = paste("Welcome,", name)))
+function(body) {
+  as.character(bc_alert(title = paste("Welcome,", body$name)))
 }
 
 #* @get /fragments/toast
