@@ -7,12 +7,15 @@ Authors@R: c(
     person("Ronan", "Berder", role = c("ctb", "cph"),
            comment = "Author of the bundled basecoat-css library"),
     person("Gregory", "Petrosyan", role = c("ctb", "cph"),
-           comment = "Author of the bundled flatpickr library")
+           comment = "Author of the bundled flatpickr library"),
+    person("Tailwind Labs, Inc.", role = "cph",
+           comment = "Tailwind CSS"),
+    person("Phosphor Icons", role = "cph",
+           comment = "Phosphor icon paths")
   )
 Description: Build web pages and 'shiny' apps from 'Basecoat UI' components.
     'Basecoat UI' is a 'Tailwind CSS' version of 'shadcn/ui' that needs no 'React'.
-    Every function returns an 'htmltools' tag, so the components work in static pages, server-rendered apps, and 'shiny'.
-    The stylesheets and scripts ship with the package, so pages work offline.
+    'basecoat' creates static 'HTML' by using the 'htmltools' package or integrated with from 'shiny'.
 License: MIT + file LICENSE
 URL: https://ricochet-rs.github.io/basecoat/, https://basecoatui.com
 Imports:

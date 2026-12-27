@@ -28,6 +28,8 @@ Other contributors:
 \itemize{
   \item Ronan Berder (Author of the bundled basecoat-css library) [contributor, copyright holder]
   \item Gregory Petrosyan (Author of the bundled flatpickr library) [contributor, copyright holder]
+  \item Tailwind Labs, Inc. (Tailwind CSS) [copyright holder]
+  \item Phosphor Icons (Phosphor icon paths) [copyright holder]
 }
 
 }

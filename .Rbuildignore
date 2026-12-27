@@ -33,3 +33,4 @@ _files$
 ^CRAN-SUBMISSION$
 ^\.claude$
 ^jarl\.toml$
+^NEWS\.md$
